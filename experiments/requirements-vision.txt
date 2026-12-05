@@ -1,0 +1,7 @@
+# Initial compatibility ranges; freeze exact versions after running on target OS.
+# Install torch/torchvision separately from official CPU or GPU wheel index.
+transformers>=4.49,<5
+huggingface-hub>=0.26,<1
+safetensors>=0.4,<1
+Pillow>=10,<13
+numpy>=1.26,<3
