@@ -1,17 +1,61 @@
-# ReefGuard AI — Semester I Marine Decision-Support Prototype
+# ReefGuard AI — Marine Coral Reef Decision-Support System
 
-**Version:** `0.1.0` · **License:** GNU Affero General Public License v3.0 (`LICENSE`, see `NOTICE`)  
-**Scope:** Reproducible local single-user modular monolith (`FastAPI + PostgreSQL 16 + React/Vite/TypeScript`) combining local binary hard-coral patch classification (`M1` ViT), optional P1 semantic segmentation (`M3` SegFormer), and regional NOAA Coral Reef Watch (CRW) virtual station environmental indicators.
+**Version:** `0.3.0` · **License:** GNU Affero General Public License v3.0 (`LICENSE`, see `NOTICE`)  
+**Stack:** `FastAPI + PostgreSQL 16 + React / Vite / TypeScript`
 
-> **Experimental Academic Prototype Disclaimer:** ReefGuard AI is an educational Semester I decision-support prototype, **not** an official NOAA / U.S. Department of Commerce product and **not** a validated ecological diagnosis service.
+> **Experimental Academic Prototype Disclaimer:** ReefGuard AI is an experimental marine decision-support prototype, **not** an official NOAA / U.S. Department of Commerce product and **not** a validated ecological diagnosis service.
 
 ---
 
-## 1. Prerequisites & Clean-Checkout Setup
+## 1. Overview & Architecture
 
-Verified on Linux `6.2.0-39-generic` (`x86_64`), Python `3.11.4`, Node `v22.14.0` (`npm 10.9.2`), Docker `25.0.2` (Docker Compose), CPU-only (`12th Gen Intel Core i5-12500H`, 15 GiB RAM).
+ReefGuard AI is a modular monolith combining underwater coral image analysis, explainable AI (XAI), and regional satellite environmental monitoring for Indian reef virtual stations (**Lakshadweep**, **Gulf of Kutch**, and **Gulf of Mannar**).
 
-### 1.1 Environment & Dependencies
+- **Backend:** FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16, PyTorch (CPU), Hugging Face Transformers, OpenCV, XGBoost, SHAP, ONNX Runtime, and ReportLab.
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, Leaflet (interactive station map), and Recharts (climate & forecast charts).
+- **Evidence & Provenance:** Every saved survey stores immutable `evidence-v2` records with independent geographical and temporal pairing checks, pinned NOAA climate snapshots, and stripped EXIF derivatives.
+
+---
+
+## 2. Implemented Models & Pipelines
+
+| Model / Pipeline | Role | Status | Verified Metrics & Notes |
+|---|---|---|---|
+| **NOAA ViT Bleaching Classifier** | Binary hard-coral patch classification (`CORAL` vs `CORAL_BL`) | **Live Integrated** | `NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1` (`AGPL-3.0`); `reviewRequired` threshold `< 0.70`; requires explicit `hardCoralConfirmed` user gate. |
+| **SegFormer-B2 Coral Segmentation** | Semantic coral segmentation & ROI candidate generation | **Live Integrated** | `EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024` (`Apache-2.0`); 13-class Scleractinian allowlist. |
+| **SAM2.1 Hiera Tiny** | Interactive point & bounding-box promptable segmentation | **Live Integrated** | `facebook/sam2.1-hiera-tiny` (`Apache-2.0`, `safetensors`); ~`1.2s` warm CPU inference. |
+| **OpenCV Underwater Preprocessing** | Color-cast correction (`gray_world`, `shades_of_gray`) & LAB CLAHE | **Live Integrated** | Visual inspection only (`appliedToClassifier=false`); original RGB is always preserved for ViT classification. |
+| **ViT Attention Rollout XAI** | `14×14` gradient-weighted visual attribution heatmap | **Live Integrated** | Class-conditional attribution (`~446 ms` mean CPU) overlaid on confirmed coral ROIs. |
+| **EfficientNetV2-S Coral Morphology** | 4-class coral morphology classification | **Live Integrated** | Custom-trained on dive-site-disjoint `EPFL-ECEO/coralscapes` (`27/3/5` sites): Test Acc `0.7599`, Macro F1 `0.6586`. |
+| **PyTorch LSTM SST Forecaster** | 7-, 14-, and 30-day regional SST trajectory forecasting | **Live Integrated** | Custom 2-layer LSTM trained on 3 NOAA CRW Virtual Stations (`15,312`–`15,313` daily rows); mean MAE `0.3737°C` (beats persistence `0.6058°C`). |
+| **XGBoost + TreeExplainer SHAP** | Retrospective bleaching risk modeling & feature attribution | **Research-Only** | Trained on BCO-DMO 773466 (`17,368` site-date events): site-holdout ROC-AUC `0.8968`, site-disjoint `>=2016` ROC-AUC `0.8294`. Exposed on `/research`; excluded from live Indian stations due to missing benthic predictors. |
+| **YOLO11n Coral Detector** | Automated coral bounding-box detection (ONNX) | **Gated Off** | Trained on sequence-disjoint `LibreYOLO/coral-lwptl`: scored `mAP50=0.3914`, `Recall=0.3879` (below the `0.45` deployment gate; `enable_coral_detection=False`). |
+| **Copernicus Marine** | `GLOBAL_ANALYSISFORECAST_PHY_001_024` oceanographic ingestion | **Blocked** | `enable_copernicus=False` (`CREDENTIALS_REQUIRED` — no Copernicus account credentials configured). |
+
+---
+
+## 3. Environmental Context & Reporting
+
+- **NOAA CRW Virtual Stations:** Cache-first ingestion of `lakshadweep`, `gulf_of_kutch`, and `gulf_of_mannar` daily satellite SST, SST anomaly, HotSpot, Degree Heating Weeks (DHW), and Bleaching Alert Area (BAA `0–7` scale).
+- **NOAA 4-Month Outlook:** External CFSv2 v5 (`0.5°`) bleaching outlook cache and refresh (`GET /api/v1/outlook`, `POST /api/v1/outlook/refresh`).
+- **Temporal & Geographical Pairing (`evidence-v2`):** Separates survey origin from environmental region selection; never implies contemporaneous evidence for mismatched dates or distant locations.
+- **PDF Report Export:** ReportLab PDF generation (`GET /api/v1/surveys/{id}/report.pdf`) rendered strictly from saved immutable survey records.
+
+---
+
+## 4. Next-Stage Implementation (Future Work)
+
+- **Multi-User Authentication & RBAC:** Add user accounts, role-based access control, and server-side survey ownership isolation (currently bound to local single-user `127.0.0.1`).
+- **Coral Detection Improvement:** Expand dive-site-disjoint training data and tune `YOLO11` detection to exceed the `0.45` mAP50 gate before enabling live automated bounding-box detection.
+- **Copernicus Marine Integration:** Provision Copernicus Marine credentials to enable live biogeochemical and physical oceanographic data alongside NOAA CRW.
+- **Regional Indian Reef Validation:** Collect and evaluate labeled hard-coral and morphology imagery from Indian reef sites to validate domain transfer beyond Hawaiian/global datasets.
+
+---
+
+## 5. Prerequisites & Quick Start
+
+Verified on Linux (`x86_64`), Python `3.11.4`, Node `v22.14.0` (`npm 10.9.2`), Docker `25.0.2` (PostgreSQL 16), CPU-only.
+
 ```bash
 # 1. Copy environment template (never commit .env)
 cp .env.example .env
@@ -19,7 +63,7 @@ cp .env.example .env
 # 2. Bootstrap Python 3.11 .venv with CPU PyTorch + vision packages
 bash scripts/bootstrap_env.sh
 
-# 3. Install backend API, DB, and PDF dependencies
+# 3. Install backend dependencies
 .venv/bin/python -m pip install -r backend/requirements.txt
 .venv/bin/python -m pip check
 
@@ -30,92 +74,56 @@ npx tsc --noEmit
 npm test
 npm run build
 cd ..
-```
 
-### 1.2 Database, Migrations & Local Production Startup
-```bash
-# Start PostgreSQL 16 (bound to 127.0.0.1:5432, named volume pgdata)
+# 5. Start PostgreSQL 16 & run Alembic migrations
 docker compose up -d db
-
-# Apply schema migrations & seed the 3 allowlisted NOAA regions
 (cd backend && ../.venv/bin/alembic upgrade head)
 
-# Single-command local startup (starts DB, migrates, serves frontend/dist/ via FastAPI on 127.0.0.1:8000)
+# 6. Start the full application on http://127.0.0.1:8000
 ./scripts/start_local.sh
 ```
-For split-port development, run `(cd backend && ../.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000)` and `(cd frontend && npm run dev)` (`http://localhost:5173` proxies `/api` to `127.0.0.1:8000`).
 
-See [`docs/DEPLOY.md`](docs/DEPLOY.md) for offline startup, NOAA cache management, and backup/restore runbooks.
+For split-port development, run `(cd backend && ../.venv/bin/uvicorn app.main:app --host 127.0.0.1 --port 8000)` and `(cd frontend && npm run dev)`.
 
 ---
 
-## 2. Offline Mode, NOAA Cache & Backup/Restore
+## 6. Offline Mode, Capabilities & Backup/Restore
 
-- **Offline Model Execution:** Once Hugging Face weights are cached under `HF_HOME=./models/hf-cache`, set `MODEL_OFFLINE=true` (`HF_HUB_OFFLINE=1` is exported automatically by `backend/app/config.py` before importing `transformers`/`huggingface_hub`).
-- **NOAA Cache Behavior:**
-  - `GET /api/v1/regions/{id}/climate` and `GET /api/v1/outlook` are **strictly cache-read-only** and never trigger outbound HTTP requests.
-  - `POST /api/v1/regions/{id}/refresh` and `POST /api/v1/outlook/refresh` fetch allowlisted `coralreefwatch.noaa.gov` HTTPS endpoints (6-hour TTL for `cached` vs `cached_stale`; `delayed=true` if latest observation age > 3 days). If network fails, prior verified snapshots remain intact; if no snapshot exists, status is `unavailable` with `null` observations.
-- **Backup & Restore (PostgreSQL + Artifacts):**
-  - Never run `docker compose down -v` in handover or production, as `-v` deletes the `pgdata` volume.
+- **Offline Model Execution:** Once Hugging Face weights are cached under `HF_HOME=./models/hf-cache`, set `MODEL_OFFLINE=true`.
+- **Runtime Capability Discovery:** `GET /api/v1/capabilities` reports live readiness for every model and pipeline.
+- **Backup & Restore:**
   - Backup: `./scripts/backup_restore.sh backup [backup_dir]`
   - Restore: `./scripts/backup_restore.sh restore <backup_dir>`
+  - Never run `docker compose down -v` in production, as `-v` deletes the `pgdata` volume.
 
 ---
 
-## 3. Verified Model, Dataset & Environmental Manifest
+## 7. Verified Model & Dataset Manifest
 
-| Asset | Identifier / Source | Pinned SHA / Version | Weight / Artifact SHA-256 | License |
-|---|---|---|---|---|
-| **M1** Health Classifier | [`NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1`](https://huggingface.co/NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1) | `678da240bd46d5a00d5d0f26cd5e4e129685ca71` | `model.safetensors`: `a0f055483ce001e14a031812e841e256cad5dac40dd1a21b7872d4b7cdc8d433` | `AGPL-3.0` |
-| **M3** Segmentation (P1) | [`EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024`](https://huggingface.co/EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024) | `c4bf10da31d01e6d628da7febec9dc52f8c708e4` | `model.safetensors`: `853d082141c43113cafe81b90aeb9c730a6f3f7c017293efb628f5e3a7ddebe4` | `Apache-2.0` |
-| **D1** Smoke Patches | [`NMFS-OSI/NOAA-PIFSC-ESD-CORAL-Bleaching-Dataset`](https://huggingface.co/datasets/NMFS-OSI/NOAA-PIFSC-ESD-CORAL-Bleaching-Dataset) | `8175d66ef0346795ace415b8b3950ee612ae1463` | 20 deterministic `test/` patches (`artifacts/samples/manifest.csv`) | Public Domain (`NOAA Open Data`) |
-| **D2** Coralscapes Taxonomy | [`EPFL-ECEO/coralscapes`](https://huggingface.co/datasets/EPFL-ECEO/coralscapes) (`id2label.json`) | `ce6fa7f56460e1a8f683e4d73b2858145cf70020` | Allowlist: `backend/app/data/coralscapes_hard_coral_allowlist.json` (`coralscapes-hard-coral-v1`) | `Apache-2.0` |
-| **NOAA CRW Virtual Stations** | `lakshadweep`, `gulf_of_kutch`, `gulf_of_mannar` (`.txt`) | CRW v3.1 (`noaa-crw-v1`) | Snapshot SHAs recorded in `docs/PROVENANCE.md` §5 | U.S. Gov / NOAA Open Data |
-| **NOAA 4-Month Outlook** | [`coralreefwatch.noaa.gov/.../index_all.php`](https://coralreefwatch.noaa.gov/satellite/bleachingoutlook_cfs/index_all.php) (90% CFSv2 GIF) | CFSv2 v5 (`0.5°`) | `9d62e8a557d19ebc1c1ee7c684fccb2d13c83080b49278ce40c1a00212a300a0` (2026-12-01) | U.S. Gov / NOAA Open Data |
+| Asset | Identifier / Source | Pinned Revision | License |
+|---|---|---|---|
+| **NOAA ViT Classifier** | [`NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1`](https://huggingface.co/NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1) | `678da240bd46d5a00d5d0f26cd5e4e129685ca71` | `AGPL-3.0` |
+| **SegFormer-B2** | [`EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024`](https://huggingface.co/EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024) | `c4bf10da31d01e6d628da7febec9dc52f8c708e4` | `Apache-2.0` |
+| **SAM2.1 Hiera Tiny** | [`facebook/sam2.1-hiera-tiny`](https://huggingface.co/facebook/sam2.1-hiera-tiny) | `de431c4043854a71d8101e17995dfe596bf101a5` | `Apache-2.0` |
+| **Coralscapes Dataset** | [`EPFL-ECEO/coralscapes`](https://huggingface.co/datasets/EPFL-ECEO/coralscapes) | `ce6fa7f56460e1a8f683e4d73b2858145cf70020` | `Apache-2.0` |
+| **NOAA Bleaching Dataset** | [`NMFS-OSI/NOAA-PIFSC-ESD-CORAL-Bleaching-Dataset`](https://huggingface.co/datasets/NMFS-OSI/NOAA-PIFSC-ESD-CORAL-Bleaching-Dataset) | `8175d66ef0346795ace415b8b3950ee612ae1463` | Public Domain (`NOAA Open Data`) |
+| **BCO-DMO 773466 v2** | Global Coral Bleaching Database | `v2` | `CC-BY-4.0` |
 
-### AGPL-3.0 Section 13 Compliance Notice
-Because **M1** (`NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1`) is distributed under **AGPL-3.0**, this application is distributed under **GNU AGPL-3.0** (`LICENSE`) with full third-party attribution and disclaimers in `NOTICE` and `/about`. Any network deployment allowing remote users to interact with M1 inference must provide prominent access to the full Corresponding Source under AGPL-3.0 Section 13.
-
----
-
-## 4. Implemented Scope vs Deferred Work & Scientific Limitations
-
-### Implemented in Semester I Prototype
-- **Core P0 Workflow:** EXIF-oriented & EXIF-stripped JPEG/PNG upload (`<= 10 MiB`, `<= 16 MP`), deterministic normalized `[0,1]` ROI cropping (`>= 64×64` px) with mandatory `hardCoralConfirmed` user confirmation, synchronous local M1 ViT inference (`~0.14–0.19s` warm CPU), `evidence-v1` rule-based synthesis, idempotent PostgreSQL persistence (`Idempotency-Key`), pinned historical NOAA snapshots (`climate_snapshot_id` + `as_of`), interactive Leaflet virtual station map + accessible table fallback, Recharts climate monitor (`30/90/365` days, null gaps preserved, CRW v3.1 `0–7` alert legend), and paginated immutable survey history.
-- **Included P1 Modules:**
-  - **S11 / T23:** SegFormer (`M3`) semantic segmentation (`POST /api/v1/uploads/{id}/segment`, `SEGMENTATION_MAX_DIM=1024`, ~`3.3–4.3s` CPU, ~`1.97 GiB` peak RSS) with reviewed 13-class Scleractinian allowlist, lossless palette mask + translucent RGBA overlay, `visibleHardCoralFraction`, and connected-component ROI candidates.
-  - **S12 / T24:** ReportLab PDF export (`GET /api/v1/surveys/{id}/report.pdf`) rendered strictly from saved immutable survey records.
-  - **S13 / T25:** External NOAA CRW 4-Month CFSv2 v5 Outlook cache/refresh (`GET /api/v1/outlook`, `POST /api/v1/outlook/refresh`).
-
-### Deferred to Semester II
-- **S14 / T26:** Multi-user authentication, RBAC, and server-side ownership isolation (single-user `127.0.0.1` binding only in Semester I).
-- **S15 / T27:** Transformer-compatible XAI attention attribution.
-- Fine-tuned coral detection (`YOLO11`), promptable segmentation (`SAM2`), genus/species taxonomy, 4-class disease/dead coral classification, and custom regional LSTM/XGBoost forecasting.
-
-### Truthfulness & Scientific Limitations
-- **Not Validated Generalization Accuracy:** The Phase 1 20-patch D1 smoke test (`18/20`, `CORAL` recall `10/10`, `CORAL_BL` recall `8/10`) is a functional sanity check only; M1 was trained primarily on Hawaiian Archipelago surveys (2014–2019), and transfer to Indian reefs is unvalidated. **Do not** cite the historical academic proposal's `"87%"` claim as a verified result.
-- **Closed-Set Hard-Coral Assumption:** M1 classifies `CORAL` vs `CORAL_BL` only and cannot reliably reject fish, sand, algae, or dead coral if the user falsely confirms an ROI. Softmax probabilities are **not** calibrated ecological certainty (`< 0.70` triggers `reviewRequired=true`).
-- **Regional Satellite Indicators:** NOAA Virtual Stations represent 5 km satellite polygon metrics, not in-situ colony loggers. Unknown `imageOrigin` remains `unpaired`; no fused reef health score is computed.
+### AGPL-3.0 Section 13 Notice
+Because the NOAA ViT classifier is distributed under **AGPL-3.0**, this application is distributed under **GNU AGPL-3.0** (`LICENSE`) with full third-party attribution in `NOTICE` and `/about`.
 
 ---
 
-## 5. 5-Minute Department Review Demo Script
+## 8. Running Tests
 
-1. **System Readiness & Provenance (`/about`, `/api/v1/health`):** Point out local CPU inference (`M1` ViT + `M3` SegFormer), AGPL-3.0 Corresponding Source notice, and pinned SHAs.
-2. **Reef Station Map (`/map`):** Click **Lakshadweep**, **Gulf of Kutch**, and **Gulf of Mannar** markers; verify exact NOAA header coordinates and the accessible station table fallback.
-3. **Climate Monitor (`/climate`):** Show 90-day SST, anomaly, and DHW charts (gaps preserved, CRW v3.1 `0–7` alert scale), test an `as_of` date filter, and highlight the separately attributed **External NOAA 4-Month Outlook (CFSv2 v5)** card.
-4. **End-to-End Coral Survey (`/analysis/new`):**
-   - Upload a real hard-coral patch or scene (e.g., from local `artifacts/samples/`).
-   - Optionally run **SegFormer experimental segmentation** to inspect the translucent overlay, `visibleHardCoralFraction`, and ROI candidates, or draw a manual ROI.
-   - Explicitly check **Hard coral patch confirmed**, leave `imageOrigin` as `unknown` (demonstrating `unpaired` provenance separation), and run classification.
-   - Review separate visual softmax scores (`reviewRequired` threshold `0.70`), NOAA regional context, `evidence-v1` statements, and click **Export PDF report**.
-5. **Persistence & Restart (`/history/:id`):** Refresh the browser or restart the local backend/DB (`./scripts/start_local.sh`) and reopen `/history/:id` to demonstrate identical saved scores, crop image, and pinned NOAA snapshot.
+```bash
+# Root unit & metric tests
+.venv/bin/python -m unittest discover -s tests -v
+.venv/bin/python -m pytest tests -v
 
----
+# Backend API, model, and integration tests
+(cd backend && ../.venv/bin/pytest -v)
 
-## 6. Contributors & Assistance Disclosure
-
-- **Original Academic Proposal:** Preserved locally in `references/original-project-documents/` (excluded from Git to protect student personal contact information).
-- **Starter Pack & Engineering Contract:** ReefGuard AI Semester I specification (`docs/01`–`09`, `AGENTS.md`, `experiments/`).
-- **Engineering Implementation & Verification:** Built and verified locally on 2026-12-05 using FastAPI, SQLAlchemy 2, Alembic, PostgreSQL 16, React/Vite/TypeScript, Tailwind CSS, Leaflet, Recharts, ReportLab, and Hugging Face Transformers (`PyTorch` CPU) with coding-agent assistance; actual team contributor names and guide signoff should be recorded by the academic team prior to submission.
-- **Third-Party Resources:** NOAA PIFSC ESD (`M1`, `D1`), NOAA Coral Reef Watch (`v3.1` Virtual Stations & `CFSv2 v5` Outlook), and EPFL ECEO Coralscapes (`M3`, `D2`).
+# Frontend TypeScript, Vitest, and production build
+(cd frontend && npx tsc --noEmit && npm test && npm run build)
+```
