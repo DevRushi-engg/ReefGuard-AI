@@ -40,6 +40,8 @@ from app.services.image_validation import (
     roi_to_pixel_box,
 )
 from app.services.pdf_report import generate_survey_pdf
+from app.services.preprocessing import load_saved_preprocessing_metadata
+from app.services.sam2_segmentation import load_saved_sam2_metadata
 from app.services.segmentation import load_saved_segmentation_metadata
 from app.services.storage import resolve_artifact_path
 from app.services.vision import VisionClassifier
@@ -48,8 +50,16 @@ router = APIRouter(prefix="/surveys", tags=["surveys"])
 
 
 def _canonical_request_hash(payload: SurveyCreateRequest) -> str:
+    dumped = payload.model_dump(mode="json", by_alias=True)
+    # Keep v0.2.1 hash parity when all v0.3 optional fields are at their defaults.
+    for opt_false_key in ("enableXai", "enableTaxonomy"):
+        if dumped.get(opt_false_key) is False:
+            dumped.pop(opt_false_key, None)
+    for opt_none_key in ("preprocessingId", "sam2SegmentationId", "detectionId"):
+        if dumped.get(opt_none_key) is None:
+            dumped.pop(opt_none_key, None)
     canonical = json.dumps(
-        payload.model_dump(mode="json", by_alias=True),
+        dumped,
         sort_keys=True,
         separators=(",", ":"),
     ).encode("utf-8")
@@ -221,6 +231,11 @@ def _survey_to_record(
         health=health,
         climate=climate,
         segmentation=analysis.segmentation,
+        preprocessing=analysis.preprocessing,
+        detection=analysis.detection,
+        taxonomy=analysis.taxonomy,
+        xai=analysis.xai,
+        environmental_models=analysis.environmental_models,
         recommendations=recommendations,
         rule_version=analysis.rule_version,
         warnings=warnings_list,
@@ -315,8 +330,39 @@ async def create_survey(
 
     segmentation_meta: dict[str, Any] | None = None
     if payload.segmentation_id is not None:
-        segmentation_meta = load_saved_segmentation_metadata(
-            settings.data_dir, payload.segmentation_id, upload.id
+        seg_json = resolve_artifact_path(
+            settings.data_dir, f"seg/{payload.segmentation_id}.json"
+        )
+        if seg_json.is_file():
+            segmentation_meta = load_saved_segmentation_metadata(
+                settings.data_dir, payload.segmentation_id, upload.id
+            )
+        else:
+            sam2_json = resolve_artifact_path(
+                settings.data_dir, f"sam2/{payload.segmentation_id}.json"
+            )
+            if sam2_json.is_file():
+                segmentation_meta = load_saved_sam2_metadata(
+                    settings.data_dir, payload.segmentation_id, upload.id
+                )
+            else:
+                segmentation_meta = load_saved_segmentation_metadata(
+                    settings.data_dir, payload.segmentation_id, upload.id
+                )
+
+    if payload.sam2_segmentation_id is not None:
+        sam2_meta = load_saved_sam2_metadata(
+            settings.data_dir, payload.sam2_segmentation_id, upload.id
+        )
+        if segmentation_meta is None:
+            segmentation_meta = sam2_meta
+        elif str(payload.segmentation_id) != str(payload.sam2_segmentation_id):
+            segmentation_meta = {**segmentation_meta, "sam2Prompt": sam2_meta}
+
+    preprocessing_meta: dict[str, Any] | None = None
+    if payload.preprocessing_id is not None:
+        preprocessing_meta = load_saved_preprocessing_metadata(
+            settings.data_dir, payload.preprocessing_id, upload.id
         )
 
     region: Region | None = None
@@ -443,6 +489,7 @@ async def create_survey(
         climate_as_of=payload.environment_as_of,
         climate_evidence=climate_evidence_payload,
         segmentation=segmentation_meta,
+        preprocessing=preprocessing_meta,
         recommendations=[
             item.model_dump(mode="json", by_alias=True)
             for item in evidence_bundle.recommendations
@@ -506,6 +553,11 @@ async def create_survey(
         health=health_result,
         climate=climate_result,
         segmentation=segmentation_meta,
+        preprocessing=preprocessing_meta,
+        detection=None,
+        taxonomy=None,
+        xai=None,
+        environmental_models=None,
         recommendations=evidence_bundle.recommendations,
         rule_version=RULE_VERSION,
         warnings=evidence_bundle.warnings,

@@ -67,6 +67,27 @@ class Settings(BaseSettings):
     model_offline: bool = Field(default=False)
     skip_model_load: bool = Field(default=False)
 
+    # v0.3 additive capability flags & model/artifact paths
+    enable_preprocessing: bool = Field(default=True)
+    enable_sam2_segmentation: bool = Field(default=False)
+    sam2_model_id: str = Field(default="facebook/sam2.1-hiera-tiny")
+    sam2_model_revision: str = Field(
+        default="de431c4043854a71d8101e17995dfe596bf101a5"
+    )
+    sam2_max_dim: int = Field(default=1024, ge=256, le=2048)
+    enable_sst_forecast: bool = Field(default=False)
+    lstm_model_dir: Path = Field(default=Path("./models/v03/lstm"))
+    lstm_artifact_dir: Path = Field(default=Path("./artifacts/v03/lstm"))
+    enable_bleaching_risk_model: bool = Field(default=False)
+    xgboost_model_dir: Path = Field(default=Path("./models/v03/xgboost"))
+    xgboost_artifact_dir: Path = Field(default=Path("./artifacts/v03/xgboost"))
+    enable_coral_detection: bool = Field(default=False)
+    detector_weights_path: Path | None = Field(default=None)
+    enable_species_taxonomy: bool = Field(default=False)
+    taxonomy_weights_path: Path | None = Field(default=None)
+    enable_vit_xai: bool = Field(default=False)
+    enable_copernicus: bool = Field(default=False)
+
     max_upload_mb: int = Field(default=10, ge=1, le=100)
     max_image_pixels: int = Field(default=16_000_000, ge=4096)
     upload_expiry_hours: int = Field(default=24, ge=1)
@@ -78,9 +99,28 @@ class Settings(BaseSettings):
     serve_frontend: bool = Field(default=False)
     frontend_dist_dir: Path = Field(default=Path("./frontend/dist"))
 
-    @field_validator("data_dir", "hf_home", "frontend_dist_dir", mode="before")
+    @field_validator(
+        "data_dir",
+        "hf_home",
+        "frontend_dist_dir",
+        "lstm_model_dir",
+        "lstm_artifact_dir",
+        "xgboost_model_dir",
+        "xgboost_artifact_dir",
+        mode="before",
+    )
     @classmethod
     def _resolve_relative_dirs(cls, v: Any) -> Path:
+        root = resolve_repo_root()
+        return _resolve_repo_path(v, root)
+
+    @field_validator("detector_weights_path", "taxonomy_weights_path", mode="before")
+    @classmethod
+    def _resolve_optional_paths(cls, v: Any) -> Path | None:
+        if v is None:
+            return None
+        if isinstance(v, str) and not v.strip():
+            return None
         root = resolve_repo_root()
         return _resolve_repo_path(v, root)
 

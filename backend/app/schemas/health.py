@@ -4,6 +4,7 @@ from __future__ import annotations
 import datetime as dt
 from typing import Literal
 
+from app.schemas.capabilities import CapabilityInfo
 from app.schemas.common import CamelModel
 
 
@@ -45,3 +46,4 @@ class HealthResponse(CamelModel):
     segmentation: SegmentationHealth | None = None
     noaa_cache: NoaaCacheHealth
     version: str
+    capabilities: dict[str, CapabilityInfo] | None = None

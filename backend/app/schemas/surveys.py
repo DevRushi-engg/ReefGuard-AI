@@ -65,6 +65,11 @@ class SurveyCreateRequest(CamelModel):
     environment_as_of: dt.date | None = None
     pairing_confirmed: bool = False
     segmentation_id: uuid.UUID | None = None
+    preprocessing_id: uuid.UUID | None = None
+    sam2_segmentation_id: uuid.UUID | None = None
+    detection_id: uuid.UUID | None = None
+    enable_xai: bool = False
+    enable_taxonomy: bool = False
     notes: str = Field(default="", max_length=2000)
 
     @field_validator("environment_region_id", mode="before")
@@ -142,6 +147,11 @@ class SurveyRecord(CamelModel):
     health: HealthResult | None = None
     climate: ClimateResult | None = None
     segmentation: dict[str, Any] | None = None
+    preprocessing: dict[str, Any] | None = None
+    detection: dict[str, Any] | None = None
+    taxonomy: dict[str, Any] | None = None
+    xai: dict[str, Any] | None = None
+    environmental_models: dict[str, Any] | None = None
     recommendations: list[RecommendationItem]
     rule_version: str
     warnings: list[str]

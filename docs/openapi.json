@@ -107,6 +107,107 @@
         }
       }
     },
+    "/api/v1/capabilities": {
+      "get": {
+        "tags": [
+          "capabilities"
+        ],
+        "summary": "Get Capabilities",
+        "operationId": "get_capabilities_api_v1_capabilities_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapabilitiesResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/regions": {
       "get": {
         "tags": [
@@ -903,6 +1004,251 @@
         }
       }
     },
+    "/api/v1/uploads/{upload_id}/preprocess": {
+      "post": {
+        "tags": [
+          "preprocessing"
+        ],
+        "summary": "Preprocess Upload Endpoint",
+        "operationId": "preprocess_upload_endpoint_api_v1_uploads__upload_id__preprocess_post",
+        "parameters": [
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Upload Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PreprocessConfig"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PreprocessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads/{upload_id}/segment-sam2": {
+      "post": {
+        "tags": [
+          "sam2"
+        ],
+        "summary": "Segment Upload Sam2",
+        "operationId": "segment_upload_sam2_api_v1_uploads__upload_id__segment_sam2_post",
+        "parameters": [
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Upload Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Sam2SegmentRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Sam2SegmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/surveys": {
       "post": {
         "tags": [
@@ -1542,6 +1888,122 @@
         ],
         "title": "Body_create_upload_api_v1_uploads_post"
       },
+      "CapabilitiesResponse": {
+        "properties": {
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "capabilities": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/CapabilityInfo"
+            },
+            "type": "object",
+            "title": "Capabilities"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "capabilities"
+        ],
+        "title": "CapabilitiesResponse"
+      },
+      "CapabilityInfo": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "category": {
+            "type": "string",
+            "title": "Category"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "experimental",
+              "disabled",
+              "unavailable",
+              "failed",
+              "blocked"
+            ],
+            "title": "Status"
+          },
+          "enabled": {
+            "type": "boolean",
+            "title": "Enabled"
+          },
+          "liveIntegrated": {
+            "type": "boolean",
+            "title": "Liveintegrated"
+          },
+          "modelId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Modelid"
+          },
+          "revision": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Revision"
+          },
+          "license": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "License"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          },
+          "errorCode": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Errorcode"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "category",
+          "status",
+          "enabled",
+          "liveIntegrated",
+          "disclaimer"
+        ],
+        "title": "CapabilityInfo"
+      },
       "ClimateResult": {
         "properties": {
           "stationId": {
@@ -1881,6 +2343,20 @@
           "version": {
             "type": "string",
             "title": "Version"
+          },
+          "capabilities": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "$ref": "#/components/schemas/CapabilityInfo"
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Capabilities"
           }
         },
         "type": "object",
@@ -2314,6 +2790,122 @@
         ],
         "title": "PixelBox"
       },
+      "PreprocessConfig": {
+        "properties": {
+          "whiteBalance": {
+            "type": "string",
+            "enum": [
+              "none",
+              "gray_world",
+              "shades_of_gray"
+            ],
+            "title": "Whitebalance",
+            "default": "gray_world"
+          },
+          "claheEnabled": {
+            "type": "boolean",
+            "title": "Claheenabled",
+            "default": true
+          },
+          "claheClipLimit": {
+            "type": "number",
+            "maximum": 4.0,
+            "minimum": 0.5,
+            "title": "Clahecliplimit",
+            "default": 2.0
+          },
+          "claheTileGridSize": {
+            "type": "integer",
+            "maximum": 16.0,
+            "minimum": 4.0,
+            "title": "Clahetilegridsize",
+            "default": 8
+          },
+          "contrastAlpha": {
+            "type": "number",
+            "maximum": 1.4,
+            "minimum": 0.8,
+            "title": "Contrastalpha",
+            "default": 1.05
+          },
+          "denoiseMethod": {
+            "type": "string",
+            "enum": [
+              "none",
+              "bilateral",
+              "gaussian"
+            ],
+            "title": "Denoisemethod",
+            "default": "bilateral"
+          },
+          "denoiseStrength": {
+            "type": "integer",
+            "maximum": 15.0,
+            "minimum": 1.0,
+            "title": "Denoisestrength",
+            "default": 5
+          }
+        },
+        "type": "object",
+        "title": "PreprocessConfig"
+      },
+      "PreprocessResponse": {
+        "properties": {
+          "preprocessId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Preprocessid"
+          },
+          "uploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Uploadid"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "previewUrl": {
+            "type": "string",
+            "title": "Previewurl"
+          },
+          "config": {
+            "$ref": "#/components/schemas/PreprocessConfig"
+          },
+          "appliedToClassifier": {
+            "type": "boolean",
+            "title": "Appliedtoclassifier",
+            "default": false
+          },
+          "elapsedMs": {
+            "type": "number",
+            "title": "Elapsedms"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "preprocessId",
+          "uploadId",
+          "width",
+          "height",
+          "previewUrl",
+          "config",
+          "elapsedMs",
+          "warnings"
+        ],
+        "title": "PreprocessResponse"
+      },
       "RecommendationItem": {
         "properties": {
           "ruleId": {
@@ -2503,6 +3095,167 @@
           "hardCoralPixels"
         ],
         "title": "RoiCandidate"
+      },
+      "Sam2Point": {
+        "properties": {
+          "x": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Y"
+          },
+          "label": {
+            "type": "integer",
+            "enum": [
+              0,
+              1
+            ],
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "x",
+          "y",
+          "label"
+        ],
+        "title": "Sam2Point"
+      },
+      "Sam2SegmentRequest": {
+        "properties": {
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/Sam2Point"
+            },
+            "type": "array",
+            "maxItems": 16,
+            "title": "Points"
+          },
+          "box": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RoiBox"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "preprocessId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preprocessid"
+          }
+        },
+        "type": "object",
+        "title": "Sam2SegmentRequest"
+      },
+      "Sam2SegmentResponse": {
+        "properties": {
+          "segmentationId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Segmentationid"
+          },
+          "uploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Uploadid"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "maskUrl": {
+            "type": "string",
+            "title": "Maskurl"
+          },
+          "overlayUrl": {
+            "type": "string",
+            "title": "Overlayurl"
+          },
+          "hardCoralPixelCount": {
+            "type": "integer",
+            "title": "Hardcoralpixelcount"
+          },
+          "visibleSelectedFraction": {
+            "type": "number",
+            "title": "Visibleselectedfraction"
+          },
+          "roiCandidate": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/RoiBox"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "predictedIou": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Predictediou"
+          },
+          "elapsedMs": {
+            "type": "number",
+            "title": "Elapsedms"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "segmentationId",
+          "uploadId",
+          "width",
+          "height",
+          "modelId",
+          "revision",
+          "maskUrl",
+          "overlayUrl",
+          "hardCoralPixelCount",
+          "visibleSelectedFraction",
+          "elapsedMs",
+          "warnings"
+        ],
+        "title": "Sam2SegmentResponse"
       },
       "SegmentationHealth": {
         "properties": {
@@ -2764,6 +3517,52 @@
             ],
             "title": "Segmentationid"
           },
+          "preprocessingId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preprocessingid"
+          },
+          "sam2SegmentationId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sam2Segmentationid"
+          },
+          "detectionId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detectionid"
+          },
+          "enableXai": {
+            "type": "boolean",
+            "title": "Enablexai",
+            "default": false
+          },
+          "enableTaxonomy": {
+            "type": "boolean",
+            "title": "Enabletaxonomy",
+            "default": false
+          },
           "notes": {
             "type": "string",
             "maxLength": 2000,
@@ -2980,6 +3779,66 @@
               }
             ],
             "title": "Segmentation"
+          },
+          "preprocessing": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preprocessing"
+          },
+          "detection": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detection"
+          },
+          "taxonomy": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Taxonomy"
+          },
+          "xai": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Xai"
+          },
+          "environmentalModels": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Environmentalmodels"
           },
           "recommendations": {
             "items": {

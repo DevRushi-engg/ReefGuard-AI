@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import (
     get_app_settings,
+    get_sam2_service,
     get_segmentation_service,
     get_vision_classifier,
 )
@@ -20,6 +21,7 @@ from app.schemas.health import (
     NoaaCacheHealth,
     SegmentationHealth,
 )
+from app.services.capabilities import build_capabilities_map
 from app.services.segmentation import SegmentationService
 from app.services.vision import VisionClassifier
 
@@ -32,6 +34,7 @@ def get_health(
     settings: Settings = Depends(get_app_settings),
     vision: VisionClassifier = Depends(get_vision_classifier),
     segmentation: SegmentationService = Depends(get_segmentation_service),
+    sam2=Depends(get_sam2_service),
 ) -> HealthResponse:
     db_status, db_latency_ms = check_db_health(db)
 
@@ -83,4 +86,10 @@ def get_health(
             newest_fetched_at=newest_fetched_at,
         ),
         version=settings.reefguard_version,
+        capabilities=build_capabilities_map(
+            settings,
+            vision=vision,
+            segmentation=segmentation,
+            sam2=sam2,
+        ),
     )

@@ -22,6 +22,7 @@ from app.exceptions import AppError
 from app.models import Region, Survey
 from app.schemas.common import ErrorDetail, ErrorEnvelope
 from app.services.climate import ALLOWLISTED_STATIONS
+from app.services.sam2_segmentation import Sam2Service
 from app.services.segmentation import SegmentationService
 from app.services.storage import ensure_data_dirs
 from app.services.vision import VisionClassifier
@@ -76,6 +77,7 @@ def create_app(
         ensure_data_dirs(settings.data_dir)
         vision: VisionClassifier = app.state.vision
         segmentation: SegmentationService = app.state.segmentation
+        sam2: Sam2Service = app.state.sam2
         try:
             _seed_regions_if_missing()
             _recover_interrupted_running_surveys()
@@ -94,6 +96,7 @@ def create_app(
                         type(exc).__name__,
                     )
             segmentation.load()
+            sam2.load()
         try:
             yield
         finally:
@@ -123,6 +126,7 @@ def create_app(
     app.state.settings = settings
     app.state.vision = VisionClassifier(settings)
     app.state.segmentation = SegmentationService(settings, app.state.vision)
+    app.state.sam2 = Sam2Service(settings, app.state.vision)
 
     app.add_middleware(
         CORSMiddleware,

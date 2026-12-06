@@ -1,0 +1,272 @@
+import React, { useRef, useState } from 'react';
+import { Crosshair, Eye, EyeOff, Trash2, Undo2 } from 'lucide-react';
+import { buildApiUrl } from '../lib/api';
+import {
+  segmentUploadSam2,
+  type Sam2Point,
+  type Sam2SegmentResponse,
+} from '../lib/v03_vision';
+import type { RoiBox } from '../types/api';
+
+interface Sam2PromptPanelProps {
+  uploadId: string;
+  previewUrl: string;
+  enabled: boolean;
+  currentRoi: RoiBox;
+  preprocessId?: string | null;
+  result: Sam2SegmentResponse | null;
+  onResultChange: (next: Sam2SegmentResponse | null) => void;
+  onApplyRoi: (roi: RoiBox) => void;
+}
+
+export function Sam2PromptPanel({
+  uploadId,
+  previewUrl,
+  enabled,
+  currentRoi,
+  preprocessId = null,
+  result,
+  onResultChange,
+  onApplyRoi,
+}: Sam2PromptPanelProps) {
+  const imgRef = useRef<HTMLImageElement | null>(null);
+  const [points, setPoints] = useState<Sam2Point[]>([]);
+  const [activeLabel, setActiveLabel] = useState<1 | 0>(1);
+  const [includeBox, setIncludeBox] = useState<boolean>(false);
+  const [showOverlay, setShowOverlay] = useState<boolean>(true);
+  const [busy, setBusy] = useState<boolean>(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  if (!enabled) {
+    return null;
+  }
+
+  const handleImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    const img = imgRef.current;
+    if (!img) return;
+    const rect = img.getBoundingClientRect();
+    if (rect.width <= 0 || rect.height <= 0) return;
+    const nx = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+    const ny = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
+    setPoints((prev) =>
+      prev.length >= 16
+        ? prev
+        : [...prev, { x: Number(nx.toFixed(4)), y: Number(ny.toFixed(4)), label: activeLabel }],
+    );
+  };
+
+  const handleRunSam2 = async () => {
+    if (points.length === 0 && !includeBox) {
+      setErrorMsg('Click at least one prompt point on the image or enable the ROI box prompt.');
+      return;
+    }
+    setBusy(true);
+    setErrorMsg(null);
+    try {
+      const resp = await segmentUploadSam2(uploadId, {
+        points,
+        box: includeBox ? currentRoi : null,
+        preprocessId,
+      });
+      onResultChange(resp);
+      setShowOverlay(true);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'SAM2 segmentation failed.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <section
+      aria-label="SAM2.1 promptable coral segmentation"
+      className="rounded-xl border border-[#DCE5EB] bg-white p-4 shadow-sm"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <Crosshair className="h-4 w-4 text-[#087F83]" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[#172D3B]">
+            SAM2.1 Promptable Foreground Mask (Experimental)
+          </h3>
+        </div>
+
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setActiveLabel(1)}
+            className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+              activeLabel === 1
+                ? 'bg-[#087F83] text-white'
+                : 'border border-[#DCE5EB] bg-white text-[#526879]'
+            }`}
+          >
+            + Foreground Point
+          </button>
+          <button
+            type="button"
+            onClick={() => setActiveLabel(0)}
+            className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+              activeLabel === 0
+                ? 'bg-[#AD3737] text-white'
+                : 'border border-[#DCE5EB] bg-white text-[#526879]'
+            }`}
+          >
+            − Background Point
+          </button>
+          <button
+            type="button"
+            disabled={points.length === 0}
+            onClick={() => setPoints((prev) => prev.slice(0, -1))}
+            className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2 py-1 text-xs text-[#172D3B] disabled:opacity-50"
+          >
+            <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
+            Undo
+          </button>
+          <button
+            type="button"
+            disabled={points.length === 0 && !result}
+            onClick={() => {
+              setPoints([]);
+              onResultChange(null);
+            }}
+            className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2 py-1 text-xs text-[#172D3B] disabled:opacity-50"
+          >
+            <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
+            Clear
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#526879]">
+        <label className="inline-flex items-center gap-1.5">
+          <input
+            type="checkbox"
+            checked={includeBox}
+            onChange={(e) => setIncludeBox(e.target.checked)}
+          />
+          Include current ROI box as SAM2 bounding-box prompt
+        </label>
+
+        <div className="flex items-center gap-2">
+          {result && (
+            <button
+              type="button"
+              onClick={() => setShowOverlay((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B]"
+            >
+              {showOverlay ? (
+                <>
+                  <EyeOff className="h-3.5 w-3.5" aria-hidden="true" />
+                  Show Original
+                </>
+              ) : (
+                <>
+                  <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                  Show SAM2 Mask
+                </>
+              )}
+            </button>
+          )}
+          <button
+            type="button"
+            disabled={busy || (points.length === 0 && !includeBox)}
+            onClick={handleRunSam2}
+            className="rounded-md bg-[#102D43] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
+          >
+            {busy ? 'Running SAM2…' : `Run SAM2 Prompt (${points.length} pts)`}
+          </button>
+        </div>
+      </div>
+
+      <div className="mt-3">
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label="Click to add SAM2 foreground or background prompt points"
+          onClick={handleImageClick}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              setPoints((prev) =>
+                prev.length >= 16 ? prev : [...prev, { x: 0.5, y: 0.5, label: activeLabel }],
+              );
+            }
+          }}
+          className="relative inline-block max-w-full cursor-crosshair overflow-hidden rounded-lg border border-[#DCE5EB] bg-slate-900/5"
+        >
+          <img
+            ref={imgRef}
+            src={buildApiUrl(previewUrl)}
+            alt="SAM2 prompt canvas"
+            className="block max-h-80 w-auto max-w-full object-contain"
+            draggable={false}
+          />
+          {result && showOverlay && (
+            <img
+              src={buildApiUrl(result.overlayUrl)}
+              alt="SAM2 binary foreground mask overlay"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain"
+              draggable={false}
+            />
+          )}
+          {includeBox && (
+            <div
+              style={{
+                left: `${currentRoi.x * 100}%`,
+                top: `${currentRoi.y * 100}%`,
+                width: `${currentRoi.w * 100}%`,
+                height: `${currentRoi.h * 100}%`,
+              }}
+              className="pointer-events-none absolute border-2 border-dashed border-amber-400"
+            />
+          )}
+          {points.map((pt, idx) => (
+            <span
+              key={`${idx}-${pt.x}-${pt.y}`}
+              style={{ left: `${pt.x * 100}%`, top: `${pt.y * 100}%` }}
+              className={`pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow ${
+                pt.label === 1 ? 'bg-[#087F83]' : 'bg-[#AD3737]'
+              }`}
+            />
+          ))}
+        </div>
+      </div>
+
+      {errorMsg && (
+        <p role="alert" className="mt-2 text-xs font-medium text-[#AD3737]">
+          {errorMsg}
+        </p>
+      )}
+
+      {result && (
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2.5 text-xs text-[#172D3B]">
+          <div className="space-y-0.5 tabular-nums">
+            <p>
+              Selected foreground:{' '}
+              <span className="font-mono font-semibold">
+                {(result.visibleSelectedFraction * 100).toFixed(1)}%
+              </span>{' '}
+              ({result.hardCoralPixelCount.toLocaleString()} px)
+              {result.predictedIou !== null && result.predictedIou !== undefined && (
+                <> · IoU score {result.predictedIou.toFixed(3)}</>
+              )}{' '}
+              · {result.elapsedMs.toFixed(0)} ms
+            </p>
+            <p className="text-[11px] text-[#526879]">
+              Class-agnostic prompt mask only — verify hard coral manually before submitting.
+            </p>
+          </div>
+          {result.roiCandidate && (
+            <button
+              type="button"
+              onClick={() => onApplyRoi(result.roiCandidate!)}
+              className="rounded-md border border-[#087F83] bg-white px-2.5 py-1 text-xs font-medium text-[#087F83] hover:bg-[#087F83]/5"
+            >
+              Use SAM2 ROI Box
+            </button>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
