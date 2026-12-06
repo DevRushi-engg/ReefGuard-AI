@@ -212,6 +212,7 @@ export interface SurveyCreateRequest {
   preprocessingId?: string | null;
   sam2SegmentationId?: string | null;
   detectionId?: string | null;
+  selectedDetectionBoxId?: string | null;
   enableXai?: boolean;
   enableTaxonomy?: boolean;
   notes?: string;

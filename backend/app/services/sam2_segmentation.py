@@ -21,6 +21,7 @@ from app.models import Upload
 from app.schemas.sam2 import Sam2SegmentRequest, Sam2SegmentResponse
 from app.schemas.surveys import RoiBox
 from app.services.image_validation import MIN_SIDE_PX
+from app.services.preprocessing import load_saved_preprocessing_metadata
 from app.services.storage import (
     atomic_write_bytes,
     create_artifact_record,
@@ -287,6 +288,12 @@ class Sam2Service:
                 message="Upload image file is missing on disk.",
             )
 
+        preprocess_meta: dict[str, Any] | None = None
+        if request_payload.preprocess_id is not None:
+            preprocess_meta = load_saved_preprocessing_metadata(
+                self._settings.data_dir, request_payload.preprocess_id, upload.id
+            )
+
         with Image.open(preview_path) as im:
             rgb = im.convert("RGB")
         orig_w, orig_h = rgb.size
@@ -326,6 +333,10 @@ class Sam2Service:
             "SAM2.1 produces a class-agnostic promptable foreground mask, not a coral taxonomy or health label.",
             "Manual hard-coral ROI confirmation remains required before M1 health classification.",
         ]
+        if preprocess_meta is not None:
+            warnings_list.append(
+                "SAM2.1 ran on original EXIF-stripped RGB image; preprocessId was recorded for inspection provenance only."
+            )
         if max(orig_w, orig_h) > self.max_dim:
             warnings_list.append(
                 f"Input resized to longest side <= {self.max_dim}px for bounded CPU inference, then nearest-neighbor upsampled to {orig_w}x{orig_h}."
@@ -355,17 +366,20 @@ class Sam2Service:
         meta_path = resolve_artifact_path(
             self._settings.data_dir, f"sam2/{seg_id}.json"
         )
+        meta_payload: dict[str, Any] = {
+            **response.model_dump(mode="json", by_alias=True),
+            "method": "sam2_prompt",
+            "prompt": request_payload.model_dump(mode="json", by_alias=True),
+            "preprocessId": str(request_payload.preprocess_id)
+            if request_payload.preprocess_id is not None
+            else None,
+            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        }
+        if preprocess_meta is not None:
+            meta_payload["preprocessing"] = preprocess_meta
         atomic_write_bytes(
             meta_path,
-            json.dumps(
-                {
-                    **response.model_dump(mode="json", by_alias=True),
-                    "method": "sam2_prompt",
-                    "prompt": request_payload.model_dump(mode="json", by_alias=True),
-                    "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-                },
-                indent=2,
-            ).encode("utf-8"),
+            json.dumps(meta_payload, indent=2).encode("utf-8"),
         )
         return response
 

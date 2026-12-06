@@ -10,6 +10,7 @@ import {
   Loader2,
   ShieldCheck,
   SlidersHorizontal,
+  ScanSearch,
 } from 'lucide-react';
 import { ApiError, buildApiUrl, downloadSurveyReportPdf } from '../lib/api';
 import { formatNumber, formatUtcTimestamp } from '../lib/noaa';
@@ -59,23 +60,61 @@ export function SurveyResultView({
     }
   };
 
+  type Sam2MetaShape = {
+    segmentationId?: string;
+    method?: string;
+    modelId?: string;
+    revision?: string;
+    overlayUrl?: string;
+    maskUrl?: string;
+    visibleSelectedFraction?: number;
+    hardCoralPixelCount?: number;
+    predictedIou?: number | null;
+    elapsedMs?: number;
+    prompt?: {
+      points?: Array<{ x: number; y: number; label: number }>;
+      box?: { x: number; y: number; w: number; h: number } | null;
+      preprocessId?: string | null;
+    };
+  };
+
   const seg = survey.segmentation as
+    | (Sam2MetaShape & {
+        allowlistVersion?: string;
+        visibleHardCoralFraction?: number;
+        classCounts?: SemanticClassStat[];
+        sam2Prompt?: Sam2MetaShape;
+      })
+    | null
+    | undefined;
+
+  const det = survey.detection as
     | {
-        segmentationId?: string;
-        method?: string;
+        detectionId?: string;
         modelId?: string;
         revision?: string;
-        allowlistVersion?: string;
+        confidenceThreshold?: number;
+        selectedBoxId?: string | null;
         overlayUrl?: string;
-        maskUrl?: string;
-        visibleHardCoralFraction?: number;
-        visibleSelectedFraction?: number;
-        hardCoralPixelCount?: number;
         elapsedMs?: number;
-        classCounts?: SemanticClassStat[];
+        boxes?: Array<{
+          id: string;
+          x: number;
+          y: number;
+          w: number;
+          h: number;
+          confidence: number;
+          label: string;
+        }>;
       }
     | null
     | undefined;
+
+  const detBoxes = Array.isArray(det?.boxes) ? det.boxes : [];
+  const selectedDetBox =
+    det?.selectedBoxId && detBoxes.length > 0
+      ? detBoxes.find((b) => b.id === det.selectedBoxId) ?? null
+      : null;
 
   const segFraction =
     typeof seg?.visibleHardCoralFraction === 'number'
@@ -475,6 +514,111 @@ export function SurveyResultView({
                     ))}
                 </div>
               )}
+
+              {seg.method === 'sam2_prompt' && (
+                <div className="rounded border border-[#DCE5EB] bg-white px-3 py-2 text-[11px] text-[#526879] tabular-nums">
+                  {seg.modelId && (
+                    <span>
+                      Model: <span className="font-mono text-[#172D3B]">{seg.modelId}</span>
+                      {' · '}
+                    </span>
+                  )}
+                  {typeof seg.predictedIou === 'number' && (
+                    <span>
+                      Predicted IoU:{' '}
+                      <strong className="font-mono text-[#172D3B]">
+                        {seg.predictedIou.toFixed(3)}
+                      </strong>
+                      {' · '}
+                    </span>
+                  )}
+                  <span>
+                    Prompt: {seg.prompt?.points?.length ?? 0} pt(s)
+                    {seg.prompt?.box
+                      ? ` · box (${seg.prompt.box.x.toFixed(3)}, ${seg.prompt.box.y.toFixed(
+                          3,
+                        )}, ${seg.prompt.box.w.toFixed(3)}, ${seg.prompt.box.h.toFixed(3)})`
+                      : ''}
+                  </span>
+                </div>
+              )}
+
+              {seg.sam2Prompt && (
+                <div className="space-y-1.5 rounded border border-teal-200 bg-white p-2.5 text-xs text-[#172D3B] tabular-nums">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <span className="font-semibold">SAM2.1 Prompt Refinement</span>
+                    {seg.sam2Prompt.modelId && (
+                      <span className="font-mono text-[11px] text-[#526879]">
+                        {seg.sam2Prompt.modelId}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-[11px] text-[#526879]">
+                    Selected foreground:{' '}
+                    <strong className="font-mono text-[#087F83]">
+                      {typeof seg.sam2Prompt.visibleSelectedFraction === 'number'
+                        ? `${(seg.sam2Prompt.visibleSelectedFraction * 100).toFixed(2)}%`
+                        : '—'}
+                    </strong>
+                    {typeof seg.sam2Prompt.predictedIou === 'number' &&
+                      ` · IoU ${seg.sam2Prompt.predictedIou.toFixed(3)}`}
+                    {` · ${seg.sam2Prompt.prompt?.points?.length ?? 0} pt(s)`}
+                    {seg.sam2Prompt.prompt?.box
+                      ? ` · box (${seg.sam2Prompt.prompt.box.x.toFixed(
+                          3,
+                        )}, ${seg.sam2Prompt.prompt.box.y.toFixed(
+                          3,
+                        )}, ${seg.sam2Prompt.prompt.box.w.toFixed(
+                          3,
+                        )}, ${seg.sam2Prompt.prompt.box.h.toFixed(3)})`
+                      : ''}
+                  </p>
+                </div>
+              )}
+            </div>
+          )}
+
+          {/* Optional v0.3 Coral Detection Provenance */}
+          {det && (
+            <div className="mt-5 space-y-2 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="flex items-center gap-1.5 font-semibold text-[#172D3B]">
+                  <ScanSearch className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
+                  Coral Region Detection Provenance (YOLO11)
+                </h4>
+                {det.modelId && (
+                  <span className="font-mono text-[11px] text-[#526879]">
+                    {det.modelId}
+                    {det.revision ? `@${det.revision.slice(0, 12)}` : ''}
+                  </span>
+                )}
+              </div>
+              <div className="rounded border border-[#DCE5EB] bg-white px-3 py-2 text-[11px] text-[#526879] tabular-nums">
+                <span>
+                  Candidate boxes:{' '}
+                  <strong className="font-mono text-[#172D3B]">{detBoxes.length}</strong>
+                </span>
+                {typeof det.confidenceThreshold === 'number' && (
+                  <span>
+                    {' · '}Threshold:{' '}
+                    <strong className="font-mono text-[#172D3B]">
+                      {det.confidenceThreshold.toFixed(2)}
+                    </strong>
+                  </span>
+                )}
+                <span>
+                  {' · '}Selected box:{' '}
+                  <strong className="font-mono text-[#172D3B]">
+                    {det.selectedBoxId ?? 'None'}
+                  </strong>
+                </span>
+                {selectedDetBox && (
+                  <span>
+                    {' '}
+                    ({selectedDetBox.label}, {(selectedDetBox.confidence * 100).toFixed(1)}%)
+                  </span>
+                )}
+              </div>
             </div>
           )}
 

@@ -588,3 +588,498 @@ def test_audit_artifacts_leakage_and_split_integrity_if_present() -> None:
         te = json.loads(tax_eval.read_text())
         assert te["dataset"].startswith("EPFL-ECEO/coralscapes")
         assert te["level"] == "morphology"
+
+
+# ---------------------------------------------------------------------------
+# Milestone M1 extensions: preprocessId, selectedDetectionBoxId, PDF & hash parity
+# ---------------------------------------------------------------------------
+
+
+def _extract_pdf_text(pdf_bytes: bytes) -> str:
+    """Decompress ReportLab ASCII85+FlateDecode PDF streams and collect literal text."""
+    import base64
+    import re
+    import zlib
+
+    chunks: list[str] = []
+    for match in re.finditer(rb"stream[\r\n]+(.*?)endstream", pdf_bytes, re.DOTALL):
+        raw_stream = match.group(1).strip()
+        if raw_stream.endswith(b"~>"):
+            try:
+                raw_stream = base64.a85decode(raw_stream, adobe=True)
+            except ValueError:
+                pass
+        try:
+            decompressed = zlib.decompress(raw_stream)
+        except zlib.error:
+            decompressed = raw_stream
+        chunks.append(decompressed.decode("latin-1", errors="replace"))
+    joined = "\n".join(chunks)
+    literals = [
+        m.replace(r"\(", "(").replace(r"\)", ")").replace(r"\\", "\\")
+        for m in re.findall(r"\(((?:\\.|[^()\\])*)\)", joined)
+    ]
+    return "".join(literals) + "\n" + joined
+
+
+def test_detect_and_sam2_preprocess_id_validation_and_provenance(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    fake_onnx = tmp_path / "coral_det_m1.onnx"
+    fake_onnx.write_bytes(b"placeholder-onnx")
+    sha = hashlib.sha256(fake_onnx.read_bytes()).hexdigest()
+    fake_onnx.with_suffix(".json").write_text(
+        json.dumps(
+            {
+                "modelId": "yolo11n-coral-m1-test",
+                "revision": "rev-m1",
+                "classes": ["hard_coral"],
+                "imgsz": 640,
+                "sha256": sha,
+            }
+        )
+    )
+
+    db_url = f"sqlite+pysqlite:///{tmp_path / 'm1_prep.sqlite3'}"
+    settings = Settings(
+        app_env="test",
+        database_url=db_url,
+        data_dir=tmp_path / "artifacts",
+        hf_home=HF_CACHE,
+        model_offline=True,
+        skip_model_load=False,
+        enable_preprocessing=True,
+        enable_coral_detection=True,
+        enable_sam2_segmentation=True,
+        detector_weights_path=fake_onnx,
+    )
+    configure_db(db_url)
+    Base.metadata.create_all(bind=get_engine())
+    try:
+        app = create_app(settings_override=settings, load_model_on_startup=False)
+
+        class _FakeInput:
+            name = "images"
+
+        class _FakeOutput:
+            shape = [1, 5, 1]
+
+        class _FakeSession:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_inputs(self):
+                return [_FakeInput()]
+
+            def get_outputs(self):
+                return [_FakeOutput()]
+
+            def run(self, _out, _feed):
+                arr = np.zeros((1, 5, 1), dtype=np.float32)
+                arr[0, :, 0] = [320.0, 320.0, 200.0, 160.0, 0.92]
+                return [arr]
+
+        monkeypatch.setattr("onnxruntime.InferenceSession", _FakeSession)
+        app.state.coral_detector.load()
+        assert app.state.coral_detector.is_ready, app.state.coral_detector.error_code
+
+        # Stub SAM2 ready state without loading HF checkpoint
+        sam2 = app.state.sam2
+        sam2._status = "ready"
+        sam2._error_code = None
+        sam2._processor = object()
+        sam2._model = object()
+
+        def _fake_sam2_infer(rgb_image: Image.Image, _req) -> tuple[np.ndarray, float, float]:
+            w, h = rgb_image.size
+            mask = np.zeros((h, w), dtype=np.bool_)
+            mask[h // 4 : (3 * h) // 4, w // 4 : (3 * w) // 4] = True
+            return mask, 0.89, 11.2
+
+        monkeypatch.setattr(sam2, "_infer_prompt_sync", _fake_sam2_infer)
+
+        with TestClient(app) as client:
+            up1 = client.post(
+                "/api/v1/uploads",
+                files={"image": ("reef1.png", _make_png_bytes(320, 240), "image/png")},
+            )
+            up2 = client.post(
+                "/api/v1/uploads",
+                files={"image": ("reef2.png", _make_png_bytes(320, 240), "image/png")},
+            )
+            assert up1.status_code == 201 and up2.status_code == 201
+            upload_1 = up1.json()["uploadId"]
+            upload_2 = up2.json()["uploadId"]
+
+            # Create preprocessing on upload_1
+            prep_r = client.post(f"/api/v1/uploads/{upload_1}/preprocess", json={})
+            assert prep_r.status_code == 200, prep_r.text
+            prep_id = prep_r.json()["preprocessId"]
+
+            missing_prep = str(uuid.uuid4())
+
+            # 1. Nonexistent preprocessId -> 404 PREPROCESSING_NOT_FOUND
+            det_404 = client.post(
+                f"/api/v1/uploads/{upload_1}/detect",
+                json={"preprocessId": missing_prep},
+            )
+            assert det_404.status_code == 404
+            assert det_404.json()["error"]["code"] == "PREPROCESSING_NOT_FOUND"
+
+            sam_404 = client.post(
+                f"/api/v1/uploads/{upload_1}/segment-sam2",
+                json={"points": [{"x": 0.5, "y": 0.5, "label": 1}], "preprocessId": missing_prep},
+            )
+            assert sam_404.status_code == 404
+            assert sam_404.json()["error"]["code"] == "PREPROCESSING_NOT_FOUND"
+
+            # 2. Mismatched uploadId -> 422 PREPROCESSING_UPLOAD_MISMATCH
+            det_422 = client.post(
+                f"/api/v1/uploads/{upload_2}/detect",
+                json={"preprocessId": prep_id},
+            )
+            assert det_422.status_code == 422
+            assert det_422.json()["error"]["code"] == "PREPROCESSING_UPLOAD_MISMATCH"
+
+            sam_422 = client.post(
+                f"/api/v1/uploads/{upload_2}/segment-sam2",
+                json={"points": [{"x": 0.5, "y": 0.5, "label": 1}], "preprocessId": prep_id},
+            )
+            assert sam_422.status_code == 422
+            assert sam_422.json()["error"]["code"] == "PREPROCESSING_UPLOAD_MISMATCH"
+
+            # 3. Valid preprocessId -> 200 + saved provenance JSON
+            det_ok = client.post(
+                f"/api/v1/uploads/{upload_1}/detect",
+                json={"confidenceThreshold": 0.25, "preprocessId": prep_id},
+            )
+            assert det_ok.status_code == 200, det_ok.text
+            det_body = det_ok.json()
+            saved_det = load_saved_detection_metadata(
+                settings.data_dir, uuid.UUID(det_body["detectionId"]), uuid.UUID(upload_1)
+            )
+            assert saved_det["preprocessId"] == prep_id
+            assert saved_det["preprocessing"]["preprocessId"] == prep_id
+
+            from app.services.sam2_segmentation import load_saved_sam2_metadata
+
+            sam_ok = client.post(
+                f"/api/v1/uploads/{upload_1}/segment-sam2",
+                json={
+                    "points": [],
+                    "box": {"x": 0.2, "y": 0.2, "w": 0.5, "h": 0.5},
+                    "preprocessId": prep_id,
+                },
+            )
+            assert sam_ok.status_code == 200, sam_ok.text
+            sam_body = sam_ok.json()
+            saved_sam = load_saved_sam2_metadata(
+                settings.data_dir, uuid.UUID(sam_body["segmentationId"]), uuid.UUID(upload_1)
+            )
+            assert saved_sam["preprocessId"] == prep_id
+            assert saved_sam["preprocessing"]["preprocessId"] == prep_id
+    finally:
+        get_engine().dispose()
+
+
+def test_survey_selected_detection_box_validation_persistence_pdf_and_hash_parity(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from app.api.surveys import _canonical_request_hash
+    from app.models import AnalysisResult
+    from app.schemas.surveys import SurveyCreateRequest
+    from app.services.vision import InferenceOutput
+
+    # 1. _canonical_request_hash parity with v0.2.1 when selectedDetectionBoxId is None
+    uid = uuid.uuid4()
+    req_v03_none = SurveyCreateRequest(
+        upload_id=uid,
+        roi={"x": 0.1, "y": 0.1, "w": 0.5, "h": 0.5},
+        roi_method="manual",
+        hard_coral_confirmed=True,
+        selected_detection_box_id=None,
+    )
+    v021_dict = {
+        "uploadId": str(uid),
+        "roi": {"x": 0.1, "y": 0.1, "w": 0.5, "h": 0.5},
+        "roiMethod": "manual",
+        "hardCoralConfirmed": True,
+        "imageOrigin": {
+            "label": None,
+            "lat": None,
+            "lon": None,
+            "capturedOn": None,
+            "provenance": "unknown",
+        },
+        "environmentRegionId": None,
+        "environmentAsOf": None,
+        "pairingConfirmed": False,
+        "segmentationId": None,
+        "notes": "",
+    }
+    expected_v021_hash = hashlib.sha256(
+        json.dumps(v021_dict, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    ).hexdigest()
+    assert _canonical_request_hash(req_v03_none) == expected_v021_hash
+
+    req_with_box = SurveyCreateRequest(
+        upload_id=uid,
+        roi={"x": 0.1, "y": 0.1, "w": 0.5, "h": 0.5},
+        roi_method="manual",
+        hard_coral_confirmed=True,
+        detection_id=uuid.uuid4(),
+        selected_detection_box_id="det-1",
+    )
+    assert _canonical_request_hash(req_with_box) != expected_v021_hash
+
+    # 2. Full API workflow: detection + SAM2 box prompt -> survey validation, DB persistence, PDF export
+    fake_onnx = tmp_path / "coral_det_survey.onnx"
+    fake_onnx.write_bytes(b"placeholder-onnx")
+    sha = hashlib.sha256(fake_onnx.read_bytes()).hexdigest()
+    fake_onnx.with_suffix(".json").write_text(
+        json.dumps(
+            {
+                "modelId": "yolo11n-coral-survey-test",
+                "revision": "rev-survey-1",
+                "classes": ["hard_coral"],
+                "imgsz": 640,
+                "sha256": sha,
+            }
+        )
+    )
+
+    db_url = f"sqlite+pysqlite:///{tmp_path / 'm1_survey_det.sqlite3'}"
+    settings = Settings(
+        app_env="test",
+        database_url=db_url,
+        data_dir=tmp_path / "artifacts",
+        hf_home=HF_CACHE,
+        model_offline=True,
+        skip_model_load=False,
+        enable_coral_detection=True,
+        enable_sam2_segmentation=True,
+        enable_report_export=True,
+        detector_weights_path=fake_onnx,
+    )
+    configure_db(db_url)
+    Base.metadata.create_all(bind=get_engine())
+    try:
+        app = create_app(settings_override=settings, load_model_on_startup=False)
+
+        class _FakeInput:
+            name = "images"
+
+        class _FakeOutput:
+            shape = [1, 5, 2]
+
+        class _FakeSession:
+            def __init__(self, *_args, **_kwargs):
+                pass
+
+            def get_inputs(self):
+                return [_FakeInput()]
+
+            def get_outputs(self):
+                return [_FakeOutput()]
+
+            def run(self, _out, _feed):
+                arr = np.zeros((1, 5, 2), dtype=np.float32)
+                arr[0, :, 0] = [320.0, 320.0, 220.0, 180.0, 0.91]
+                arr[0, :, 1] = [160.0, 260.0, 120.0, 100.0, 0.72]
+                return [arr]
+
+        monkeypatch.setattr("onnxruntime.InferenceSession", _FakeSession)
+        app.state.coral_detector.load()
+        assert app.state.coral_detector.is_ready
+
+        # Stub SAM2 & Vision M1 classifier
+        sam2 = app.state.sam2
+        sam2._status = "ready"
+        sam2._error_code = None
+        sam2._processor = object()
+        sam2._model = object()
+
+        def _fake_sam2_infer(rgb_image: Image.Image, _req) -> tuple[np.ndarray, float, float]:
+            w, h = rgb_image.size
+            mask = np.zeros((h, w), dtype=np.bool_)
+            mask[h // 4 : (3 * h) // 4, w // 4 : (3 * w) // 4] = True
+            return mask, 0.86, 9.5
+
+        monkeypatch.setattr(sam2, "_infer_prompt_sync", _fake_sam2_infer)
+
+        vision = app.state.vision
+        vision._status = "ready"
+        vision._error_code = None
+        vision._runtime_version = "torch-test"
+        vision._model = object()
+        vision._processor = object()
+
+        async def _stub_predict(_img: Image.Image) -> InferenceOutput:
+            return InferenceOutput(
+                raw_label="CORAL",
+                display_label="Healthy hard coral",
+                scores={"CORAL": 0.94, "CORAL_BL": 0.06},
+                review_required=False,
+                threshold=0.70,
+                model_id=vision.model_id,
+                revision=vision.revision,
+                device="cpu",
+                preprocessing_version="vit-rgb-224-v1",
+                runtime_version="torch-test",
+                elapsed_ms=4.0,
+                warnings=[],
+            )
+
+        monkeypatch.setattr(vision, "predict", _stub_predict)
+
+        with TestClient(app) as client:
+            up = client.post(
+                "/api/v1/uploads",
+                files={"image": ("coral_wide.png", _make_png_bytes(640, 480), "image/png")},
+            )
+            assert up.status_code == 201
+            upload_id = up.json()["uploadId"]
+
+            det_resp = client.post(
+                f"/api/v1/uploads/{upload_id}/detect",
+                json={"confidenceThreshold": 0.25},
+            )
+            assert det_resp.status_code == 200
+            det = det_resp.json()
+            assert len(det["boxes"]) == 2
+            box1 = det["boxes"][0]
+            assert box1["id"] == "det-1"
+
+            sam_resp = client.post(
+                f"/api/v1/uploads/{upload_id}/segment-sam2",
+                json={
+                    "points": [],
+                    "box": {"x": box1["x"], "y": box1["y"], "w": box1["w"], "h": box1["h"]},
+                },
+            )
+            assert sam_resp.status_code == 200
+            sam = sam_resp.json()
+
+            # A. selectedDetectionBoxId without detectionId -> 422 DETECTION_ID_REQUIRED
+            r_no_det = client.post(
+                "/api/v1/surveys",
+                headers={"Idempotency-Key": f"det-req-{uuid.uuid4()}"},
+                json={
+                    "uploadId": upload_id,
+                    "roi": {"x": box1["x"], "y": box1["y"], "w": box1["w"], "h": box1["h"]},
+                    "roiMethod": "segmentation_assisted",
+                    "hardCoralConfirmed": True,
+                    "selectedDetectionBoxId": "det-1",
+                },
+            )
+            assert r_no_det.status_code == 422
+            assert r_no_det.json()["error"]["code"] == "DETECTION_ID_REQUIRED"
+
+            # B. Unknown selectedDetectionBoxId -> 422 DETECTION_BOX_NOT_FOUND
+            r_bad_box = client.post(
+                "/api/v1/surveys",
+                headers={"Idempotency-Key": f"det-bad-box-{uuid.uuid4()}"},
+                json={
+                    "uploadId": upload_id,
+                    "roi": {"x": box1["x"], "y": box1["y"], "w": box1["w"], "h": box1["h"]},
+                    "roiMethod": "segmentation_assisted",
+                    "hardCoralConfirmed": True,
+                    "detectionId": det["detectionId"],
+                    "selectedDetectionBoxId": "det-999",
+                },
+            )
+            assert r_bad_box.status_code == 422
+            assert r_bad_box.json()["error"]["code"] == "DETECTION_BOX_NOT_FOUND"
+
+            # C. Valid survey creation with detectionId + selectedDetectionBoxId + sam2SegmentationId
+            idem_key = f"det-ok-{uuid.uuid4()}"
+            r_ok = client.post(
+                "/api/v1/surveys",
+                headers={"Idempotency-Key": idem_key},
+                json={
+                    "uploadId": upload_id,
+                    "roi": {"x": box1["x"], "y": box1["y"], "w": box1["w"], "h": box1["h"]},
+                    "roiMethod": "segmentation_assisted",
+                    "hardCoralConfirmed": True,
+                    "detectionId": det["detectionId"],
+                    "selectedDetectionBoxId": "det-1",
+                    "sam2SegmentationId": sam["segmentationId"],
+                },
+            )
+            assert r_ok.status_code == 201, r_ok.text
+            survey = r_ok.json()
+            assert survey["detection"]["detectionId"] == det["detectionId"]
+            assert survey["detection"]["selectedBoxId"] == "det-1"
+            assert survey["segmentation"]["segmentationId"] == sam["segmentationId"]
+            assert survey["segmentation"]["method"] == "sam2_prompt"
+
+            # Changing selectedDetectionBoxId with same Idempotency-Key -> 409 IDEMPOTENCY_CONFLICT
+            r_conflict = client.post(
+                "/api/v1/surveys",
+                headers={"Idempotency-Key": idem_key},
+                json={
+                    "uploadId": upload_id,
+                    "roi": {"x": box1["x"], "y": box1["y"], "w": box1["w"], "h": box1["h"]},
+                    "roiMethod": "segmentation_assisted",
+                    "hardCoralConfirmed": True,
+                    "detectionId": det["detectionId"],
+                    "selectedDetectionBoxId": "det-2",
+                    "sam2SegmentationId": sam["segmentationId"],
+                },
+            )
+            assert r_conflict.status_code == 409
+            assert r_conflict.json()["error"]["code"] == "IDEMPOTENCY_CONFLICT"
+
+            # Verify DB persistence in AnalysisResult.detection["selectedBoxId"]
+            with get_session_factory()() as db:
+                ar = db.query(AnalysisResult).filter_by(survey_id=uuid.UUID(survey["id"])).one()
+                assert ar.detection is not None
+                assert ar.detection["selectedBoxId"] == "det-1"
+                assert ar.segmentation is not None
+                assert ar.segmentation["prompt"]["box"] is not None
+
+            # Verify GET survey and PDF report include detection & selected box & SAM2 provenance
+            r_get = client.get(f"/api/v1/surveys/{survey['id']}")
+            assert r_get.status_code == 200
+            assert r_get.json()["detection"]["selectedBoxId"] == "det-1"
+
+            pdf_resp = client.get(f"/api/v1/surveys/{survey['id']}/report.pdf")
+            assert pdf_resp.status_code == 200
+            assert pdf_resp.content.startswith(b"%PDF-")
+            pdf_text = _extract_pdf_text(pdf_resp.content)
+            assert "Optional Coral Detection Metadata" in pdf_text
+            assert det["detectionId"] in pdf_text
+            assert "Selected Box: det-1" in pdf_text
+            assert "yolo11n-coral-survey-test" in pdf_text
+            assert "sam2_prompt" in pdf_text
+    finally:
+        get_engine().dispose()
+
+
+def test_full_app_detection_disabled_returns_503_detection_unavailable(tmp_path: Path) -> None:
+    db_url = f"sqlite+pysqlite:///{tmp_path / 'm1_det_off.sqlite3'}"
+    settings = Settings(
+        app_env="test",
+        database_url=db_url,
+        data_dir=tmp_path / "artifacts",
+        hf_home=HF_CACHE,
+        model_offline=True,
+        skip_model_load=True,
+        enable_coral_detection=False,
+    )
+    configure_db(db_url)
+    Base.metadata.create_all(bind=get_engine())
+    try:
+        app = create_app(settings_override=settings, load_model_on_startup=True)
+        with TestClient(app) as client:
+            caps = client.get("/api/v1/capabilities").json()["capabilities"]
+            assert caps["coral_detection"]["status"] == "disabled"
+            assert caps["coral_detection"]["liveIntegrated"] is False
+
+            resp = client.post(f"/api/v1/uploads/{uuid.uuid4()}/detect", json={})
+            assert resp.status_code == 503
+            err = resp.json()["error"]
+            assert err["code"] == "DETECTION_UNAVAILABLE"
+            assert err["requestId"]
+    finally:
+        get_engine().dispose()

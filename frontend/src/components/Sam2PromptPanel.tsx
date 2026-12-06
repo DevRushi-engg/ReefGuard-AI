@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Crosshair, Eye, EyeOff, Trash2, Undo2 } from 'lucide-react';
 import { buildApiUrl } from '../lib/api';
 import {
@@ -14,6 +14,10 @@ interface Sam2PromptPanelProps {
   enabled: boolean;
   currentRoi: RoiBox;
   preprocessId?: string | null;
+  selectedDetectionBoxId?: string | null;
+  boxPromptSignal?: number;
+  externalBusy?: boolean;
+  externalError?: string | null;
   result: Sam2SegmentResponse | null;
   onResultChange: (next: Sam2SegmentResponse | null) => void;
   onApplyRoi: (roi: RoiBox) => void;
@@ -25,6 +29,10 @@ export function Sam2PromptPanel({
   enabled,
   currentRoi,
   preprocessId = null,
+  selectedDetectionBoxId = null,
+  boxPromptSignal = 0,
+  externalBusy = false,
+  externalError = null,
   result,
   onResultChange,
   onApplyRoi,
@@ -32,14 +40,25 @@ export function Sam2PromptPanel({
   const imgRef = useRef<HTMLImageElement | null>(null);
   const [points, setPoints] = useState<Sam2Point[]>([]);
   const [activeLabel, setActiveLabel] = useState<1 | 0>(1);
-  const [includeBox, setIncludeBox] = useState<boolean>(false);
+  const [includeBox, setIncludeBox] = useState<boolean>(Boolean(selectedDetectionBoxId));
   const [showOverlay, setShowOverlay] = useState<boolean>(true);
   const [busy, setBusy] = useState<boolean>(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
+  useEffect(() => {
+    if (boxPromptSignal > 0) {
+      setIncludeBox(true);
+      setShowOverlay(true);
+      setErrorMsg(null);
+    }
+  }, [boxPromptSignal]);
+
   if (!enabled) {
     return null;
   }
+
+  const isBusy = busy || externalBusy;
+  const displayedError = errorMsg ?? externalError;
 
   const handleImageClick = (e: React.MouseEvent<HTMLDivElement>) => {
     const img = imgRef.current;
@@ -138,14 +157,21 @@ export function Sam2PromptPanel({
       </div>
 
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#526879]">
-        <label className="inline-flex items-center gap-1.5">
-          <input
-            type="checkbox"
-            checked={includeBox}
-            onChange={(e) => setIncludeBox(e.target.checked)}
-          />
-          Include current ROI box as SAM2 bounding-box prompt
-        </label>
+        <div className="flex flex-wrap items-center gap-2">
+          <label className="inline-flex items-center gap-1.5">
+            <input
+              type="checkbox"
+              checked={includeBox}
+              onChange={(e) => setIncludeBox(e.target.checked)}
+            />
+            Include current ROI box as SAM2 bounding-box prompt
+          </label>
+          {includeBox && selectedDetectionBoxId && (
+            <span className="rounded border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[11px] text-[#A65B13]">
+              YOLO11 box: {selectedDetectionBoxId}
+            </span>
+          )}
+        </div>
 
         <div className="flex items-center gap-2">
           {result && (
@@ -169,11 +195,13 @@ export function Sam2PromptPanel({
           )}
           <button
             type="button"
-            disabled={busy || (points.length === 0 && !includeBox)}
+            disabled={isBusy || (points.length === 0 && !includeBox)}
             onClick={handleRunSam2}
             className="rounded-md bg-[#102D43] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
           >
-            {busy ? 'Running SAM2…' : `Run SAM2 Prompt (${points.length} pts)`}
+            {isBusy
+              ? 'Running SAM2…'
+              : `Run SAM2 Prompt (${points.length} pts${includeBox ? ' + box' : ''})`}
           </button>
         </div>
       </div>
@@ -232,9 +260,9 @@ export function Sam2PromptPanel({
         </div>
       </div>
 
-      {errorMsg && (
+      {displayedError && (
         <p role="alert" className="mt-2 text-xs font-medium text-[#AD3737]">
-          {errorMsg}
+          {displayedError}
         </p>
       )}
 

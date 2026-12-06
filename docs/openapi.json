@@ -5015,6 +5015,18 @@
             ],
             "title": "Detectionid"
           },
+          "selectedDetectionBoxId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 100
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Selecteddetectionboxid"
+          },
           "enableXai": {
             "type": "boolean",
             "title": "Enablexai",

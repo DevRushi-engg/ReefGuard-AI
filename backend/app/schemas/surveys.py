@@ -68,6 +68,7 @@ class SurveyCreateRequest(CamelModel):
     preprocessing_id: uuid.UUID | None = None
     sam2_segmentation_id: uuid.UUID | None = None
     detection_id: uuid.UUID | None = None
+    selected_detection_box_id: str | None = Field(default=None, max_length=100)
     enable_xai: bool = False
     enable_taxonomy: bool = False
     notes: str = Field(default="", max_length=2000)
@@ -80,6 +81,17 @@ class SurveyCreateRequest(CamelModel):
         s = v if isinstance(v, str) else str(v)
         if "\x00" in s:
             raise ValueError("environmentRegionId must not contain NUL bytes")
+        s = s.strip()
+        return s or None
+
+    @field_validator("selected_detection_box_id", mode="before")
+    @classmethod
+    def normalize_selected_detection_box_id(cls, v: Any) -> str | None:
+        if v is None:
+            return None
+        s = v if isinstance(v, str) else str(v)
+        if "\x00" in s:
+            raise ValueError("selectedDetectionBoxId must not contain NUL bytes")
         s = s.strip()
         return s or None
 

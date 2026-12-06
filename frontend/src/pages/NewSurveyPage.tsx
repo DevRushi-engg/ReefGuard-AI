@@ -11,6 +11,7 @@ import {
   RotateCcw,
   UploadCloud,
 } from 'lucide-react';
+import { DetectionOverlayPanel } from '../components/DetectionOverlayPanel';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { PreprocessingPanel } from '../components/PreprocessingPanel';
 import { RoiCropEditor } from '../components/RoiCropEditor';
@@ -26,8 +27,16 @@ import {
   segmentUpload,
   uploadImage,
 } from '../lib/api';
-import type { TaxonomyResponse } from '../lib/v03_detection_taxonomy';
-import type { PreprocessResponse, Sam2SegmentResponse } from '../lib/v03_vision';
+import type {
+  DetectionBox,
+  DetectionResponse,
+  TaxonomyResponse,
+} from '../lib/v03_detection_taxonomy';
+import {
+  segmentUploadSam2,
+  type PreprocessResponse,
+  type Sam2SegmentResponse,
+} from '../lib/v03_vision';
 import { todayUtcIso } from '../lib/noaa';
 import { clampRoiBox, roiToPixelBox } from '../lib/roi';
 import type {
@@ -98,7 +107,12 @@ export function NewSurveyPage() {
 
   // v0.3 modular extensions (all opt-in / gated by capabilities)
   const [preprocessResult, setPreprocessResult] = useState<PreprocessResponse | null>(null);
+  const [detectionResult, setDetectionResult] = useState<DetectionResponse | null>(null);
+  const [selectedDetectionBoxId, setSelectedDetectionBoxId] = useState<string | null>(null);
   const [sam2Result, setSam2Result] = useState<Sam2SegmentResponse | null>(null);
+  const [sam2BoxPromptSignal, setSam2BoxPromptSignal] = useState<number>(0);
+  const [sam2BusyFromBox, setSam2BusyFromBox] = useState<boolean>(false);
+  const [sam2BoxError, setSam2BoxError] = useState<string | null>(null);
   const [taxonomyPreview, setTaxonomyPreview] = useState<TaxonomyResponse | null>(null);
   const [enableXai, setEnableXai] = useState(false);
   const [enableTaxonomy, setEnableTaxonomy] = useState(false);
@@ -158,6 +172,9 @@ export function NewSurveyPage() {
       segmentationId: segmentation?.segmentationId ?? null,
       preprocessingId: preprocessResult?.preprocessId ?? null,
       sam2SegmentationId: sam2Result?.segmentationId ?? null,
+      detectionId: detectionResult?.detectionId ?? null,
+      selectedDetectionBoxId:
+        detectionResult && selectedDetectionBoxId ? selectedDetectionBoxId : null,
       enableXai: enableXai && capabilities.vit_xai?.status === 'ready',
       enableTaxonomy: enableTaxonomy && capabilities.species_taxonomy?.status === 'ready',
       notes: notes.trim(),
@@ -173,6 +190,8 @@ export function NewSurveyPage() {
     pairingConfirmed,
     segmentation,
     preprocessResult,
+    detectionResult,
+    selectedDetectionBoxId,
     sam2Result,
     enableXai,
     enableTaxonomy,
@@ -215,7 +234,12 @@ export function NewSurveyPage() {
       setShowOverlay(false);
       setSelectedCandidateId(null);
       setPreprocessResult(null);
+      setDetectionResult(null);
+      setSelectedDetectionBoxId(null);
       setSam2Result(null);
+      setSam2BoxPromptSignal(0);
+      setSam2BusyFromBox(false);
+      setSam2BoxError(null);
       setTaxonomyPreview(null);
       setSurveyResult(null);
       setSubmitError(null);
@@ -260,6 +284,44 @@ export function NewSurveyPage() {
     setSelectedCandidateId(null);
   };
 
+  const handleSelectDetectionBox = (boxRoi: RoiBox, box: DetectionBox) => {
+    setRoi(clampRoiBox(boxRoi));
+    setRoiMethod('segmentation_assisted');
+    setSelectedCandidateId(null);
+    setSelectedDetectionBoxId(box.id);
+    setSam2BoxPromptSignal((n) => n + 1);
+    setSam2BoxError(null);
+  };
+
+  const handlePromptSam2WithDetectionBox = async (
+    boxRoi: RoiBox,
+    box: DetectionBox,
+  ) => {
+    if (!upload || !sam2Enabled || sam2BusyFromBox) return;
+    const clamped = clampRoiBox(boxRoi);
+    setRoi(clamped);
+    setRoiMethod('segmentation_assisted');
+    setSelectedCandidateId(null);
+    setSelectedDetectionBoxId(box.id);
+    setSam2BoxPromptSignal((n) => n + 1);
+    setSam2BusyFromBox(true);
+    setSam2BoxError(null);
+    try {
+      const resp = await segmentUploadSam2(upload.uploadId, {
+        points: [],
+        box: clamped,
+        preprocessId: preprocessResult?.preprocessId ?? null,
+      });
+      setSam2Result(resp);
+    } catch (err) {
+      setSam2BoxError(
+        err instanceof Error ? err.message : 'SAM2 box-prompt segmentation failed.',
+      );
+    } finally {
+      setSam2BusyFromBox(false);
+    }
+  };
+
   const handleFileInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -282,6 +344,9 @@ export function NewSurveyPage() {
   const segStatus = health?.segmentation?.status ?? 'unavailable';
   const segReady = segStatus === 'ready';
   const prepEnabled = capabilities.underwater_preprocessing?.status === 'ready';
+  const detectionEnabled =
+    capabilities.coral_detection?.status === 'ready' &&
+    Boolean(capabilities.coral_detection?.liveIntegrated);
   const sam2Enabled =
     capabilities.sam2_segmentation?.status === 'ready' &&
     capabilities.sam2_segmentation?.liveIntegrated;
@@ -343,7 +408,12 @@ export function NewSurveyPage() {
     setShowOverlay(false);
     setSelectedCandidateId(null);
     setPreprocessResult(null);
+    setDetectionResult(null);
+    setSelectedDetectionBoxId(null);
     setSam2Result(null);
+    setSam2BoxPromptSignal(0);
+    setSam2BusyFromBox(false);
+    setSam2BoxError(null);
     setTaxonomyPreview(null);
     setEnableXai(false);
     setEnableTaxonomy(false);
@@ -902,6 +972,27 @@ export function NewSurveyPage() {
             />
           )}
 
+          {detectionEnabled && (
+            <DetectionOverlayPanel
+              uploadId={upload.uploadId}
+              previewUrl={upload.previewUrl}
+              enabled={detectionEnabled}
+              preprocessId={preprocessResult?.preprocessId ?? null}
+              result={detectionResult}
+              selectedBoxId={selectedDetectionBoxId}
+              sam2Enabled={sam2Enabled}
+              sam2Busy={sam2BusyFromBox}
+              onResultChange={(next) => {
+                setDetectionResult(next);
+                setSelectedDetectionBoxId(null);
+              }}
+              onSelectBoxAsRoi={handleSelectDetectionBox}
+              onPromptSam2WithBox={(boxRoi, box) => {
+                void handlePromptSam2WithDetectionBox(boxRoi, box);
+              }}
+            />
+          )}
+
           {segmentation && (
             <div className="space-y-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -1073,6 +1164,10 @@ export function NewSurveyPage() {
               enabled={sam2Enabled}
               currentRoi={roi}
               preprocessId={preprocessResult?.preprocessId ?? null}
+              selectedDetectionBoxId={selectedDetectionBoxId}
+              boxPromptSignal={sam2BoxPromptSignal}
+              externalBusy={sam2BusyFromBox}
+              externalError={sam2BoxError}
               result={sam2Result}
               onResultChange={setSam2Result}
               onApplyRoi={(nextRoi) => {

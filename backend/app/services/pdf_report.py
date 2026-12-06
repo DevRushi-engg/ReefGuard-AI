@@ -257,7 +257,7 @@ def generate_survey_pdf(
         )
     )
 
-    # Optional S11 Segmentation Summary if attached
+    # Optional S11 Segmentation Summary if attached (SegFormer and/or SAM2.1)
     if survey.segmentation:
         seg = survey.segmentation
         frac = seg.get("visibleHardCoralFraction")
@@ -265,15 +265,52 @@ def generate_survey_pdf(
             frac = seg.get("visibleSelectedFraction")
         frac_pct = f"{float(frac) * 100:.2f}%" if isinstance(frac, (int, float)) else "—"
         story.append(Paragraph("Optional Segmentation Context", h2_style))
-        story.append(
-            Paragraph(
-                f"Visible Hard-Coral / Selected Pixel Fraction: <b>{_safe(frac_pct)}</b> "
-                f"(visible image pixels only, not true reef cover) · "
-                f"Allowlist/Method: {_safe(seg.get('allowlistVersion') or seg.get('method') or '—')} · "
-                f"Model: {_safe(seg.get('modelId'))}@{_safe(str(seg.get('revision', ''))[:12])}",
-                body_style,
+        seg_parts = [
+            f"Visible Hard-Coral / Selected Pixel Fraction: <b>{_safe(frac_pct)}</b> "
+            f"(visible image pixels only, not true reef cover)",
+            f"Allowlist/Method: {_safe(seg.get('allowlistVersion') or seg.get('method') or '—')}",
+            f"Model: {_safe(seg.get('modelId'))}@{_safe(str(seg.get('revision', ''))[:12])}",
+        ]
+        if seg.get("segmentationId"):
+            seg_parts.append(f"ID: {_safe(seg.get('segmentationId'))}")
+        if seg.get("method") == "sam2_prompt":
+            if isinstance(seg.get("predictedIou"), (int, float)):
+                seg_parts.append(f"Predicted IoU: {float(seg['predictedIou']):.3f}")
+            prompt = seg.get("prompt") if isinstance(seg.get("prompt"), dict) else {}
+            pts = prompt.get("points") if isinstance(prompt.get("points"), list) else []
+            pbox = prompt.get("box") if isinstance(prompt.get("box"), dict) else None
+            box_str = (
+                f"x={float(pbox['x']):.4f}, y={float(pbox['y']):.4f}, "
+                f"w={float(pbox['w']):.4f}, h={float(pbox['h']):.4f}"
+                if pbox and all(isinstance(pbox.get(k), (int, float)) for k in ("x", "y", "w", "h"))
+                else "none"
             )
-        )
+            seg_parts.append(f"Prompt: {len(pts)} pt(s), box={_safe(box_str)}")
+        story.append(Paragraph(" · ".join(seg_parts), body_style))
+
+        sam2_prompt = seg.get("sam2Prompt")
+        if isinstance(sam2_prompt, dict):
+            s2_frac = sam2_prompt.get("visibleSelectedFraction")
+            s2_frac_pct = f"{float(s2_frac) * 100:.2f}%" if isinstance(s2_frac, (int, float)) else "—"
+            s2_parts = [
+                f"<b>SAM2.1 Prompt Refinement:</b> Selected Fraction: <b>{_safe(s2_frac_pct)}</b>",
+                f"Model: {_safe(sam2_prompt.get('modelId'))}@{_safe(str(sam2_prompt.get('revision', ''))[:12])}",
+            ]
+            if sam2_prompt.get("segmentationId"):
+                s2_parts.append(f"ID: {_safe(sam2_prompt.get('segmentationId'))}")
+            if isinstance(sam2_prompt.get("predictedIou"), (int, float)):
+                s2_parts.append(f"Predicted IoU: {float(sam2_prompt['predictedIou']):.3f}")
+            s2_prompt_obj = sam2_prompt.get("prompt") if isinstance(sam2_prompt.get("prompt"), dict) else {}
+            s2_pts = s2_prompt_obj.get("points") if isinstance(s2_prompt_obj.get("points"), list) else []
+            s2_box = s2_prompt_obj.get("box") if isinstance(s2_prompt_obj.get("box"), dict) else None
+            s2_box_str = (
+                f"x={float(s2_box['x']):.4f}, y={float(s2_box['y']):.4f}, "
+                f"w={float(s2_box['w']):.4f}, h={float(s2_box['h']):.4f}"
+                if s2_box and all(isinstance(s2_box.get(k), (int, float)) for k in ("x", "y", "w", "h"))
+                else "none"
+            )
+            s2_parts.append(f"Prompt: {len(s2_pts)} pt(s), box={_safe(s2_box_str)}")
+            story.append(Paragraph(" · ".join(s2_parts), body_style))
 
     # Optional v0.3 OpenCV Preprocessing Summary
     if survey.preprocessing:
@@ -339,13 +376,32 @@ def generate_survey_pdf(
     if survey.detection:
         det = survey.detection
         boxes = det.get("boxes") or []
-        story.append(Paragraph("Optional Coral Detection Metadata (v0.3)", h2_style))
-        story.append(
-            Paragraph(
-                f"Model: {_safe(det.get('modelId'))} · Candidate Boxes: {_safe(len(boxes))}",
-                body_style,
-            )
+        selected_box_id = det.get("selectedBoxId")
+        matched_box = next(
+            (b for b in boxes if isinstance(b, dict) and b.get("id") == selected_box_id),
+            None,
         )
+        conf_th = det.get("confidenceThreshold")
+        conf_th_str = f"{float(conf_th):.2f}" if isinstance(conf_th, (int, float)) else "—"
+        story.append(Paragraph("Optional Coral Detection Metadata (v0.3)", h2_style))
+        det_parts = [
+            f"Detection ID: {_safe(det.get('detectionId'))}",
+            f"Model: {_safe(det.get('modelId'))}@{_safe(str(det.get('revision', ''))[:12])}",
+            f"Threshold: {_safe(conf_th_str)}",
+            f"Candidate Boxes: {_safe(len(boxes))}",
+            f"Selected Box: {_safe(selected_box_id or 'None')}",
+        ]
+        if matched_box is not None and all(
+            isinstance(matched_box.get(k), (int, float)) for k in ("x", "y", "w", "h")
+        ):
+            m_conf = matched_box.get("confidence")
+            m_conf_str = f"{float(m_conf):.3f}" if isinstance(m_conf, (int, float)) else "—"
+            det_parts.append(
+                f"Selected Box Detail: {_safe(matched_box.get('label'))} "
+                f"(conf={_safe(m_conf_str)}, x={float(matched_box['x']):.4f}, "
+                f"y={float(matched_box['y']):.4f}, w={float(matched_box['w']):.4f}, h={float(matched_box['h']):.4f})"
+            )
+        story.append(Paragraph(" · ".join(det_parts), body_style))
 
     # 5. Environmental Context (NOAA CRW)
     story.append(Paragraph("3. Regional Environmental Context (NOAA CRW Virtual Station)", h2_style))

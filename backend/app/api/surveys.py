@@ -63,7 +63,12 @@ def _canonical_request_hash(payload: SurveyCreateRequest) -> str:
     for opt_false_key in ("enableXai", "enableTaxonomy"):
         if dumped.get(opt_false_key) is False:
             dumped.pop(opt_false_key, None)
-    for opt_none_key in ("preprocessingId", "sam2SegmentationId", "detectionId"):
+    for opt_none_key in (
+        "preprocessingId",
+        "sam2SegmentationId",
+        "detectionId",
+        "selectedDetectionBoxId",
+    ):
         if dumped.get(opt_none_key) is None:
             dumped.pop(opt_none_key, None)
     canonical = json.dumps(
@@ -375,11 +380,36 @@ async def create_survey(
             settings.data_dir, payload.preprocessing_id, upload.id
         )
 
+    if payload.selected_detection_box_id is not None and payload.detection_id is None:
+        raise AppError(
+            status_code=422,
+            code="DETECTION_ID_REQUIRED",
+            message="detectionId is required when selectedDetectionBoxId is provided.",
+            field="detectionId",
+        )
+
     detection_meta: dict[str, Any] | None = None
     if payload.detection_id is not None:
         detection_meta = load_saved_detection_metadata(
             settings.data_dir, payload.detection_id, upload.id
         )
+        if payload.selected_detection_box_id is not None:
+            box_ids = {
+                str(b.get("id"))
+                for b in (detection_meta.get("boxes") or [])
+                if isinstance(b, dict) and b.get("id") is not None
+            }
+            if payload.selected_detection_box_id not in box_ids:
+                raise AppError(
+                    status_code=422,
+                    code="DETECTION_BOX_NOT_FOUND",
+                    message="Referenced selectedDetectionBoxId was not found in detection results.",
+                    field="selectedDetectionBoxId",
+                )
+        detection_meta = {
+            **detection_meta,
+            "selectedBoxId": payload.selected_detection_box_id,
+        }
 
     region: Region | None = None
     if payload.environment_region_id is not None:

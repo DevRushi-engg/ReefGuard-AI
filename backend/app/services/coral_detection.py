@@ -20,6 +20,7 @@ from app.config import Settings
 from app.exceptions import AppError
 from app.models import Upload
 from app.schemas.detection import DetectionBox, DetectionRequest, DetectionResponse
+from app.services.preprocessing import load_saved_preprocessing_metadata
 from app.services.storage import (
     atomic_write_bytes,
     create_artifact_record,
@@ -230,8 +231,34 @@ class CoralDetectorService:
         self, rgb_image: Image.Image, conf_threshold: float
     ) -> tuple[list[DetectionBox], float]:
         orig_w, orig_h = rgb_image.size
-        resized = rgb_image.resize((self._imgsz, self._imgsz), Image.Resampling.BILINEAR)
-        arr = np.asarray(resized, dtype=np.float32).transpose(2, 0, 1)[None, ...] / 255.0
+        imgsz = self._imgsz
+
+        # Aspect-preserving 114-padded letterbox matching Ultralytics predict/val
+        r = min(float(imgsz) / float(orig_h), float(imgsz) / float(orig_w))
+        new_unpad_w = max(1, int(round(orig_w * r)))
+        new_unpad_h = max(1, int(round(orig_h * r)))
+        pad_left = max(0, int(round((imgsz - new_unpad_w) / 2.0 - 0.1)))
+        pad_top = max(0, int(round((imgsz - new_unpad_h) / 2.0 - 0.1)))
+        pad_right = max(0, imgsz - new_unpad_w - pad_left)
+        pad_bottom = max(0, imgsz - new_unpad_h - pad_top)
+
+        img_np = np.asarray(rgb_image, dtype=np.uint8)
+        if (orig_w, orig_h) != (new_unpad_w, new_unpad_h):
+            resized_np = cv2.resize(
+                img_np, (new_unpad_w, new_unpad_h), interpolation=cv2.INTER_LINEAR
+            )
+        else:
+            resized_np = img_np
+        letterboxed = cv2.copyMakeBorder(
+            resized_np,
+            pad_top,
+            pad_bottom,
+            pad_left,
+            pad_right,
+            cv2.BORDER_CONSTANT,
+            value=(114, 114, 114),
+        )
+        arr = letterboxed.astype(np.float32).transpose(2, 0, 1)[None, ...] / 255.0
 
         t0 = time.perf_counter()
         raw = self._session.run(None, {self._input_name: arr})[0][0]
@@ -256,19 +283,33 @@ class CoralDetectorService:
         if not np.any(keep):
             return [], elapsed_ms
 
-        cx = raw[0, keep] / float(self._imgsz)
-        cy = raw[1, keep] / float(self._imgsz)
-        bw = raw[2, keep] / float(self._imgsz)
-        bh = raw[3, keep] / float(self._imgsz)
-        kept_conf = best_conf[keep]
-        kept_cls = best_cls[keep]
+        cx_lb = raw[0, keep]
+        cy_lb = raw[1, keep]
+        bw_lb = raw[2, keep]
+        bh_lb = raw[3, keep]
+
+        x1_orig = np.clip((cx_lb - bw_lb / 2.0 - float(pad_left)) / r, 0.0, float(orig_w))
+        y1_orig = np.clip((cy_lb - bh_lb / 2.0 - float(pad_top)) / r, 0.0, float(orig_h))
+        x2_orig = np.clip((cx_lb + bw_lb / 2.0 - float(pad_left)) / r, 0.0, float(orig_w))
+        y2_orig = np.clip((cy_lb + bh_lb / 2.0 - float(pad_top)) / r, 0.0, float(orig_h))
+
+        valid = (x2_orig > x1_orig) & (y2_orig > y1_orig)
+        if not np.any(valid):
+            return [], elapsed_ms
+
+        x1_orig = x1_orig[valid]
+        y1_orig = y1_orig[valid]
+        x2_orig = x2_orig[valid]
+        y2_orig = y2_orig[valid]
+        kept_conf = best_conf[keep][valid]
+        kept_cls = best_cls[keep][valid]
 
         xywh_px = [
             [
-                float((cx[i] - bw[i] / 2.0) * orig_w),
-                float((cy[i] - bh[i] / 2.0) * orig_h),
-                float(bw[i] * orig_w),
-                float(bh[i] * orig_h),
+                float(x1_orig[i]),
+                float(y1_orig[i]),
+                float(x2_orig[i] - x1_orig[i]),
+                float(y2_orig[i] - y1_orig[i]),
             ]
             for i in range(len(kept_conf))
         ]
@@ -282,10 +323,18 @@ class CoralDetectorService:
                 key=lambda i: -float(kept_conf[i]),
             )
             for out_idx, idx in enumerate(flat_idxs[:50]):
-                x0 = max(0.0, min(0.999, float(cx[idx] - bw[idx] / 2.0)))
-                y0 = max(0.0, min(0.999, float(cy[idx] - bh[idx] / 2.0)))
-                x1 = min(1.0, max(x0 + 1e-4, float(cx[idx] + bw[idx] / 2.0)))
-                y1 = min(1.0, max(y0 + 1e-4, float(cy[idx] + bh[idx] / 2.0)))
+                x0_norm = float(x1_orig[idx] / float(orig_w))
+                y0_norm = float(y1_orig[idx] / float(orig_h))
+                x1_norm = float(x2_orig[idx] / float(orig_w))
+                y1_norm = float(y2_orig[idx] / float(orig_h))
+                x0 = max(0.0, min(0.999, x0_norm))
+                y0 = max(0.0, min(0.999, y0_norm))
+                x1 = min(1.0, max(x0 + 1e-4, x1_norm))
+                y1 = min(1.0, max(y0 + 1e-4, y1_norm))
+                nx = round(x0, 6)
+                ny = round(y0, 6)
+                nw = round(min(1.0 - nx, max(1e-4, x1 - nx)), 6)
+                nh = round(min(1.0 - ny, max(1e-4, y1 - ny)), 6)
                 cid = int(kept_cls[idx])
                 lbl = (
                     self._classes[cid]
@@ -295,10 +344,10 @@ class CoralDetectorService:
                 boxes.append(
                     DetectionBox(
                         id=f"det-{out_idx + 1}",
-                        x=round(x0, 6),
-                        y=round(y0, 6),
-                        w=round(min(1.0 - x0, x1 - x0), 6),
-                        h=round(min(1.0 - y0, y1 - y0), 6),
+                        x=nx,
+                        y=ny,
+                        w=nw,
+                        h=nh,
                         confidence=round(float(kept_conf[idx]), 4),
                         label=lbl,
                     )
@@ -346,6 +395,12 @@ class CoralDetectorService:
             else DEFAULT_CONF_THRESHOLD
         )
 
+        preprocess_meta: dict[str, Any] | None = None
+        if request_payload and request_payload.preprocess_id is not None:
+            preprocess_meta = load_saved_preprocessing_metadata(
+                self._settings.data_dir, request_payload.preprocess_id, upload.id
+            )
+
         with Image.open(preview_path) as im:
             rgb = im.convert("RGB")
         orig_w, orig_h = rgb.size
@@ -369,6 +424,10 @@ class CoralDetectorService:
         warnings_list = [
             "Coral detection boxes are localization candidates only; user confirmation of hard-coral ROIs remains mandatory before M1 classification.",
         ]
+        if preprocess_meta is not None:
+            warnings_list.append(
+                "Detection ran on original EXIF-stripped RGB image; preprocessId was recorded for inspection provenance only."
+            )
         if not boxes:
             warnings_list.append(
                 f"No coral regions exceeded confidence threshold {conf:.2f}; lower threshold or draw ROI manually."
@@ -389,16 +448,19 @@ class CoralDetectorService:
         )
 
         meta_path = resolve_artifact_path(self._settings.data_dir, f"det/{det_id}.json")
+        meta_payload: dict[str, Any] = {
+            **resp.model_dump(mode="json", by_alias=True),
+            "sha256": self._sha256,
+            "preprocessId": str(request_payload.preprocess_id)
+            if request_payload and request_payload.preprocess_id is not None
+            else None,
+            "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
+        }
+        if preprocess_meta is not None:
+            meta_payload["preprocessing"] = preprocess_meta
         atomic_write_bytes(
             meta_path,
-            json.dumps(
-                {
-                    **resp.model_dump(mode="json", by_alias=True),
-                    "sha256": self._sha256,
-                    "createdAt": dt.datetime.now(dt.timezone.utc).isoformat(),
-                },
-                indent=2,
-            ).encode("utf-8"),
+            json.dumps(meta_payload, indent=2).encode("utf-8"),
         )
         return resp
 
