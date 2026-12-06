@@ -160,6 +160,117 @@ def test_detector_rejects_pt_pickle_and_generic_coco(tmp_path: Path, isolated_en
     assert det_coco.error_code == "DETECTION_GENERIC_COCO_PROHIBITED"
 
 
+def test_detector_onnx_output_shape_rejects_unmarked_and_spoofed_coco_and_mismatch(
+    tmp_path: Path, isolated_env: Settings, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    app = create_app(settings_override=isolated_env, load_model_on_startup=False)
+
+    class _FakeIO:
+        def __init__(self, name: str, shape):
+            self.name = name
+            self.shape = shape
+
+    def _make_fake_session_cls(out_shape):
+        class _FakeSession:
+            def __init__(self, *_a, **_kw):
+                pass
+
+            def get_inputs(self):
+                return [_FakeIO("images", [1, 3, 640, 640])]
+
+            def get_outputs(self):
+                return [_FakeIO("output0", out_shape)]
+
+        return _FakeSession
+
+    # 1. 80-class COCO graph WITHOUT .json sidecar -> DETECTION_GENERIC_COCO_PROHIBITED
+    no_sidecar_onnx = tmp_path / "coco_no_meta.onnx"
+    no_sidecar_onnx.write_bytes(b"fake-onnx")
+    monkeypatch.setattr("onnxruntime.InferenceSession", _make_fake_session_cls([1, 84, 8400]))
+    s1 = isolated_env.model_copy(
+        update={
+            "skip_model_load": False,
+            "enable_coral_detection": True,
+            "detector_weights_path": no_sidecar_onnx,
+        }
+    )
+    d1 = CoralDetectorService(s1, app.state.vision)
+    d1.load()
+    assert not d1.is_ready
+    assert d1.status == "failed"
+    assert d1.error_code == "DETECTION_GENERIC_COCO_PROHIBITED"
+
+    # 2. 80-class COCO graph WITH spoofed 1-class sidecar -> DETECTION_GENERIC_COCO_PROHIBITED
+    spoof_onnx = tmp_path / "coco_spoofed.onnx"
+    spoof_onnx.write_bytes(b"fake-onnx")
+    spoof_onnx.with_suffix(".json").write_text(json.dumps({"classes": ["hard_coral"]}))
+    s2 = s1.model_copy(update={"detector_weights_path": spoof_onnx})
+    d2 = CoralDetectorService(s2, app.state.vision)
+    d2.load()
+    assert not d2.is_ready
+    assert d2.status == "failed"
+    assert d2.error_code == "DETECTION_GENERIC_COCO_PROHIBITED"
+
+    # 3. Channel mismatch ([1, 7, 8400] vs default 1-class) -> DETECTION_SCHEMA_MISMATCH
+    mismatch_onnx = tmp_path / "mismatch.onnx"
+    mismatch_onnx.write_bytes(b"fake-onnx")
+    monkeypatch.setattr("onnxruntime.InferenceSession", _make_fake_session_cls([1, 7, 8400]))
+    s3 = s1.model_copy(update={"detector_weights_path": mismatch_onnx})
+    d3 = CoralDetectorService(s3, app.state.vision)
+    d3.load()
+    assert not d3.is_ready
+    assert d3.status == "failed"
+    assert d3.error_code == "DETECTION_SCHEMA_MISMATCH"
+
+    # 4. Invalid rank ([1, 5]) -> DETECTION_SCHEMA_MISMATCH
+    monkeypatch.setattr("onnxruntime.InferenceSession", _make_fake_session_cls([1, 5]))
+    d4 = CoralDetectorService(s3, app.state.vision)
+    d4.load()
+    assert not d4.is_ready
+    assert d4.status == "failed"
+    assert d4.error_code == "DETECTION_SCHEMA_MISMATCH"
+
+
+def test_enabled_but_unready_services_surface_specific_503_error_code(tmp_path: Path) -> None:
+    db_url = f"sqlite+pysqlite:///{tmp_path / 'm4_unready.sqlite3'}"
+    settings = Settings(
+        app_env="test",
+        database_url=db_url,
+        data_dir=tmp_path / "artifacts",
+        hf_home=HF_CACHE,
+        model_offline=True,
+        skip_model_load=True,
+        enable_coral_detection=True,
+        enable_species_taxonomy=True,
+    )
+    configure_db(db_url)
+    Base.metadata.create_all(bind=get_engine())
+    try:
+        app = _mount_m4_app(settings)
+        with TestClient(app) as client:
+            up = client.post(
+                "/api/v1/uploads",
+                files={"image": ("c.png", _make_png_bytes(), "image/png")},
+            )
+            upload_id = up.json()["uploadId"]
+
+            r_det = client.post(f"/api/v1/uploads/{upload_id}/detect", json={})
+            assert r_det.status_code == 503
+            assert r_det.json()["error"]["code"] == "DETECTION_LOAD_SKIPPED"
+
+            r_tax = client.post(
+                f"/api/v1/uploads/{upload_id}/classify-taxonomy",
+                json={
+                    "roi": {"x": 0.1, "y": 0.1, "w": 0.5, "h": 0.5},
+                    "hardCoralConfirmed": True,
+                },
+            )
+            assert r_tax.status_code == 503
+            assert r_tax.json()["error"]["code"] == "TAXONOMY_LOAD_SKIPPED"
+    finally:
+        get_engine().dispose()
+
+
 def test_taxonomy_confirmation_guard_thresholding_and_expiry(tmp_path: Path) -> None:
     weights_path = _build_dummy_taxonomy_weights(tmp_path / "tax_model", threshold=0.99)
     db_url = f"sqlite+pysqlite:///{tmp_path / 'm4_tax.sqlite3'}"
@@ -274,12 +385,18 @@ def test_detection_with_mock_onnx_session_and_shared_lane(
         class _FakeInput:
             name = "images"
 
+        class _FakeOutput:
+            shape = [1, 5, 2]
+
         class _FakeSession:
             def __init__(self, *_args, **_kwargs):
                 pass
 
             def get_inputs(self):
                 return [_FakeInput()]
+
+            def get_outputs(self):
+                return [_FakeOutput()]
 
             def run(self, _out, _feed):
                 # (1, 5, 2) -> two candidate boxes

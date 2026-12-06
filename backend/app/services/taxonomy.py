@@ -255,11 +255,17 @@ class TaxonomyService:
         upload: Upload,
         request_payload: TaxonomyRequest,
     ) -> TaxonomyResponse:
-        if not self._settings.enable_species_taxonomy or not self.is_ready:
+        if not self._settings.enable_species_taxonomy:
             raise AppError(
                 status_code=503,
                 code="TAXONOMY_UNAVAILABLE",
-                message="Coral morphology/genus taxonomy classifier is currently disabled or unavailable.",
+                message="Coral morphology/genus taxonomy classifier is currently disabled.",
+            )
+        if not self.is_ready:
+            raise AppError(
+                status_code=503,
+                code=self._error_code or "TAXONOMY_UNAVAILABLE",
+                message="Coral morphology/genus taxonomy classifier is currently unavailable.",
             )
         if not request_payload.hard_coral_confirmed:
             raise AppError(

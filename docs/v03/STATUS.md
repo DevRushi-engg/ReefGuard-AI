@@ -2,7 +2,7 @@
 
 **Branch:** `feature/original-model-alignment` (branched from `v0.2.1-semester1` @ `82eb686`)  
 **Started (UTC):** 2026-12-06T12:27:00Z  
-**Active Milestone:** `M5` Completed -> Next: `M6` (Phase 8 Final Verification, Screenshots & `audit/v03/`)
+**Active Milestone:** `M6` (Phase 8 Final Audit) **PASSED (2026-12-06T14:27:00Z)** — Gate 1 & Gate 2 Clean
 
 ---
 
@@ -16,7 +16,7 @@
 | **M3** | Phase 3: BCO-DMO 773466 Audit & Leak-Free XGBoost + `TreeExplainer` SHAP | **PASSED (2026-12-06)** | BCO-DMO 773466 v2 (`CC-BY-4.0`, `41,361` raw -> `17,368` `(Site_ID, Date)` events); excluded 24 archive summary cols + proxies; `models/v03/xgboost/model.ubj` (`418e0e88...`) + `TreeExplainer` (`8.66e-06` max additivity error); site-grouped ROC-AUC `0.8968` (5-fold CV `0.9042±0.0088`), strict site-disjoint `>=2016` ROC-AUC `0.8294`; **blocked for live Indian stations** -> Category 4 (Research-Only). |
 | **M4** | Phases 4 & 5: YOLO11 Coral Detection & EfficientNetV2-S Taxonomy | **PASSED (2026-12-06)** | Phase 4: `CoralVision` rejected; `NMFS-OSI` ICRA specialist (`cbef406b...`) `0` dets on `site23`; `LibreYOLO/coral-lwptl` (`11` seq-disjoint clusters) `YOLO11n` `.onnx` (`c243226e...`, `45.98 ms` CPU) scored `mAP50=0.3914`, `R=0.3879` (`<0.45` gate) -> gated (`enable_coral_detection=False`, Category 4). Phase 5: `ReefNet` (`CC-BY-NC-SA-4.0`, `41/42` leakage) rejected; `EPFL-ECEO/coralscapes` (`27`/`3`/`5` dive sites) 4-class morphology `EfficientNetV2-S` (`d5105b05...`, `37.26 ms` CPU) achieved Test Acc `0.7599`, Macro F1 `0.6586` -> **PASSED** (Category 2, eligible for M5). |
 | **M5** | Phases 6 & 7: ViT Visual XAI, Copernicus Feasibility & Unified Integration | **PASSED (2026-12-06)** | Phase 6A: `VisionClassifier` `eager` parity `max |Δp| = 4.1723e-07 <= 1e-5` (`20/20`), Gradient-Weighted Attention Rollout (`14x14`) distinct across `CORAL` vs `CORAL_BL` (`max cos_sim = 0.952212 < 0.99`, `min L1 = 0.031915`), `446.32 ms` mean CPU, `1,700.28 MB` peak RSS -> Category 3 (`enable_vit_xai=True`). Phase 6B: Copernicus `GLOBAL_ANALYSISFORECAST_PHY_001_024` STAC `200`, `copernicusmarine==2.5.2` dry-run compatible (`numpy==2.4.6`), blocked by missing credentials (`enable_copernicus=False`, `CREDENTIALS_REQUIRED`) -> Category 6. Phase 7: OpenAPI regenerated (`21` paths), `evidence-v2` invariant, `/research` route, `SurveyRecord`/PDF v0.3 sections integrated. |
-| **M6** | Phase 8: Full Regression, Live E2E, Screenshots & Final `audit/v03/` Deliverables | `PENDING` | — |
+| **M6** | Phase 8: Full Regression, Live E2E, Screenshots & Final `audit/v03/` Deliverables | **PASSED (2026-12-06)** | Gate 1 & Gate 2 passed (`81/81` backend pytest, `8/8` root unittest/pytest, `25/25` frontend Vitest, `0` TS errors, `vite build` OK, OpenAPI `21` paths parity `True`, `pip check` `0` broken); live `127.0.0.1:18000` headless Chrome CDP (`1440×900` & `390×844`) `0` errors / `0` overflow across 14 checks, `15` PNGs in `audit/v03/screenshots/`, `T21_TRACKED_CLEAN=True`, and all `audit/v03/` deliverables finalized. |
 
 ---
 
@@ -162,3 +162,27 @@ All baseline checks passed on clean checkout (`82eb686`) prior to any `v0.3` cod
 - **Backend & OpenAPI:** Wired all gate-passed M1–M5 routers/services and capability flags (`backend/app/config.py`, `backend/app/services/capabilities.py`); regenerated `docs/openapi.json` (**`21` paths** under `/api/v1`).
 - **`evidence-v2` & PDF Invariance:** Preserved `RULE_VERSION = "evidence-v2"` in `backend/app/services/evidence.py` with zero unified reef health score. Extended `SurveyRecord` and `backend/app/services/pdf_report.py` to render saved `preprocessing`, `xai`, `taxonomy`, and `detection` provenance strictly from persisted records without rerunning inference.
 - **Frontend:** Integrated live capabilities gating across `/analysis/new`, `/climate`, `/history/:id`, `/about`, and the dedicated `/research` route (`ResearchPage.tsx`) with zero dead controls.
+
+---
+
+## 10. M6 Execution Log — Phase 8 Comprehensive Verification, Screenshots & Final Audit (`2026-12-06T14:27:00Z`)
+
+### 10.1 Phase 8 Test Additions & Challenger Repairs
+- **Backend Phase 8 & Challenger Suites:** Added `backend/tests/test_v03_e2e_phase8.py` (`4/4` tests covering capability isolation, `503` error envelopes, `freq='D'` + `>=30d` purge-gap leakage checks, `0002` Alembic `upgrade/downgrade/upgrade` + `v0.2.1` survey compatibility, and full `MODEL_OFFLINE=true` E2E workflow) and `backend/tests/test_v03_challenger_probes.py` (`7/7` tests). Repaired the Gate 2 80-class COCO ONNX output shape validation bug in `backend/app/services/coral_detection.py` and re-verified (`0` xfails, `0` remaining critical/major issues).
+- **Frontend Integration Suite:** Added `frontend/src/__tests__/v03_integration.test.tsx` (`5/5` tests covering OpenCV preprocessing & reset, SAM2.1 prompt panel, XAI/Taxonomy toggles, zero dead YOLO buttons, `SstForecastPanel`, `BleachingRiskShapPanel`, `AboutPage` 7-category registry, and `v0.2.1` legacy survey compatibility).
+
+### 10.2 Final Canonical Gate 1 & Gate 2 Verification Totals
+- `.venv/bin/python -m pip check`: **exit `0`** (`No broken requirements found.`)
+- `.venv/bin/python -m unittest discover -s tests -v`: **`8/8` passed** (`0.000s`, exit `0`)
+- `.venv/bin/python -m pytest tests -v`: **`8/8` passed** (`0.02s`, exit `0`)
+- `cd backend && ../.venv/bin/pytest -v`: **`81 passed, 0 failed, 0 xfailed, 0 skipped`** (`58.50s`, exit `0`)
+- OpenAPI parity (`docs/openapi.json`): **`MATCH: True PATHS: 21`** (exit `0`)
+- `cd frontend && npx tsc --noEmit`: **`0` TypeScript errors** (exit `0`)
+- `cd frontend && npm test`: **`9` test files / `25/25` Vitest passed** (`2.37s`, exit `0`)
+- `cd frontend && npm run build`: **built cleanly** (`dist/`, `2.54s`, exit `0`)
+
+### 10.3 Live Single-Origin E2E, Headless Chrome Visual Audit & `T21` Hygiene
+- Executed live single-origin server (`127.0.0.1:18000`, `SERVE_FRONTEND=true MODEL_OFFLINE=true`), verifying `/api/v1/health`, `/api/v1/capabilities`, `/api/v1/research/bleaching-risk/evaluation`, Survey 1 (`coralscapes_demo_site23.png` + `1,490,270` B `%PDF-` export), and Survey 2 (`FFS-B012_2019_41_703.PNG` -> `CORAL_BL`).
+- Headless `/usr/bin/google-chrome` CDP verified all 14 desktop (`1440×900`) and mobile (`390×844`) route/viewport checks with **`0` console errors**, **`0` JS exceptions**, **`0` HTTP `>=400` errors**, and **`0` horizontal overflow**, saving **`15` PNG screenshots** to `audit/v03/screenshots/`.
+- Git secrecy & hygiene (`T21`): **`T21_TRACKED_CLEAN=True`** (zero weights, datasets, `.venv`, `.env`, SQLite DBs, or `references/` tracked).
+- Finalized `audit/v03/` pack (`FINAL-AUDIT.md`, `ACCEPTANCE-MATRIX.md`, `ORIGINAL-PROPOSAL-COMPARISON.md`, `TRAINING-RESULTS.md`, `MODEL-EVALUATION.json`, `DATASET-AUDIT.md`, `BENCHMARKS.md`, `KNOWN-LIMITATIONS.md`, `screenshots/`).

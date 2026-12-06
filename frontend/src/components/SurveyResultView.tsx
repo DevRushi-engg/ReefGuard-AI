@@ -439,14 +439,22 @@ export function SurveyResultView({
                         {showSegOverlay && (
                           <img
                             src={buildApiUrl(seg.overlayUrl)}
-                            alt="Saved SegFormer semantic overlay"
+                            alt={
+                              seg.method === 'sam2_prompt'
+                                ? 'Saved SAM2.1 prompt overlay'
+                                : 'Saved SegFormer semantic overlay'
+                            }
                             style={{ opacity: segOpacity / 100 }}
                             className="pointer-events-none absolute inset-0 h-full w-full object-contain"
                           />
                         )}
                       </div>
                       <figcaption className="mt-1 text-center text-[11px] text-[#526879]">
-                        {showSegOverlay ? `SegFormer Overlay (${segOpacity}%)` : 'Overlay hidden'}
+                        {showSegOverlay
+                          ? seg.method === 'sam2_prompt'
+                            ? `SAM2.1 Overlay (${segOpacity}%)`
+                            : `SegFormer Overlay (${segOpacity}%)`
+                          : 'Overlay hidden'}
                       </figcaption>
                     </figure>
                   </div>

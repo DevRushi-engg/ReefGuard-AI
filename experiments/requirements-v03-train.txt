@@ -1,0 +1,13 @@
+# Isolated v0.3 training dependencies (experiments/.venv-train).
+# Keeps ultralytics and training-only packages isolated from the runtime .venv.
+# Verified alongside CPU PyTorch 2.15.0+cpu, torchvision 0.29.2+cpu, and numpy 2.4.6.
+ultralytics>=8.3,<9
+onnx>=1.16,<2
+onnxruntime>=1.19,<2
+opencv-python>=4.10,<6
+pandas>=2.2,<4
+scikit-learn>=1.5,<2
+xgboost-cpu>=2.1,<4
+shap>=0.46,<1
+matplotlib>=3.9,<4
+scipy>=1.14,<2

@@ -162,7 +162,52 @@ class CoralDetectorService:
             sess = ort.InferenceSession(
                 str(weights_path), providers=["CPUExecutionProvider"]
             )
-            inp = sess.get_inputs()[0]
+            inputs = sess.get_inputs()
+            outputs = sess.get_outputs()
+            if (
+                not inputs
+                or len(outputs) < 1
+                or outputs[0].shape is None
+                or len(outputs[0].shape) != 3
+            ):
+                self._session = None
+                self._input_name = None
+                self._status = "failed"
+                self._error_code = "DETECTION_SCHEMA_MISMATCH"
+                logger.error("ONNX detector output shape invalid: %s", [o.shape for o in outputs])
+                return
+
+            ch = outputs[0].shape[1]
+            if not isinstance(ch, int) or ch < 5:
+                self._session = None
+                self._input_name = None
+                self._status = "failed"
+                self._error_code = "DETECTION_SCHEMA_MISMATCH"
+                logger.error("ONNX detector channel dimension invalid: %r", ch)
+                return
+
+            num_classes = ch - 4
+            if num_classes == 80:
+                self._session = None
+                self._input_name = None
+                self._status = "failed"
+                self._error_code = "DETECTION_GENERIC_COCO_PROHIBITED"
+                logger.error("Generic 80-class COCO ONNX detector graph is prohibited.")
+                return
+
+            if num_classes != len(classes):
+                self._session = None
+                self._input_name = None
+                self._status = "failed"
+                self._error_code = "DETECTION_SCHEMA_MISMATCH"
+                logger.error(
+                    "ONNX detector channel count (%d classes) does not match configured classes (%d).",
+                    num_classes,
+                    len(classes),
+                )
+                return
+
+            inp = inputs[0]
             self._session = sess
             self._input_name = inp.name
             self._imgsz = int(meta.get("imgsz", 640))
@@ -192,8 +237,12 @@ class CoralDetectorService:
         raw = self._session.run(None, {self._input_name: arr})[0][0]
         elapsed_ms = round((time.perf_counter() - t0) * 1000.0, 2)
 
-        # Expect (4 + nc, num_anchors)
-        if raw.ndim != 2 or raw.shape[0] < 5:
+        # Expect (4 + nc, num_anchors) matching configured classes
+        if (
+            raw.ndim != 2
+            or raw.shape[0] < 5
+            or (raw.shape[0] - 4) != len(self._classes)
+        ):
             raise AppError(
                 status_code=500,
                 code="DETECTION_OUTPUT_INVALID",
@@ -263,11 +312,17 @@ class CoralDetectorService:
         upload: Upload,
         request_payload: DetectionRequest | None = None,
     ) -> DetectionResponse:
-        if not self._settings.enable_coral_detection or not self.is_ready:
+        if not self._settings.enable_coral_detection:
             raise AppError(
                 status_code=503,
                 code="DETECTION_UNAVAILABLE",
-                message="Coral region detection is currently disabled or unavailable.",
+                message="Coral region detection is currently disabled.",
+            )
+        if not self.is_ready:
+            raise AppError(
+                status_code=503,
+                code=self._error_code or "DETECTION_UNAVAILABLE",
+                message="Coral region detection model is currently unavailable.",
             )
         if upload.artifact is None:
             raise AppError(

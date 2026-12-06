@@ -7,8 +7,10 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import (
     get_app_settings,
+    get_coral_detector_service,
     get_sam2_service,
     get_segmentation_service,
+    get_taxonomy_service,
     get_vision_classifier,
 )
 from app.config import Settings
@@ -35,6 +37,8 @@ def get_health(
     vision: VisionClassifier = Depends(get_vision_classifier),
     segmentation: SegmentationService = Depends(get_segmentation_service),
     sam2=Depends(get_sam2_service),
+    taxonomy=Depends(get_taxonomy_service),
+    coral_detector=Depends(get_coral_detector_service),
 ) -> HealthResponse:
     db_status, db_latency_ms = check_db_health(db)
 
@@ -91,5 +95,7 @@ def get_health(
             vision=vision,
             segmentation=segmentation,
             sam2=sam2,
+            taxonomy=taxonomy,
+            coral_detector=coral_detector,
         ),
     )

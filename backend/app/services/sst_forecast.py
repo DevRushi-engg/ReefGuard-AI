@@ -10,6 +10,7 @@ import datetime as dt
 import json
 import math
 from pathlib import Path
+import threading
 from typing import Any
 
 import numpy as np
@@ -83,6 +84,7 @@ class SstForecastService:
     def __init__(self, model_dir: Path, artifact_dir: Path) -> None:
         self.model_dir = model_dir
         self.artifact_dir = artifact_dir
+        self._lock = threading.Lock()
         self._model: SstLstmNet | None = None
         self._config: dict[str, Any] | None = None
         self._scaler: dict[str, Any] | None = None
@@ -99,48 +101,55 @@ class SstForecastService:
         if self._model is not None and self._config is not None and self._scaler is not None:
             return self._model, self._config, self._scaler
 
-        cfg_path = self.model_dir / "config.json"
-        scaler_path = self.model_dir / "scaler.json"
-        weights_path = self.model_dir / "model.safetensors"
-        if not (cfg_path.is_file() and scaler_path.is_file() and weights_path.is_file()):
-            raise AppError(
-                status_code=503,
-                code="SST_FORECAST_UNAVAILABLE",
-                message="LSTM SST forecast model weights or configuration files are not present.",
+        with self._lock:
+            if self._model is not None and self._config is not None and self._scaler is not None:
+                return self._model, self._config, self._scaler
+
+            cfg_path = self.model_dir / "config.json"
+            scaler_path = self.model_dir / "scaler.json"
+            weights_path = self.model_dir / "model.safetensors"
+            if not (cfg_path.is_file() and scaler_path.is_file() and weights_path.is_file()):
+                raise AppError(
+                    status_code=503,
+                    code="SST_FORECAST_UNAVAILABLE",
+                    message="LSTM SST forecast model weights or configuration files are not present.",
+                )
+
+            config = json.loads(cfg_path.read_text(encoding="utf-8"))
+            scaler = json.loads(scaler_path.read_text(encoding="utf-8"))
+
+            model = SstLstmNet(
+                input_dim=int(config["input_dim"]),
+                hidden_size=int(config["hidden_size"]),
+                num_layers=int(config["num_layers"]),
+                dropout=float(config.get("dropout", 0.15)),
+                num_horizons=len(config["horizons"]),
+                predict_delta=bool(config.get("predict_delta", True)),
             )
+            state = safetensors_load_file(str(weights_path), device="cpu")
+            model.load_state_dict(state)
+            model.eval()
 
-        config = json.loads(cfg_path.read_text(encoding="utf-8"))
-        scaler = json.loads(scaler_path.read_text(encoding="utf-8"))
-
-        model = SstLstmNet(
-            input_dim=int(config["input_dim"]),
-            hidden_size=int(config["hidden_size"]),
-            num_layers=int(config["num_layers"]),
-            dropout=float(config.get("dropout", 0.15)),
-            num_horizons=len(config["horizons"]),
-            predict_delta=bool(config.get("predict_delta", True)),
-        )
-        state = safetensors_load_file(str(weights_path), device="cpu")
-        model.load_state_dict(state)
-        model.eval()
-
-        self._model = model
-        self._config = config
-        self._scaler = scaler
-        return model, config, scaler
+            self._config = config
+            self._scaler = scaler
+            self._model = model
+            return model, config, scaler
 
     def _load_region_benchmarks(self, region_id: str) -> list[SstHorizonBenchmark]:
         eval_path = self.artifact_dir / "evaluation_summary.json"
         if self._benchmarks_cache is None and eval_path.is_file():
-            try:
-                self._benchmarks_cache = json.loads(eval_path.read_text(encoding="utf-8"))
-            except Exception:
-                self._benchmarks_cache = {}
-        if not self._benchmarks_cache:
+            with self._lock:
+                if self._benchmarks_cache is None and eval_path.is_file():
+                    try:
+                        self._benchmarks_cache = json.loads(eval_path.read_text(encoding="utf-8"))
+                    except Exception:
+                        self._benchmarks_cache = {}
+        benchmarks_cache = self._benchmarks_cache
+        if not benchmarks_cache:
             return []
 
         station_entry = (
-            self._benchmarks_cache.get("held_out_test_metrics", {}).get(region_id, {})
+            benchmarks_cache.get("held_out_test_metrics", {}).get(region_id, {})
         )
         horizons_map = station_entry.get("horizons", {})
         out: list[SstHorizonBenchmark] = []
