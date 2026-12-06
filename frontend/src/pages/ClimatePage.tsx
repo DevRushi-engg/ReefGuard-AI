@@ -536,10 +536,19 @@ export function ClimatePage() {
                       alt="Official NOAA CRW 4-Month Coral Bleaching Outlook (CFSv2 v5, 90% probability)"
                       referrerPolicy="no-referrer"
                       onError={(e) => {
-                        (e.currentTarget.parentElement as HTMLElement).style.display = 'none';
+                        e.currentTarget.style.display = 'none';
+                        const fallback = e.currentTarget.nextElementSibling as HTMLElement | null;
+                        if (fallback) fallback.style.display = 'block';
                       }}
                       className="max-h-48 w-full rounded bg-white object-contain"
                     />
+                    <div
+                      style={{ display: 'none' }}
+                      className="rounded border border-amber-200 bg-[#FDF6EC] px-3 py-2 text-[11px] text-[#A65B13]"
+                    >
+                      External NOAA 4-Month Outlook map image could not be loaded (offline or blocked).
+                      Cached metadata and official NOAA link remain available.
+                    </div>
                     <figcaption className="mt-1.5 text-[11px] text-[#526879]">
                       External NOAA CFSv2 v5 90%-probability outlook map ({outlook.resolution}).
                     </figcaption>

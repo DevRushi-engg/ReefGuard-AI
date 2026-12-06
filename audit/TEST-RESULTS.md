@@ -1,6 +1,6 @@
 # ReefGuard AI — Independent Test & Verification Results
 
-**Audit Date:** 2026-12-05  
+**Audit Date:** 2026-12-06  
 **Host:** Linux `6.2.0-39-generic` (`x86_64`), CPU-only (`MODEL_DEVICE=cpu`)
 
 | Check | Command | Exit Code | Observed Result |
@@ -16,4 +16,4 @@
 | **Live health & offline readiness** | `curl -sf http://127.0.0.1:8000/api/v1/health` | `0` | `status="ok"`, `db ok` (`1.35 ms`), `model ready`, `segmentation ready`, `regionsCached=3` |
 | **Network exposure check** | `ss -tlnp \| grep 8000` | `0` | Bound strictly to `127.0.0.1:8000` (not `0.0.0.0`) |
 | **Backup & isolated DB restore** | `./scripts/backup_restore.sh backup audit/_tmp_backup` -> `sha256sum -c backup.sha256` -> restore to `reefguard_audit_restore` | `0` | `db.sql: OK`, `artifacts.tar.gz: OK`; `LIVE_DB_COUNTS=11\|45936` matched `RESTORED_ISOLATED_DB_COUNTS=11\|45936` |
-| **Headless Chrome E2E & screenshots** | `google-chrome` CDP across all 6 routes + SegFormer + ViT survey + PDF + `390×844` mobile | `0` | `CONSOLE_ERRORS=[]`, `EXCEPTIONS=[]`, `HTTP_ERRORS=[]`, `MOBILE_OVERFLOW=false`; survey `203a699d-04e5-4cc1-84ca-a072131a079e`, `audit/sample-report.pdf` (`1,283,744` bytes, HTTP `200`) |
+| **Headless Chrome E2E & screenshots** | `google-chrome` CDP across all 6 routes + SegFormer + ViT survey + PDF + `390×844` mobile | `0` | `CONSOLE_ERRORS=[]`, `EXCEPTIONS=[]`, `HTTP_ERRORS=[]`, `MOBILE_OVERFLOW=false`; `MAP_MARKER_COUNT=3`; `OUTLOOK_IMG` `naturalWidth=450`; `evidence-v2` survey `d4a06557-966f-428d-a18a-ff7b1da64bc6`, `audit/sample-report.pdf` (`899,704` bytes, HTTP `200`) |

@@ -425,5 +425,11 @@
       },
       "note": "Heavy blur degrades confidence from 0.984569 to 0.834147."
     }
-  ]
+  ],
+  "latency_stats_ms": {
+    "min_ms": 136.92,
+    "median_ms": 159.86,
+    "p95_ms": 731.07,
+    "max_ms": 860.7
+  }
 }

@@ -224,14 +224,12 @@ Updated 2026-12-05 (Phase 5 Release verification & final Gate 1/Gate 2 acceptanc
 - Record actual contributions and permitted third-party source/model reuse. Do not invent training, results, dates or contribution history.
 - Third-party resources documented in `docs/PROVENANCE.md` (NOAA PIFSC ESD ViT M1 & Dataset D1, NOAA Coral Reef Watch Virtual Stations, EPFL ECEO Coralscapes / SegFormer M3).
 
-## Independent Final Engineering Audit (2026-12-06 v0.2 Upgrade & Verification)
-- **Result:** **PASS** (0 release-blocking bugs found). Full deliverables saved in `audit/`:
+## Independent Final Engineering Audit (2026-12-06 v0.2.1-semester1 Release Finalization)
+- **Result:** **PASS** (0 release-blocking bugs found). Full deliverables saved in `audit/` and `handover/`:
   - `audit/FINAL-AUDIT.md`, `audit/ACCEPTANCE-MATRIX.md`, `audit/TEST-RESULTS.md`, `audit/KNOWN-LIMITATIONS.md`
-  - `audit/MODEL-EVALUATION.json` & `audit/MODEL-EVALUATION.md` (`18/20` = `0.9000` sample accuracy; `CORAL` P `0.8333` / R `1.0000` / F1 `0.9091`; `CORAL_BL` P `1.0000` / R `0.8000` / F1 `0.8889`; Macro F1 `0.8990`; real non-coral scene crops, synthetic, and blur probes recorded)
-  - `audit/sample-report.pdf` (`1,283,744` bytes from live survey `203a699d-04e5-4cc1-84ca-a072131a079e`)
-  - `audit/screenshots/01-dashboard.png` .. `10-mobile-layout.png` (headless `google-chrome` CDP, `0` console/JS/HTTP errors, `MOBILE_OVERFLOW=false`)
-- **v0.2 Engineering & UX Corrections Verified:**
-  - `scripts/evaluate_model.py` + `tests/test_evaluation_metrics.py` (`8/8` root unit tests pass).
-  - `evidence-v2` independent geographical (`<= 150 km`) & temporal (`<= 7 days`) matching in `backend/app/services/evidence.py` + `backend/tests/test_temporal_geo_pairing.py` (`31/31` backend pytest pass).
-  - Frontend v0.2 upgrades (`tsc --noEmit` 0 errors, `20/20` Vitest pass, `dist/` built): built-in licensed sample gallery (`frontend/public/samples/`), `Fit All Stations` / `Reset View` map controls, segmentation comparison & opacity slider, expandable model provenance, NOAA metric guide & outlook visualization, history search + mobile cards, and wrapped ReportLab PDF tables.
-- **Isolated DB Backup/Restore Verified:** `./scripts/backup_restore.sh backup` -> `sha256sum -c` -> restored into isolated `reefguard_audit_restore` (`11` surveys, `45,936` climate rows matched live DB).
+  - `audit/MODEL-EVALUATION.json` & `audit/MODEL-EVALUATION.md` (`18/20` = `0.9000` sample accuracy; `CORAL` P `0.8333` / R `1.0000` / F1 `0.9091`; `CORAL_BL` P `1.0000` / R `0.8000` / F1 `0.8889`; Macro F1 `0.8990`; latency `min 136.92 ms`, `median 159.86 ms`, `P95 731.07 ms`, `max 860.70 ms`; real non-coral crops `0.7649` water / `0.8055` rubble -> `CORAL` without review flag, proving `hardCoralConfirmed=true` is mandatory)
+  - `audit/sample-report.pdf` (`899,704` bytes from genuine `evidence-v2` survey `d4a06557-966f-428d-a18a-ff7b1da64bc6` using licensed `Wide Reef Transect Scene`, `provenance="unknown"`)
+  - `audit/screenshots/01-dashboard.png` .. `11-mobile-history.png` (headless `google-chrome` CDP with explicit stage assertions, `MAP_MARKER_COUNT=3`, `OUTLOOK_IMG` `naturalWidth=450`, `0` console/JS/HTTP errors, `MOBILE_OVERFLOW=false`)
+  - `handover/` (`START-HERE.md`, `DEMO-GUIDE.md`, `PROJECT-EXPLANATION.md`, `SEMESTER-1-VS-SEMESTER-2.md`, `VIVA-QUESTIONS.md`, `TROUBLESHOOTING.md`, `RELEASE-NOTES.md`, `CONTRIBUTIONS.md`)
+- **Final Regression Verification:**
+  - `.venv/bin/python -m pip check` (`0` broken), `.venv/bin/python -m unittest discover -s tests -v` (`8/8` pass), `(cd backend && ../.venv/bin/pytest -v)` (`31/31` pass), `(cd frontend && npx tsc --noEmit && npm test && npm run build)` (`0` TS errors, `20/20` Vitest pass, `dist/` built), OpenAPI parity (`MATCH: True`, `12` paths), isolated DB backup/restore (`11` surveys, `45,936` climate rows).

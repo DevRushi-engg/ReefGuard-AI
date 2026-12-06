@@ -1,6 +1,6 @@
 # ReefGuard AI — Independent AI Model Evaluation (`M1`)
 
-**Audit Date:** 2026-12-05  
+**Audit Date:** 2026-12-06  
 **Model:** `NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1`  
 **Pinned Revision:** `678da240bd46d5a00d5d0f26cd5e4e129685ca71` (`model.safetensors`, `trust_remote_code=False`)  
 **Runtime:** CPU (`MODEL_DEVICE=cpu`, `MODEL_OFFLINE=true`, `torch==2.15.0+cpu`, `transformers==4.57.6`)  
@@ -31,7 +31,7 @@
 
 - **Sample-Level Accuracy:** `0.9000` (`18 / 20` correct)
 - **Low-Confidence Review Flagged (`< 0.70`):** `4 / 20` samples (`LAN-B1824_2019_10_10537`, `LaehouShallow2015IMG_2682_7264`, `MAI-B4005_2019_01_20316`, `MAI-B4036_2019_05_27786`) — notably, **both** misclassified `CORAL_BL` samples (`0.5331` and `0.6880`) were caught by the `< 0.70` `reviewRequired` threshold.
-- **CPU Inference Latency:** `111.36–116.65 ms` per patch (after model warmup).
+- **CPU Inference Latency (20 samples):** `min = 136.92 ms`, `median = 159.86 ms`, `P95 = 731.07 ms`, `max = 860.70 ms` (first-sample cold warmup was `860.70 ms`; steady-state samples 2–20 were `136.92–190.47 ms`).
 
 ---
 
@@ -66,8 +66,8 @@
 
 | Probe | Input | Output | Confidence | Review Flagged | Audit Observation |
 |---|---|---|---|---|---|
-| `real_non_coral_water_background` | Real 224×224 open-water crop (`coralscapes_demo_site23.png` top-left) | `CORAL` / `CORAL_BL` (forced binary) | See `MODEL-EVALUATION.json` | See JSON | Real non-coral underwater background still receives a forced binary score; `hardCoralConfirmed=true` is mandatory. |
-| `real_non_coral_substrate_rubble` | Real 224×224 substrate/rubble crop (`coralscapes_demo_site23.png` bottom-left) | `CORAL` / `CORAL_BL` (forced binary) | See `MODEL-EVALUATION.json` | See JSON | Confirms binary classifier cannot automatically reject every unsupported benthic image. |
+| `real_non_coral_water_background` | Real 224×224 open-water crop (`coralscapes_demo_site23.png` top-left) | `CORAL` | `0.764878` | **No** | Real non-coral underwater water received a high-confidence `CORAL` prediction without triggering `< 0.70` review. |
+| `real_non_coral_substrate_rubble` | Real 224×224 substrate/rubble crop (`coralscapes_demo_site23.png` bottom-left) | `CORAL` | `0.805515` | **No** | Real non-coral rubble received `0.805515` `CORAL` without triggering review — proves `hardCoralConfirmed=true` is essential. |
 | `synthetic_non_coral_solid_blue` | Synthetic 224×224 ocean blue | `CORAL_BL` | `0.536272` | Yes | Closed-set classifier cannot reject non-coral; API/UI enforces `hardCoralConfirmed=true` (`422` if false). |
 | `synthetic_non_coral_sand` | Synthetic 224×224 uniform sand | `CORAL_BL` | `0.513975` | Yes | Confirms why manual ROI + hard-coral confirmation are mandatory. |
 | `low_quality_heavy_blur` | Gaussian-blurred (`r=12`) `FFS-B013_2019_15_1024` | `CORAL` | `0.834147` | No | Confidence dropped from `0.984569` to `0.834147` under heavy blur. |

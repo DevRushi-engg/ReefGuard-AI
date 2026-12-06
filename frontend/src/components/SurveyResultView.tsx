@@ -531,6 +531,13 @@ export function SurveyResultView({
               <ShieldCheck className="h-4 w-4 text-[#087F83]" aria-hidden="true" />
               Rule-Based Decision-Support Notes ({survey.ruleVersion})
             </h4>
+            {survey.legacyRuleWarning && (
+              <p className="mt-1 text-xs text-[#A65B13]">
+                Historical <span className="font-mono">{survey.ruleVersion}</span> stored output
+                (original pairing status: <span className="font-mono">{survey.pairingStatus}</span>) —
+                not current <span className="font-mono">evidence-v2</span> interpretation.
+              </p>
+            )}
             <ul className="mt-3 space-y-2.5">
               {survey.recommendations.map((rec) => (
                 <li

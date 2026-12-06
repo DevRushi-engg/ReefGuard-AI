@@ -516,8 +516,41 @@ export function OverviewPage() {
             </Link>
           </div>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#DCE5EB] text-left text-xs">
+          <>
+            <div className="space-y-3 md:hidden">
+              {recentSurveys.map((s) => (
+                <Link
+                  key={s.id}
+                  to={`/history/${s.id}`}
+                  className="flex items-start gap-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3 hover:border-[#087F83]"
+                >
+                  <img
+                    src={buildApiUrl(s.image.cropUrl)}
+                    alt={`Cropped coral patch for survey ${s.id}`}
+                    className="h-12 w-12 shrink-0 rounded border border-[#DCE5EB] bg-white object-cover"
+                  />
+                  <div className="min-w-0 flex-1 space-y-1 text-xs">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="font-mono font-semibold text-[#087F83]">
+                        {s.id.slice(0, 8)}…
+                      </span>
+                      <SurveyStatusBadge status={s.status} />
+                    </div>
+                    <ClassificationBadge
+                      rawLabel={s.health?.rawLabel}
+                      displayLabel={s.health?.displayLabel}
+                      reviewRequired={s.health?.reviewRequired}
+                    />
+                    <div className="truncate text-[#526879]">
+                      {s.climate?.stationName ?? s.environmentRegionId ?? 'None'} ·{' '}
+                      {formatUtcTimestamp(s.createdAt)}
+                    </div>
+                  </div>
+                </Link>
+              ))}
+            </div>
+            <div className="hidden overflow-x-auto md:block">
+              <table className="min-w-full divide-y divide-[#DCE5EB] text-left text-xs">
               <thead className="bg-[#F4F7FA] text-[#526879]">
                 <tr>
                   <th scope="col" className="px-3 py-2 font-semibold">
@@ -578,7 +611,8 @@ export function OverviewPage() {
                 ))}
               </tbody>
             </table>
-          </div>
+            </div>
+          </>
         )}
       </section>
     </div>
