@@ -576,6 +576,136 @@
         }
       }
     },
+    "/api/v1/regions/{region_id}/forecast": {
+      "get": {
+        "tags": [
+          "forecast"
+        ],
+        "summary": "Get Region Sst Forecast",
+        "description": "Return experimental 7/14/30-day SST trajectory forecast from cached NOAA history.",
+        "operationId": "get_region_sst_forecast_api_v1_regions__region_id__forecast_get",
+        "parameters": [
+          {
+            "name": "region_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SstForecastResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/outlook": {
       "get": {
         "tags": [
@@ -776,6 +906,328 @@
                 }
               }
             }
+          }
+        }
+      }
+    },
+    "/api/v1/research/bleaching-risk/evaluation": {
+      "get": {
+        "tags": [
+          "bleaching-risk"
+        ],
+        "summary": "Get Bleaching Risk Evaluation",
+        "operationId": "get_bleaching_risk_evaluation_api_v1_research_bleaching_risk_evaluation_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BleachingRiskEvaluationResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/bleaching-risk/explain": {
+      "post": {
+        "tags": [
+          "bleaching-risk"
+        ],
+        "summary": "Explain Bleaching Risk",
+        "operationId": "explain_bleaching_risk_api_v1_research_bleaching_risk_explain_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BleachingRiskExplainRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BleachingRiskExplainResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/research/bleaching-risk/plots/{plot_name}": {
+      "get": {
+        "tags": [
+          "bleaching-risk"
+        ],
+        "summary": "Get Bleaching Risk Plot",
+        "operationId": "get_bleaching_risk_plot_api_v1_research_bleaching_risk_plots__plot_name__get",
+        "parameters": [
+          {
+            "name": "plot_name",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Plot Name"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
           }
         }
       }
@@ -1162,6 +1614,259 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Sam2SegmentResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads/{upload_id}/detect": {
+      "post": {
+        "tags": [
+          "detection"
+        ],
+        "summary": "Detect Upload Coral",
+        "operationId": "detect_upload_coral_api_v1_uploads__upload_id__detect_post",
+        "parameters": [
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Upload Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "$ref": "#/components/schemas/DetectionRequest"
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "title": "Payload"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DetectionResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/uploads/{upload_id}/classify-taxonomy": {
+      "post": {
+        "tags": [
+          "taxonomy"
+        ],
+        "summary": "Classify Upload Taxonomy",
+        "operationId": "classify_upload_taxonomy_api_v1_uploads__upload_id__classify_taxonomy_post",
+        "parameters": [
+          {
+            "name": "upload_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Upload Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/TaxonomyRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TaxonomyResponse"
                 }
               }
             }
@@ -1873,6 +2578,279 @@
   },
   "components": {
     "schemas": {
+      "BleachingRiskEvaluationResponse": {
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "status": {
+            "type": "string",
+            "const": "experimental",
+            "title": "Status"
+          },
+          "liveIntegrationAllowed": {
+            "type": "boolean",
+            "title": "Liveintegrationallowed"
+          },
+          "liveIntegrationGate": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Liveintegrationgate"
+          },
+          "datasetProvenance": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Datasetprovenance"
+          },
+          "datasetSummary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Datasetsummary"
+          },
+          "splitMethodology": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Splitmethodology"
+          },
+          "siteGroupedEvaluation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Sitegroupedevaluation"
+          },
+          "chronologicalEvaluation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Chronologicalevaluation"
+          },
+          "shapVerification": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Shapverification"
+          },
+          "featureSchema": {
+            "items": {
+              "$ref": "#/components/schemas/FeatureMetadataItem"
+            },
+            "type": "array",
+            "title": "Featureschema"
+          },
+          "heldoutSamples": {
+            "items": {
+              "$ref": "#/components/schemas/HeldoutSamplePreview"
+            },
+            "type": "array",
+            "title": "Heldoutsamples"
+          },
+          "plotUrls": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Ploturls"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "modelId",
+          "status",
+          "liveIntegrationAllowed",
+          "liveIntegrationGate",
+          "datasetProvenance",
+          "datasetSummary",
+          "splitMethodology",
+          "siteGroupedEvaluation",
+          "chronologicalEvaluation",
+          "shapVerification",
+          "featureSchema",
+          "heldoutSamples",
+          "plotUrls",
+          "warnings",
+          "disclaimer"
+        ],
+        "title": "BleachingRiskEvaluationResponse"
+      },
+      "BleachingRiskExplainRequest": {
+        "properties": {
+          "sampleId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sampleid"
+          },
+          "features": {
+            "anyOf": [
+              {
+                "additionalProperties": {
+                  "anyOf": [
+                    {
+                      "type": "number"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Features"
+          }
+        },
+        "type": "object",
+        "title": "BleachingRiskExplainRequest"
+      },
+      "BleachingRiskExplainResponse": {
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "modelFormat": {
+            "type": "string",
+            "title": "Modelformat"
+          },
+          "modelSha256": {
+            "type": "string",
+            "title": "Modelsha256"
+          },
+          "taskName": {
+            "type": "string",
+            "title": "Taskname"
+          },
+          "sampleId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sampleid"
+          },
+          "observedPercentBleaching": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observedpercentbleaching"
+          },
+          "observedLabel": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observedlabel"
+          },
+          "predictedProbability": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Predictedprobability"
+          },
+          "predictedLabel": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Predictedlabel"
+          },
+          "decisionThreshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Decisionthreshold"
+          },
+          "rawMargin": {
+            "type": "number",
+            "title": "Rawmargin"
+          },
+          "shapBaseValue": {
+            "type": "number",
+            "title": "Shapbasevalue"
+          },
+          "shapSum": {
+            "type": "number",
+            "title": "Shapsum"
+          },
+          "additivityError": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Additivityerror"
+          },
+          "contributions": {
+            "items": {
+              "$ref": "#/components/schemas/ShapFeatureContribution"
+            },
+            "type": "array",
+            "title": "Contributions"
+          },
+          "missingFeatures": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missingfeatures"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "modelId",
+          "modelFormat",
+          "modelSha256",
+          "taskName",
+          "predictedProbability",
+          "predictedLabel",
+          "decisionThreshold",
+          "rawMargin",
+          "shapBaseValue",
+          "shapSum",
+          "additivityError",
+          "contributions",
+          "missingFeatures",
+          "warnings",
+          "disclaimer"
+        ],
+        "title": "BleachingRiskExplainResponse"
+      },
       "Body_create_upload_api_v1_uploads_post": {
         "properties": {
           "image": {
@@ -2247,6 +3225,153 @@
         ],
         "title": "DbHealth"
       },
+      "DetectionBox": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "x": {
+            "type": "number",
+            "title": "X"
+          },
+          "y": {
+            "type": "number",
+            "title": "Y"
+          },
+          "w": {
+            "type": "number",
+            "title": "W"
+          },
+          "h": {
+            "type": "number",
+            "title": "H"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "x",
+          "y",
+          "w",
+          "h",
+          "confidence",
+          "label"
+        ],
+        "title": "DetectionBox"
+      },
+      "DetectionRequest": {
+        "properties": {
+          "confidenceThreshold": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 0.95,
+                "minimum": 0.05
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Confidencethreshold"
+          },
+          "preprocessId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preprocessid"
+          }
+        },
+        "type": "object",
+        "title": "DetectionRequest"
+      },
+      "DetectionResponse": {
+        "properties": {
+          "detectionId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Detectionid"
+          },
+          "uploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Uploadid"
+          },
+          "width": {
+            "type": "integer",
+            "title": "Width"
+          },
+          "height": {
+            "type": "integer",
+            "title": "Height"
+          },
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "confidenceThreshold": {
+            "type": "number",
+            "title": "Confidencethreshold"
+          },
+          "boxes": {
+            "items": {
+              "$ref": "#/components/schemas/DetectionBox"
+            },
+            "type": "array",
+            "title": "Boxes"
+          },
+          "overlayUrl": {
+            "type": "string",
+            "title": "Overlayurl"
+          },
+          "elapsedMs": {
+            "type": "number",
+            "title": "Elapsedms"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "detectionId",
+          "uploadId",
+          "width",
+          "height",
+          "modelId",
+          "revision",
+          "confidenceThreshold",
+          "boxes",
+          "overlayUrl",
+          "elapsedMs",
+          "warnings"
+        ],
+        "title": "DetectionResponse"
+      },
       "ErrorDetail": {
         "properties": {
           "code": {
@@ -2292,6 +3417,29 @@
           "error"
         ],
         "title": "ErrorEnvelope"
+      },
+      "FeatureMetadataItem": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "unit",
+          "description"
+        ],
+        "title": "FeatureMetadataItem"
       },
       "GeoMarker": {
         "properties": {
@@ -2508,6 +3656,76 @@
           "warnings"
         ],
         "title": "HealthResult"
+      },
+      "HeldoutSamplePreview": {
+        "properties": {
+          "sampleId": {
+            "type": "string",
+            "title": "Sampleid"
+          },
+          "siteId": {
+            "type": "integer",
+            "title": "Siteid"
+          },
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "oceanName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Oceanname"
+          },
+          "countryName": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Countryname"
+          },
+          "observedPercentBleaching": {
+            "type": "number",
+            "title": "Observedpercentbleaching"
+          },
+          "observedLabel": {
+            "type": "integer",
+            "title": "Observedlabel"
+          },
+          "features": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "number"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Features"
+          }
+        },
+        "type": "object",
+        "required": [
+          "sampleId",
+          "siteId",
+          "date",
+          "observedPercentBleaching",
+          "observedLabel",
+          "features"
+        ],
+        "title": "HeldoutSamplePreview"
       },
       "ImageOrigin": {
         "properties": {
@@ -3451,6 +4669,250 @@
         ],
         "title": "SemanticClassStat"
       },
+      "ShapFeatureContribution": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "shapValue": {
+            "type": "number",
+            "title": "Shapvalue"
+          },
+          "absShapValue": {
+            "type": "number",
+            "title": "Absshapvalue"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "increases_risk",
+              "decreases_risk",
+              "neutral"
+            ],
+            "title": "Direction"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "shapValue",
+          "absShapValue",
+          "direction",
+          "unit",
+          "description"
+        ],
+        "title": "ShapFeatureContribution"
+      },
+      "SstBaselineMetrics": {
+        "properties": {
+          "maeC": {
+            "type": "number",
+            "title": "Maec"
+          },
+          "rmseC": {
+            "type": "number",
+            "title": "Rmsec"
+          }
+        },
+        "type": "object",
+        "required": [
+          "maeC",
+          "rmseC"
+        ],
+        "title": "SstBaselineMetrics"
+      },
+      "SstForecastResponse": {
+        "properties": {
+          "regionId": {
+            "type": "string",
+            "title": "Regionid"
+          },
+          "stationName": {
+            "type": "string",
+            "title": "Stationname"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "insufficient_history",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental",
+            "default": true
+          },
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "lookbackDaysRequired": {
+            "type": "integer",
+            "title": "Lookbackdaysrequired",
+            "default": 60
+          },
+          "validConsecutiveDays": {
+            "type": "integer",
+            "title": "Validconsecutivedays"
+          },
+          "observationDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observationdate"
+          },
+          "latestSstC": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Latestsstc"
+          },
+          "forecasts": {
+            "items": {
+              "$ref": "#/components/schemas/SstHorizonPrediction"
+            },
+            "type": "array",
+            "title": "Forecasts"
+          },
+          "benchmarks": {
+            "items": {
+              "$ref": "#/components/schemas/SstHorizonBenchmark"
+            },
+            "type": "array",
+            "title": "Benchmarks",
+            "default": []
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "regionId",
+          "stationName",
+          "status",
+          "modelId",
+          "license",
+          "validConsecutiveDays",
+          "forecasts",
+          "disclaimer",
+          "warnings"
+        ],
+        "title": "SstForecastResponse"
+      },
+      "SstHorizonBenchmark": {
+        "properties": {
+          "horizonDays": {
+            "type": "integer",
+            "title": "Horizondays"
+          },
+          "nTestWindows": {
+            "type": "integer",
+            "title": "Ntestwindows"
+          },
+          "lstm": {
+            "$ref": "#/components/schemas/SstBaselineMetrics"
+          },
+          "persistence": {
+            "$ref": "#/components/schemas/SstBaselineMetrics"
+          },
+          "trainDoyClimatology": {
+            "$ref": "#/components/schemas/SstBaselineMetrics"
+          },
+          "lstmBeatsPersistence": {
+            "type": "boolean",
+            "title": "Lstmbeatspersistence"
+          },
+          "lstmBeatsClimatology": {
+            "type": "boolean",
+            "title": "Lstmbeatsclimatology"
+          }
+        },
+        "type": "object",
+        "required": [
+          "horizonDays",
+          "nTestWindows",
+          "lstm",
+          "persistence",
+          "trainDoyClimatology",
+          "lstmBeatsPersistence",
+          "lstmBeatsClimatology"
+        ],
+        "title": "SstHorizonBenchmark"
+      },
+      "SstHorizonPrediction": {
+        "properties": {
+          "horizonDays": {
+            "type": "integer",
+            "title": "Horizondays"
+          },
+          "targetDate": {
+            "type": "string",
+            "title": "Targetdate"
+          },
+          "predictedSstC": {
+            "type": "number",
+            "title": "Predictedsstc"
+          },
+          "deltaFromLatestC": {
+            "type": "number",
+            "title": "Deltafromlatestc"
+          }
+        },
+        "type": "object",
+        "required": [
+          "horizonDays",
+          "targetDate",
+          "predictedSstC",
+          "deltaFromLatestC"
+        ],
+        "title": "SstHorizonPrediction"
+      },
       "SurveyCreateRequest": {
         "properties": {
           "uploadId": {
@@ -3874,6 +5336,143 @@
           "warnings"
         ],
         "title": "SurveyRecord"
+      },
+      "TaxonomyRequest": {
+        "properties": {
+          "roi": {
+            "$ref": "#/components/schemas/RoiBox"
+          },
+          "hardCoralConfirmed": {
+            "type": "boolean",
+            "title": "Hardcoralconfirmed"
+          },
+          "preprocessId": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Preprocessid"
+          }
+        },
+        "type": "object",
+        "required": [
+          "roi",
+          "hardCoralConfirmed"
+        ],
+        "title": "TaxonomyRequest"
+      },
+      "TaxonomyResponse": {
+        "properties": {
+          "taxonomyId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Taxonomyid"
+          },
+          "uploadId": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Uploadid"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "complete",
+              "unavailable",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "level": {
+            "type": "string",
+            "enum": [
+              "genus",
+              "morphology"
+            ],
+            "title": "Level"
+          },
+          "predictedClass": {
+            "type": "string",
+            "title": "Predictedclass"
+          },
+          "displayLabel": {
+            "type": "string",
+            "title": "Displaylabel"
+          },
+          "scores": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Scores"
+          },
+          "confidence": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Confidence"
+          },
+          "threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Threshold"
+          },
+          "reviewRequired": {
+            "type": "boolean",
+            "title": "Reviewrequired"
+          },
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "revision": {
+            "type": "string",
+            "title": "Revision"
+          },
+          "device": {
+            "type": "string",
+            "title": "Device"
+          },
+          "roi": {
+            "$ref": "#/components/schemas/RoiBox"
+          },
+          "elapsedMs": {
+            "type": "number",
+            "title": "Elapsedms"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          }
+        },
+        "type": "object",
+        "required": [
+          "taxonomyId",
+          "uploadId",
+          "status",
+          "level",
+          "predictedClass",
+          "displayLabel",
+          "scores",
+          "confidence",
+          "threshold",
+          "reviewRequired",
+          "modelId",
+          "revision",
+          "device",
+          "roi",
+          "elapsedMs",
+          "warnings"
+        ],
+        "title": "TaxonomyResponse"
       },
       "UploadResponse": {
         "properties": {

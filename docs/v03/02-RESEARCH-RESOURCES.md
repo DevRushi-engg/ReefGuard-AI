@@ -20,7 +20,7 @@
 
 ---
 
-## 2. v0.3 Candidate Models, Datasets & Services (Audited in `M1`–`M4`; `M5` `PENDING`)
+## 2. v0.3 Candidate Models, Datasets & Services (Audited in `M1`–`M5`)
 
 | Target Phase | Candidate Resource | Source / URL | Intended Role in v0.3 | Audit Status | Key Constraints & Verified Findings |
 |---|---|---|---|---|---|
@@ -36,8 +36,8 @@
 | **M4 (R5)** | Ultralytics `YOLO11` (`YOLO11n` `.onnx` in `experiments/.venv-train`) | Isolated `experiments/.venv-train` (`AGPL-3.0`) + `onnxruntime` | Bounded CPU transfer learning on `LibreYOLO/coral-lwptl` (`hard_coral`) | **VERIFIED — GATED (`M4`)** | Exported to `yolo11n_coral_grouped.onnx` (`c243226e...`, `45.98 ms` CPU); sequence-grouped `mAP50=0.3914`, `R=0.3879` (< `0.45` gate) -> `enable_coral_detection=False`; COCO `yolo11n.pt` prohibited |
 | **M4 (R5)** | [`ReefNet/ReefNet-1.0`](https://huggingface.co/datasets/ReefNet/ReefNet-1.0) & [`BobDerBaum/reefnet_species_images`](https://huggingface.co/datasets/BobDerBaum/reefnet_species_images) | HF (`2a9c3f1f...` / `924117ab...`, `CC-BY-NC-SA-4.0`) | Candidate taxonomic classification datasets (`365,030` patches) | **REJECTED FOR LIVE (`M4`)** | `Growthform` 100% null (`0/365,030`); `41/42` CoralNet source leakage across default splits; `CC-BY-NC-SA-4.0` NonCommercial license conflicts with AGPL-3.0 |
 | **M4 (R5)** | [`EPFL-ECEO/coralscapes`](https://huggingface.co/datasets/EPFL-ECEO/coralscapes) + `torchvision` `EfficientNetV2-S` | HF (`ce6fa7f56460e1a8f683e4d73b2858145cf70020`, `Apache-2.0`) + `torchvision==0.29.2+cpu` | 4-class morphology classifier on dive-site-disjoint coral crops (`27`/`3`/`5` sites) | **VERIFIED (`M4`)** | `efficientnetv2s_coral_morphology.safetensors` (`d5105b05...`, `37.26 ms` CPU); test Acc `0.7599`, Macro F1 `0.6586` vs Majority (`0.3238`/`0.1223`) & Linear Probe (`0.6725`/`0.5698`); **PASSED** |
-| **M5 (R6)** | ViT Attention Rollout / Transformer Grad-CAM | `M1` (`ViTForImageClassification`) | Class-conditional visual XAI on `14x14` patch tokens | `PENDING` | Requires `attn_implementation="eager"` (`sdpa` returns `attentions=None`) + parity check (`max |Δp| <= 1e-5`) |
-| **M5 (R6)** | [Copernicus Marine Service](https://marine.copernicus.eu/) (`copernicusmarine`) | Official Copernicus Marine API | Ocean currents & biogeochemical context feasibility | `PENDING` | Check account/credential requirements, dataset IDs, resolution, latency, and license; do not fabricate credentials |
+| **M5 (R6)** | ViT Gradient-Weighted Attention Rollout (`V03-XAI`) | `M1` (`678da240bd46d5a00d5d0f26cd5e4e129685ca71`, `AGPL-3.0`) | Class-conditional `14x14` visual XAI (`12` layers × `12` heads) | **VERIFIED (`M5`)** | `attn_implementation="eager"` parity `max |Δp| = 4.1723e-07 <= 1e-5` (`20/20` agreements); distinct `CORAL` vs `CORAL_BL` maps (`max cos_sim = 0.952212 < 0.99`, `min L1 = 0.031915 > 0`); `446.32 ms` mean CPU, `1,700.28 MB` peak RSS |
+| **M5 (R6)** | [Copernicus Marine Service](https://marine.copernicus.eu/) (`GLOBAL_ANALYSISFORECAST_PHY_001_024`) | `cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m` (`Copernicus Marine Service License`) | Ocean currents (`uo`, `vo`), temperature (`thetao`), salinity (`so`) (`1/12°`, 50 levels) | **AUDITED — BLOCKED (`M5`)** | STAC metadata HTTP `200`, `copernicusmarine==2.5.2` dry-run compatible with `numpy==2.4.6` (+48 pkgs); **credentials required** (`enable_copernicus=False`, `CREDENTIALS_REQUIRED`) |
 
 ---
 

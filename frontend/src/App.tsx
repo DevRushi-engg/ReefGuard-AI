@@ -7,6 +7,7 @@ import { HistoryPage } from './pages/HistoryPage';
 import { MapPage } from './pages/MapPage';
 import { NewSurveyPage } from './pages/NewSurveyPage';
 import { OverviewPage } from './pages/OverviewPage';
+import { ResearchPage } from './pages/ResearchPage';
 import { SurveyDetailPage } from './pages/SurveyDetailPage';
 
 function NotFoundPage() {
@@ -37,6 +38,7 @@ export function AppRoutes() {
           <Route path="/climate" element={<ClimatePage />} />
           <Route path="/history" element={<HistoryPage />} />
           <Route path="/history/:id" element={<SurveyDetailPage />} />
+          <Route path="/research" element={<ResearchPage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>

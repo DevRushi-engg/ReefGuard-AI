@@ -69,23 +69,25 @@ class Settings(BaseSettings):
 
     # v0.3 additive capability flags & model/artifact paths
     enable_preprocessing: bool = Field(default=True)
-    enable_sam2_segmentation: bool = Field(default=False)
+    enable_sam2_segmentation: bool = Field(default=True)
     sam2_model_id: str = Field(default="facebook/sam2.1-hiera-tiny")
     sam2_model_revision: str = Field(
         default="de431c4043854a71d8101e17995dfe596bf101a5"
     )
     sam2_max_dim: int = Field(default=1024, ge=256, le=2048)
-    enable_sst_forecast: bool = Field(default=False)
+    enable_sst_forecast: bool = Field(default=True)
     lstm_model_dir: Path = Field(default=Path("./models/v03/lstm"))
     lstm_artifact_dir: Path = Field(default=Path("./artifacts/v03/lstm"))
-    enable_bleaching_risk_model: bool = Field(default=False)
+    enable_bleaching_risk_model: bool = Field(default=True)
     xgboost_model_dir: Path = Field(default=Path("./models/v03/xgboost"))
     xgboost_artifact_dir: Path = Field(default=Path("./artifacts/v03/xgboost"))
     enable_coral_detection: bool = Field(default=False)
     detector_weights_path: Path | None = Field(default=None)
-    enable_species_taxonomy: bool = Field(default=False)
-    taxonomy_weights_path: Path | None = Field(default=None)
-    enable_vit_xai: bool = Field(default=False)
+    enable_species_taxonomy: bool = Field(default=True)
+    taxonomy_weights_path: Path | None = Field(
+        default=Path("./models/v03/taxonomy/efficientnetv2s_coral_morphology.safetensors")
+    )
+    enable_vit_xai: bool = Field(default=True)
     enable_copernicus: bool = Field(default=False)
 
     max_upload_mb: int = Field(default=10, ge=1, le=100)

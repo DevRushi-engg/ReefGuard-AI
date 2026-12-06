@@ -3,6 +3,7 @@ import { NavLink } from 'react-router-dom';
 import {
   Activity,
   BookOpen,
+  FlaskConical,
   History,
   LayoutDashboard,
   Map as MapIcon,
@@ -20,6 +21,7 @@ const NAV_ITEMS = [
   { to: '/map', label: 'Reef map', icon: MapIcon, end: false },
   { to: '/climate', label: 'Climate', icon: Activity, end: false },
   { to: '/history', label: 'History', icon: History, end: false },
+  { to: '/research', label: 'Research & Gates', icon: FlaskConical, end: false },
   { to: '/about', label: 'Methodology', icon: BookOpen, end: false },
 ];
 

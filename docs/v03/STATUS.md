@@ -2,7 +2,7 @@
 
 **Branch:** `feature/original-model-alignment` (branched from `v0.2.1-semester1` @ `82eb686`)  
 **Started (UTC):** 2026-12-06T12:27:00Z  
-**Active Milestone:** `M2`, `M3`, `M4` Completed -> Next: `M5` -> `M6`
+**Active Milestone:** `M5` Completed -> Next: `M6` (Phase 8 Final Verification, Screenshots & `audit/v03/`)
 
 ---
 
@@ -15,7 +15,7 @@
 | **M2** | Phase 2: NOAA Historical Audit & Leak-Free PyTorch LSTM SST Forecasting | **PASSED (2026-12-06)** | 3 NOAA stations (`15,312`–`15,313` days, `100%` coverage); 60-day purge gaps; 2-layer `hidden=64` LSTM (`models/v03/lstm/model.safetensors`, `394ad282...`); beats persistence & DOY climatology on `8/9` station-horizons (mean MAE `0.3737°C` vs `0.6058°C` persistence vs `0.6778°C` DOY clim); Category 2 (experimental SST trajectory only). |
 | **M3** | Phase 3: BCO-DMO 773466 Audit & Leak-Free XGBoost + `TreeExplainer` SHAP | **PASSED (2026-12-06)** | BCO-DMO 773466 v2 (`CC-BY-4.0`, `41,361` raw -> `17,368` `(Site_ID, Date)` events); excluded 24 archive summary cols + proxies; `models/v03/xgboost/model.ubj` (`418e0e88...`) + `TreeExplainer` (`8.66e-06` max additivity error); site-grouped ROC-AUC `0.8968` (5-fold CV `0.9042±0.0088`), strict site-disjoint `>=2016` ROC-AUC `0.8294`; **blocked for live Indian stations** -> Category 4 (Research-Only). |
 | **M4** | Phases 4 & 5: YOLO11 Coral Detection & EfficientNetV2-S Taxonomy | **PASSED (2026-12-06)** | Phase 4: `CoralVision` rejected; `NMFS-OSI` ICRA specialist (`cbef406b...`) `0` dets on `site23`; `LibreYOLO/coral-lwptl` (`11` seq-disjoint clusters) `YOLO11n` `.onnx` (`c243226e...`, `45.98 ms` CPU) scored `mAP50=0.3914`, `R=0.3879` (`<0.45` gate) -> gated (`enable_coral_detection=False`, Category 4). Phase 5: `ReefNet` (`CC-BY-NC-SA-4.0`, `41/42` leakage) rejected; `EPFL-ECEO/coralscapes` (`27`/`3`/`5` dive sites) 4-class morphology `EfficientNetV2-S` (`d5105b05...`, `37.26 ms` CPU) achieved Test Acc `0.7599`, Macro F1 `0.6586` -> **PASSED** (Category 2, eligible for M5). |
-| **M5** | Phases 6 & 7: ViT Visual XAI, Copernicus Feasibility & Unified Integration | `PENDING` | — |
+| **M5** | Phases 6 & 7: ViT Visual XAI, Copernicus Feasibility & Unified Integration | **PASSED (2026-12-06)** | Phase 6A: `VisionClassifier` `eager` parity `max |Δp| = 4.1723e-07 <= 1e-5` (`20/20`), Gradient-Weighted Attention Rollout (`14x14`) distinct across `CORAL` vs `CORAL_BL` (`max cos_sim = 0.952212 < 0.99`, `min L1 = 0.031915`), `446.32 ms` mean CPU, `1,700.28 MB` peak RSS -> Category 3 (`enable_vit_xai=True`). Phase 6B: Copernicus `GLOBAL_ANALYSISFORECAST_PHY_001_024` STAC `200`, `copernicusmarine==2.5.2` dry-run compatible (`numpy==2.4.6`), blocked by missing credentials (`enable_copernicus=False`, `CREDENTIALS_REQUIRED`) -> Category 6. Phase 7: OpenAPI regenerated (`21` paths), `evidence-v2` invariant, `/research` route, `SurveyRecord`/PDF v0.3 sections integrated. |
 | **M6** | Phase 8: Full Regression, Live E2E, Screenshots & Final `audit/v03/` Deliverables | `PENDING` | — |
 
 ---
@@ -143,3 +143,22 @@ All baseline checks passed on clean checkout (`82eb686`) prior to any `v0.3` cod
   - Fine-tuned `torchvision.models.efficientnet_v2_s` (`10` epochs, `1,560.94 s`, peak RSS `2,698.8 MB`), exported `models/v03/taxonomy/efficientnetv2s_coral_morphology.safetensors` (SHA-256 `d5105b0569f3ecfb26cebc2326397003bd8d17c4cfc72635b388363c8468916d`), **`37.26 ms`** single-crop CPU latency.
   - Dive-site-disjoint test (`1,362` crops): **Accuracy `0.7599`**, **Macro F1 `0.6586`** vs Majority Dummy (`0.3238` / `0.1223`) and Frozen Linear Probe (`0.6725` / `0.5698`); threshold `0.55` covers `94.49%` at `0.7778` selective accuracy (`"Unresolved / low confidence"` below threshold).
 - **Gate Decision:** **PASSED** (`enable_species_taxonomy = true` eligible for `M5`, morphology-level on confirmed hard-coral ROIs only) -> Category 2 (**`Integrated — Custom Trained & Validated`**).
+
+---
+
+## 9. M5 Execution Log — Phases 6 & 7 ViT Visual XAI, Copernicus Feasibility & Unified Integration (`2026-12-06`)
+
+### 9.1 Phase 6A — ViT Visual Explainability (`artifacts/v03/xai/vit_xai_eval.json`)
+- **Attention Implementation & Parity:** Updated `VisionClassifier.load()` to load `M1` with `attn_implementation="eager"` (since default `sdpa` returns `attentions=None`). On all `20` D1 test patches, `eager` vs `sdpa` probability parity measured **`max |Δp| = 4.1723e-07 <= 1e-5`** with **`20/20` label agreements**.
+- **Class-Conditional Attribution:** Implemented Gradient-Weighted Attention Rollout (`backend/app/services/vit_xai.py`) over `14x14` patch tokens (`12` layers × `12` heads) inside `VisionClassifier.run_exclusive`. Across all 20 D1 samples, `CORAL` vs `CORAL_BL` maps are strictly distinct (`mean cos_sim = 0.815498`, `max cos_sim = 0.952212 < 0.99`, `min L1 = 0.031915 > 0`, `mean L1 = 0.11066`).
+- **Performance & Gate:** CPU latency mean **`446.32 ms`** (median `490.91 ms`, P95 `551.51 ms`), peak RSS **`1,700.28 MB`**. **PASSED** (`enable_vit_xai=True`) -> Category 3 (**`Integrated — Pretrained / Deterministic Pipeline`**). Saved 4 sample overlay PNGs in `artifacts/v03/xai/`.
+
+### 9.2 Phase 6B — Copernicus Marine Service Feasibility (`artifacts/v03/copernicus/copernicus_audit.json`)
+- **Product & Resolution Audited:** `GLOBAL_ANALYSISFORECAST_PHY_001_024` (`cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m`, variables `uo`, `vo`, `thetao`, `so`; `1/12°` / `~9 km` horizontal resolution, `50` depth levels `0.49 m–5728 m`, `Copernicus Marine Service License`).
+- **Probes & Dependency Check:** Public STAC metadata (`42,458` B) and product landing page both returned HTTP `200`; `copernicusmarine==2.5.2` `pip install --dry-run` exited `0` (compatible with `numpy==2.4.6`, pulling `48` extra packages).
+- **Gate Decision:** **BLOCKED** (`enable_copernicus=False`, `status="blocked"`, `errorCode="CREDENTIALS_REQUIRED"`) -> Category 6 (**`Blocked / Deferred (Data, Compute, License, or API Constraint)`**); no credentials or synthetic ocean current data bundled.
+
+### 9.3 Phase 7 — Unified Modular Integration
+- **Backend & OpenAPI:** Wired all gate-passed M1–M5 routers/services and capability flags (`backend/app/config.py`, `backend/app/services/capabilities.py`); regenerated `docs/openapi.json` (**`21` paths** under `/api/v1`).
+- **`evidence-v2` & PDF Invariance:** Preserved `RULE_VERSION = "evidence-v2"` in `backend/app/services/evidence.py` with zero unified reef health score. Extended `SurveyRecord` and `backend/app/services/pdf_report.py` to render saved `preprocessing`, `xai`, `taxonomy`, and `detection` provenance strictly from persisted records without rerunning inference.
+- **Frontend:** Integrated live capabilities gating across `/analysis/new`, `/climate`, `/history/:id`, `/about`, and the dedicated `/research` route (`ResearchPage.tsx`) with zero dead controls.

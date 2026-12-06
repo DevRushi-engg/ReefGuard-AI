@@ -1,4 +1,5 @@
 import type {
+  CapabilitiesResponse,
   ClimateResult,
   ErrorEnvelope,
   HealthResponse,
@@ -83,6 +84,10 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
 
 export function fetchHealth(signal?: AbortSignal): Promise<HealthResponse> {
   return requestJson<HealthResponse>('/api/v1/health', { signal });
+}
+
+export function fetchCapabilities(signal?: AbortSignal): Promise<CapabilitiesResponse> {
+  return requestJson<CapabilitiesResponse>('/api/v1/capabilities', { signal });
 }
 
 export function fetchRegions(signal?: AbortSignal): Promise<RegionListResponse> {

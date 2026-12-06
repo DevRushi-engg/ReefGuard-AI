@@ -21,11 +21,17 @@ from app.db import get_session_factory
 from app.exceptions import AppError
 from app.models import Region, Survey
 from app.schemas.common import ErrorDetail, ErrorEnvelope
+from app.services.bleaching_risk import BleachingRiskService
 from app.services.climate import ALLOWLISTED_STATIONS
+from app.services.copernicus import CopernicusService
+from app.services.coral_detection import CoralDetectorService
 from app.services.sam2_segmentation import Sam2Service
 from app.services.segmentation import SegmentationService
+from app.services.sst_forecast import SstForecastService
 from app.services.storage import ensure_data_dirs
+from app.services.taxonomy import TaxonomyService
 from app.services.vision import VisionClassifier
+from app.services.vit_xai import VitXaiService
 
 logger = logging.getLogger("reefguard.api")
 
@@ -78,6 +84,8 @@ def create_app(
         vision: VisionClassifier = app.state.vision
         segmentation: SegmentationService = app.state.segmentation
         sam2: Sam2Service = app.state.sam2
+        coral_detector: CoralDetectorService = app.state.coral_detector
+        taxonomy: TaxonomyService = app.state.taxonomy
         try:
             _seed_regions_if_missing()
             _recover_interrupted_running_surveys()
@@ -97,6 +105,8 @@ def create_app(
                     )
             segmentation.load()
             sam2.load()
+            coral_detector.load()
+            taxonomy.load()
         try:
             yield
         finally:
@@ -127,6 +137,14 @@ def create_app(
     app.state.vision = VisionClassifier(settings)
     app.state.segmentation = SegmentationService(settings, app.state.vision)
     app.state.sam2 = Sam2Service(settings, app.state.vision)
+    app.state.sst_forecast = SstForecastService(
+        settings.lstm_model_dir, settings.lstm_artifact_dir
+    )
+    app.state.bleaching_risk = BleachingRiskService(settings)
+    app.state.coral_detector = CoralDetectorService(settings, app.state.vision)
+    app.state.taxonomy = TaxonomyService(settings, app.state.vision)
+    app.state.vit_xai = VitXaiService(settings, app.state.vision)
+    app.state.copernicus = CopernicusService(settings)
 
     app.add_middleware(
         CORSMiddleware,

@@ -62,7 +62,8 @@ def test_capabilities_endpoint_and_health_additive_field(
         assert "disclaimer" in caps[required_key]
 
     assert caps["underwater_preprocessing"]["status"] == "ready"
-    assert caps["sam2_segmentation"]["status"] == "disabled"
+    assert caps["sam2_segmentation"]["status"] == "unavailable"
+    assert caps["coral_detection"]["status"] == "disabled"
     assert caps["copernicus_marine"]["status"] == "blocked"
 
     health_resp = client_no_model.get("/api/v1/health")

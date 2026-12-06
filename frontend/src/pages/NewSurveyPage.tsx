@@ -12,8 +12,11 @@ import {
   UploadCloud,
 } from 'lucide-react';
 import { ErrorAlert } from '../components/ErrorAlert';
+import { PreprocessingPanel } from '../components/PreprocessingPanel';
 import { RoiCropEditor } from '../components/RoiCropEditor';
+import { Sam2PromptPanel } from '../components/Sam2PromptPanel';
 import { SurveyResultView } from '../components/SurveyResultView';
+import { TaxonomyResultPanel } from '../components/TaxonomyResultPanel';
 import { useAppContext } from '../context/AppContext';
 import { BUILTIN_SAMPLE_IMAGES, type SampleImageItem } from '../data/samples';
 import {
@@ -23,6 +26,8 @@ import {
   segmentUpload,
   uploadImage,
 } from '../lib/api';
+import type { TaxonomyResponse } from '../lib/v03_detection_taxonomy';
+import type { PreprocessResponse, Sam2SegmentResponse } from '../lib/v03_vision';
 import { todayUtcIso } from '../lib/noaa';
 import { clampRoiBox, roiToPixelBox } from '../lib/roi';
 import type {
@@ -49,6 +54,7 @@ export function NewSurveyPage() {
     health,
     healthLoading,
     healthError,
+    capabilities,
     regions,
     regionsError,
     selectedRegionId,
@@ -89,6 +95,13 @@ export function NewSurveyPage() {
   const [showOverlay, setShowOverlay] = useState(false);
   const [selectedCandidateId, setSelectedCandidateId] = useState<string | null>(null);
   const segmentAbortRef = useRef<AbortController | null>(null);
+
+  // v0.3 modular extensions (all opt-in / gated by capabilities)
+  const [preprocessResult, setPreprocessResult] = useState<PreprocessResponse | null>(null);
+  const [sam2Result, setSam2Result] = useState<Sam2SegmentResponse | null>(null);
+  const [taxonomyPreview, setTaxonomyPreview] = useState<TaxonomyResponse | null>(null);
+  const [enableXai, setEnableXai] = useState(false);
+  const [enableTaxonomy, setEnableTaxonomy] = useState(false);
 
   // Step 3 & 4: Submission & result
   const [submitting, setSubmitting] = useState(false);
@@ -143,6 +156,10 @@ export function NewSurveyPage() {
       pairingConfirmed:
         imageOrigin.provenance === 'known' && Boolean(environmentRegionId) && pairingConfirmed,
       segmentationId: segmentation?.segmentationId ?? null,
+      preprocessingId: preprocessResult?.preprocessId ?? null,
+      sam2SegmentationId: sam2Result?.segmentationId ?? null,
+      enableXai: enableXai && capabilities.vit_xai?.status === 'ready',
+      enableTaxonomy: enableTaxonomy && capabilities.species_taxonomy?.status === 'ready',
       notes: notes.trim(),
     };
   }, [
@@ -155,6 +172,11 @@ export function NewSurveyPage() {
     environmentAsOf,
     pairingConfirmed,
     segmentation,
+    preprocessResult,
+    sam2Result,
+    enableXai,
+    enableTaxonomy,
+    capabilities,
     notes,
   ]);
 
@@ -192,6 +214,9 @@ export function NewSurveyPage() {
       setSegmentationError(null);
       setShowOverlay(false);
       setSelectedCandidateId(null);
+      setPreprocessResult(null);
+      setSam2Result(null);
+      setTaxonomyPreview(null);
       setSurveyResult(null);
       setSubmitError(null);
     } catch (err) {
@@ -256,6 +281,15 @@ export function NewSurveyPage() {
   const modelReady = modelStatus === 'ready';
   const segStatus = health?.segmentation?.status ?? 'unavailable';
   const segReady = segStatus === 'ready';
+  const prepEnabled = capabilities.underwater_preprocessing?.status === 'ready';
+  const sam2Enabled =
+    capabilities.sam2_segmentation?.status === 'ready' &&
+    capabilities.sam2_segmentation?.liveIntegrated;
+  const taxonomyEnabled =
+    capabilities.species_taxonomy?.status === 'ready' &&
+    capabilities.species_taxonomy?.liveIntegrated;
+  const vitXaiEnabled =
+    capabilities.vit_xai?.status === 'ready' && capabilities.vit_xai?.liveIntegrated;
   const dateInFuture = Boolean(environmentAsOf && environmentAsOf > todayIso);
 
   const canContinueStep1 = Boolean(upload) && !uploading && !dateInFuture;
@@ -308,6 +342,11 @@ export function NewSurveyPage() {
     setSegmentationError(null);
     setShowOverlay(false);
     setSelectedCandidateId(null);
+    setPreprocessResult(null);
+    setSam2Result(null);
+    setTaxonomyPreview(null);
+    setEnableXai(false);
+    setEnableTaxonomy(false);
     setSurveyResult(null);
     setSubmitError(null);
     setSubmitStage(null);
@@ -589,6 +628,18 @@ export function NewSurveyPage() {
                     </dd>
                   </div>
                 </dl>
+              </div>
+            )}
+
+            {upload && prepEnabled && (
+              <div className="mt-4">
+                <PreprocessingPanel
+                  uploadId={upload.uploadId}
+                  originalPreviewUrl={upload.previewUrl}
+                  enabled={prepEnabled}
+                  result={preprocessResult}
+                  onResultChange={setPreprocessResult}
+                />
               </div>
             )}
           </section>
@@ -1002,9 +1053,35 @@ export function NewSurveyPage() {
             imageHeight={upload.height}
             roi={roi}
             onChange={handleManualRoiChange}
-            overlayUrl={segmentation?.overlayUrl}
-            showOverlay={showOverlay}
+            overlayUrl={
+              showOverlay
+                ? segmentation?.overlayUrl
+                : sam2Result?.overlayUrl ?? null
+            }
+            overlayAlt={
+              showOverlay
+                ? 'Experimental SegFormer hard-coral semantic mask overlay'
+                : 'Experimental SAM2 promptable foreground overlay'
+            }
+            showOverlay={showOverlay || Boolean(sam2Result?.overlayUrl)}
           />
+
+          {sam2Enabled && (
+            <Sam2PromptPanel
+              uploadId={upload.uploadId}
+              previewUrl={upload.previewUrl}
+              enabled={sam2Enabled}
+              currentRoi={roi}
+              preprocessId={preprocessResult?.preprocessId ?? null}
+              result={sam2Result}
+              onResultChange={setSam2Result}
+              onApplyRoi={(nextRoi) => {
+                setRoi(clampRoiBox(nextRoi));
+                setRoiMethod('segmentation_assisted');
+                setSelectedCandidateId(null);
+              }}
+            />
+          )}
 
           <div className="rounded-lg border border-amber-200 bg-[#FDF6EC] p-4">
             <h3 className="text-sm font-semibold text-[#A65B13]">
@@ -1028,6 +1105,58 @@ export function NewSurveyPage() {
               </span>
             </label>
           </div>
+
+          {(taxonomyEnabled || vitXaiEnabled) && (
+            <div className="space-y-4 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-4">
+              <h3 className="text-xs font-semibold uppercase tracking-wide text-[#526879]">
+                Optional v0.3 Analysis Extensions (Confirmed ROI Only)
+              </h3>
+              <div className="space-y-2 text-xs text-[#172D3B]">
+                {vitXaiEnabled && (
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={enableXai}
+                      onChange={(e) => setEnableXai(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 accent-[#087F83]"
+                    />
+                    <span>
+                      <strong>Generate ViT Visual Explainability (XAI):</strong> computes a 14×14
+                      Gradient-Weighted Attention Rollout heatmap for the M1 prediction (distinct
+                      from semantic segmentation).
+                    </span>
+                  </label>
+                )}
+                {taxonomyEnabled && (
+                  <label className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      checked={enableTaxonomy}
+                      onChange={(e) => setEnableTaxonomy(e.target.checked)}
+                      className="mt-0.5 h-4 w-4 accent-[#087F83]"
+                    />
+                    <span>
+                      <strong>Include 4-Class Coral Morphology (EfficientNetV2-S):</strong>{' '}
+                      classifies growth form (branching, massive/meandering, tabular Acropora,
+                      other) on the confirmed crop without overriding M1 health.
+                    </span>
+                  </label>
+                )}
+              </div>
+
+              {taxonomyEnabled && (
+                <TaxonomyResultPanel
+                  uploadId={upload.uploadId}
+                  enabled={taxonomyEnabled}
+                  roi={roi}
+                  hardCoralConfirmed={hardCoralConfirmed}
+                  preprocessId={preprocessResult?.preprocessId ?? null}
+                  result={taxonomyPreview}
+                  onResultChange={setTaxonomyPreview}
+                />
+              )}
+            </div>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-3">
             <button

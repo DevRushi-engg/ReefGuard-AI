@@ -159,6 +159,7 @@ class VisionClassifier:
                 AutoModelForImageClassification.from_pretrained(
                     self.model_id,
                     use_safetensors=True,
+                    attn_implementation="eager",
                     **load_opts,
                 )
                 .to(device)

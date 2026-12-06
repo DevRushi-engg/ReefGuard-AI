@@ -1,8 +1,19 @@
 import { ExternalLink, Layers, Scale, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
 import { useAppContext } from '../context/AppContext';
 
+const CAPABILITY_BADGE_STYLES: Record<string, string> = {
+  ready: 'border-emerald-200 bg-emerald-50 text-[#16734B]',
+  experimental: 'border-amber-200 bg-[#FDF6EC] text-[#A65B13]',
+  disabled: 'border-slate-300 bg-slate-100 text-[#526879]',
+  unavailable: 'border-slate-300 bg-slate-100 text-[#526879]',
+  blocked: 'border-red-200 bg-[#FDF2F2] text-[#AD3737]',
+  failed: 'border-red-200 bg-[#FDF2F2] text-[#AD3737]',
+};
+
 export function AboutPage() {
-  const { health } = useAppContext();
+  const { health, capabilities } = useAppContext();
+  const capList = Object.values(capabilities);
 
   return (
     <div className="space-y-6">
@@ -150,11 +161,82 @@ export function AboutPage() {
             <p>
               <strong className="text-[#172D3B]">No Fused Health Score:</strong> Visual patch scores
               and regional NOAA indicators are evaluated transparently via deterministic rules (
-              <code>evidence-v1</code>) and are never blended into a synthetic reef index.
+              <code>evidence-v2</code>) and are never blended into a synthetic reef index.
             </p>
           </div>
         </section>
       </div>
+
+      {/* Live Capability & 7-Category Model Registry */}
+      {capList.length > 0 && (
+        <section className="space-y-3 rounded-xl border border-[#DCE5EB] bg-white p-5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 className="text-base font-semibold text-[#172D3B]">
+                Live Module Capabilities &amp; 7-Category Registry
+              </h2>
+              <p className="mt-0.5 text-xs text-[#526879]">
+                Read directly from <code>/api/v1/capabilities</code> reflecting real startup checks
+                and v0.3 feasibility gates.
+              </p>
+            </div>
+            <Link
+              to="/research"
+              className="text-xs font-medium text-[#087F83] hover:underline"
+            >
+              Open Research &amp; Gates →
+            </Link>
+          </div>
+
+          <div className="overflow-x-auto rounded-lg border border-[#DCE5EB]">
+            <table className="min-w-full divide-y divide-[#DCE5EB] text-left text-xs">
+              <thead className="bg-[#F4F7FA] text-[#526879]">
+                <tr>
+                  <th className="px-3 py-2 font-semibold">Module</th>
+                  <th className="px-3 py-2 font-semibold">Status</th>
+                  <th className="px-3 py-2 font-semibold">7-Category Disposition</th>
+                  <th className="px-3 py-2 font-semibold">Live UI</th>
+                  <th className="px-3 py-2 font-semibold">Model / License</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#DCE5EB] bg-white">
+                {capList.map((cap) => (
+                  <tr key={cap.id}>
+                    <td className="px-3 py-2 align-top">
+                      <div className="font-medium text-[#172D3B]">{cap.label}</div>
+                      <div className="mt-0.5 max-w-md text-[11px] text-[#526879]">
+                        {cap.disclaimer}
+                      </div>
+                    </td>
+                    <td className="px-3 py-2 align-top">
+                      <span
+                        className={`inline-flex rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                          CAPABILITY_BADGE_STYLES[cap.status] ?? CAPABILITY_BADGE_STYLES.unavailable
+                        }`}
+                      >
+                        {cap.status}
+                      </span>
+                      {cap.errorCode && (
+                        <div className="mt-1 font-mono text-[10px] text-[#526879]">
+                          {cap.errorCode}
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-3 py-2 align-top text-[#172D3B]">{cap.category}</td>
+                    <td className="px-3 py-2 align-top font-mono text-[11px] text-[#526879]">
+                      {cap.liveIntegrated ? 'yes' : 'no'}
+                    </td>
+                    <td className="px-3 py-2 align-top font-mono text-[11px] text-[#526879]">
+                      <div>{cap.modelId ?? '—'}</div>
+                      <div>{cap.license ?? '—'}</div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
 
       {/* M3 SegFormer P1 Provenance */}
       <section className="space-y-3 rounded-xl border border-[#DCE5EB] bg-white p-5">
@@ -209,13 +291,17 @@ export function AboutPage() {
           Scope Boundaries &amp; Contributor Transparency
         </h2>
         <p className="mt-2 text-xs leading-relaxed text-[#526879]">
-          This Semester I release includes all P0 workflows plus verified P1 modules S11
-          (experimental SegFormer ROI assistance), S12 (immutable ReportLab PDF export), and S13
-          (external NOAA 4-month CFSv2 v5 outlook metadata). S14 (multi-user authentication/RBAC)
-          and S15 (transformer XAI attribution) are explicitly deferred to Semester II. Development
-          followed <code>AGENTS.md</code> and <code>docs/01</code>–<code>docs/09</code> using open
-          third-party models/datasets from NOAA PIFSC ESD, NOAA CRW, and EPFL ECEO with all
-          decisions logged in <code>docs/STATUS.md</code> and <code>docs/PROVENANCE.md</code>.
+          ReefGuard AI v0.3 preserves all Semester I P0/P1 workflows (M1 NOAA ViT, M3 SegFormer,
+          immutable PDF export, NOAA CRW virtual stations, and external 4-month outlook) while
+          modularly integrating verified v0.3 components: OpenCV underwater visual preprocessing (
+          <code>appliedToClassifier=false</code>), SAM2.1 promptable masks, CPU PyTorch LSTM SST
+          trajectory forecasting, EfficientNetV2-S 4-class coral morphology, and ViT
+          Gradient-Weighted Attention Rollout (XAI). Research-only XGBoost+SHAP, gated YOLO11, and
+          credential-blocked Copernicus Marine remain separated under{' '}
+          <Link to="/research" className="text-[#087F83] hover:underline">
+            Research &amp; Gates
+          </Link>
+          .
         </p>
       </section>
     </div>

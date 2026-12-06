@@ -13,7 +13,12 @@ from sqlalchemy import desc, func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import get_app_settings, get_vision_classifier
+from app.api.deps import (
+    get_app_settings,
+    get_taxonomy_service,
+    get_vision_classifier,
+    get_vit_xai_service,
+)
 from app.config import Settings
 from app.db import get_db
 from app.exceptions import AppError
@@ -34,6 +39,7 @@ from app.services.climate import (
     get_latest_snapshot,
     get_region_or_404,
 )
+from app.services.coral_detection import load_saved_detection_metadata
 from app.services.evidence import RULE_VERSION, evaluate_evidence
 from app.services.image_validation import (
     create_crop_artifact_from_upload,
@@ -44,7 +50,9 @@ from app.services.preprocessing import load_saved_preprocessing_metadata
 from app.services.sam2_segmentation import load_saved_sam2_metadata
 from app.services.segmentation import load_saved_segmentation_metadata
 from app.services.storage import resolve_artifact_path
+from app.services.taxonomy import TaxonomyService
 from app.services.vision import VisionClassifier
+from app.services.vit_xai import VitXaiService
 
 router = APIRouter(prefix="/surveys", tags=["surveys"])
 
@@ -250,6 +258,8 @@ async def create_survey(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     vision: VisionClassifier = Depends(get_vision_classifier),
+    vit_xai: VitXaiService = Depends(get_vit_xai_service),
+    taxonomy: TaxonomyService = Depends(get_taxonomy_service),
 ) -> SurveyRecord:
     if not idempotency_key or not idempotency_key.strip():
         raise AppError(
@@ -365,6 +375,12 @@ async def create_survey(
             settings.data_dir, payload.preprocessing_id, upload.id
         )
 
+    detection_meta: dict[str, Any] | None = None
+    if payload.detection_id is not None:
+        detection_meta = load_saved_detection_metadata(
+            settings.data_dir, payload.detection_id, upload.id
+        )
+
     region: Region | None = None
     if payload.environment_region_id is not None:
         region = get_region_or_404(db, payload.environment_region_id)
@@ -382,6 +398,18 @@ async def create_survey(
             code=vision.error_code or "MODEL_UNAVAILABLE",
             message="Hard-coral classifier is currently unavailable; survey was not created.",
         )
+    if payload.enable_xai and not vit_xai.is_ready:
+        raise AppError(
+            status_code=503,
+            code=vit_xai.error_code or "VIT_XAI_UNAVAILABLE",
+            message="ViT Visual Explainability is currently disabled or unavailable.",
+        )
+    if payload.enable_taxonomy and (not settings.enable_species_taxonomy or not taxonomy.is_ready):
+        raise AppError(
+            status_code=503,
+            code=taxonomy.error_code or "TAXONOMY_UNAVAILABLE",
+            message="Coral morphology taxonomy classifier is currently disabled or unavailable.",
+        )
 
     survey_id = uuid.uuid4()
     crop_artifact, cropped_image = create_crop_artifact_from_upload(
@@ -392,12 +420,59 @@ async def create_survey(
         data_dir=settings.data_dir,
     )
     crop_path = resolve_artifact_path(settings.data_dir, crop_artifact.relative_path)
+    xai_path = None
 
     try:
         inference = await vision.predict(cropped_image)
+        xai_meta: dict[str, Any] | None = None
+        if payload.enable_xai:
+            xai_raw = await vision.run_exclusive(
+                lambda: vit_xai.compute_attribution_sync(
+                    cropped_image, target_label=inference.raw_label
+                )
+            )
+            xai_meta = vit_xai.persist_xai_artifact_and_metadata(
+                db,
+                survey_id=survey_id,
+                cropped_image=cropped_image,
+                xai_out=xai_raw,
+            )
+            xai_path = resolve_artifact_path(settings.data_dir, f"xai/{survey_id}.png")
+
+        taxonomy_meta: dict[str, Any] | None = None
+        if payload.enable_taxonomy:
+            tax_raw = await vision.run_exclusive(
+                lambda: taxonomy._predict_crop_sync(cropped_image)
+            )
+            tax_warnings = [
+                f"Experimental {taxonomy.level}-level prediction on the confirmed hard-coral ROI only; does not claim species identity.",
+                "Taxonomy output is independent of and never overrides M1 hard-coral bleaching health classification.",
+            ]
+            if tax_raw["review_required"]:
+                tax_warnings.append(
+                    f"Top confidence ({tax_raw['confidence']:.3f}) is below the {taxonomy._threshold:.2f} review threshold; marked Unresolved / low confidence."
+                )
+            taxonomy_meta = {
+                "status": "complete",
+                "level": "genus" if taxonomy.level == "genus" else "morphology",
+                "predictedClass": tax_raw["predicted_class"],
+                "displayLabel": tax_raw["display_label"],
+                "scores": tax_raw["scores"],
+                "confidence": tax_raw["confidence"],
+                "threshold": taxonomy._threshold,
+                "reviewRequired": tax_raw["review_required"],
+                "modelId": taxonomy.model_id,
+                "revision": taxonomy.revision,
+                "device": taxonomy._device,
+                "roi": payload.roi.model_dump(mode="json", by_alias=True),
+                "elapsedMs": tax_raw["elapsed_ms"],
+                "warnings": tax_warnings,
+            }
     except Exception:
         db.rollback()
         crop_path.unlink(missing_ok=True)
+        if xai_path is not None:
+            xai_path.unlink(missing_ok=True)
         raise
 
     model_version_id = vision.ensure_model_version_row(db)
@@ -490,6 +565,9 @@ async def create_survey(
         climate_evidence=climate_evidence_payload,
         segmentation=segmentation_meta,
         preprocessing=preprocessing_meta,
+        detection=detection_meta,
+        taxonomy=taxonomy_meta,
+        xai=xai_meta,
         recommendations=[
             item.model_dump(mode="json", by_alias=True)
             for item in evidence_bundle.recommendations
@@ -507,6 +585,8 @@ async def create_survey(
     except IntegrityError:
         db.rollback()
         crop_path.unlink(missing_ok=True)
+        if xai_path is not None:
+            xai_path.unlink(missing_ok=True)
         # Concurrent idempotency race check
         raced = db.scalar(
             select(Survey)
@@ -527,6 +607,8 @@ async def create_survey(
     except Exception:
         db.rollback()
         crop_path.unlink(missing_ok=True)
+        if xai_path is not None:
+            xai_path.unlink(missing_ok=True)
         raise
 
     return SurveyRecord(
@@ -554,9 +636,9 @@ async def create_survey(
         climate=climate_result,
         segmentation=segmentation_meta,
         preprocessing=preprocessing_meta,
-        detection=None,
-        taxonomy=None,
-        xai=None,
+        detection=detection_meta,
+        taxonomy=taxonomy_meta,
+        xai=xai_meta,
         environmental_models=None,
         recommendations=evidence_bundle.recommendations,
         rule_version=RULE_VERSION,
@@ -703,12 +785,21 @@ async def export_survey_pdf(
         if crop_art is not None
         else None
     )
+    xai_path = None
+    if isinstance(record.xai, dict) and record.xai.get("artifactId"):
+        try:
+            xai_art = db.get(Artifact, uuid.UUID(str(record.xai["artifactId"])))
+            if xai_art is not None:
+                xai_path = resolve_artifact_path(settings.data_dir, xai_art.relative_path)
+        except (ValueError, AppError):
+            xai_path = None
 
     pdf_bytes = await run_in_threadpool(
         generate_survey_pdf,
         record,
         preview_path=preview_path,
         crop_path=crop_path,
+        xai_path=xai_path,
     )
     return Response(
         content=pdf_bytes,

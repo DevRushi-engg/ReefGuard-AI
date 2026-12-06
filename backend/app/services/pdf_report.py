@@ -53,6 +53,7 @@ def generate_survey_pdf(
     *,
     preview_path: Path | None,
     crop_path: Path | None,
+    xai_path: Path | None = None,
 ) -> bytes:
     """Render an immutable PDF report from saved survey evidence (no inference rerun)."""
     buf = BytesIO()
@@ -260,14 +261,88 @@ def generate_survey_pdf(
     if survey.segmentation:
         seg = survey.segmentation
         frac = seg.get("visibleHardCoralFraction")
+        if not isinstance(frac, (int, float)):
+            frac = seg.get("visibleSelectedFraction")
         frac_pct = f"{float(frac) * 100:.2f}%" if isinstance(frac, (int, float)) else "—"
-        story.append(Paragraph("Optional Semantic Segmentation Context (M3 SegFormer)", h2_style))
+        story.append(Paragraph("Optional Segmentation Context", h2_style))
         story.append(
             Paragraph(
-                f"Visible Hard-Coral Pixel Fraction: <b>{_safe(frac_pct)}</b> "
+                f"Visible Hard-Coral / Selected Pixel Fraction: <b>{_safe(frac_pct)}</b> "
                 f"(visible image pixels only, not true reef cover) · "
-                f"Allowlist: {_safe(seg.get('allowlistVersion'))} · "
+                f"Allowlist/Method: {_safe(seg.get('allowlistVersion') or seg.get('method') or '—')} · "
                 f"Model: {_safe(seg.get('modelId'))}@{_safe(str(seg.get('revision', ''))[:12])}",
+                body_style,
+            )
+        )
+
+    # Optional v0.3 OpenCV Preprocessing Summary
+    if survey.preprocessing:
+        prep = survey.preprocessing
+        cfg = prep.get("config") or {}
+        story.append(Paragraph("Optional OpenCV Visual Preprocessing (v0.3)", h2_style))
+        story.append(
+            Paragraph(
+                f"Preprocess ID: {_safe(prep.get('preprocessId'))} · "
+                f"WB={_safe(cfg.get('whiteBalance'))} · CLAHE={_safe(cfg.get('claheEnabled'))} · "
+                f"Contrast={_safe(cfg.get('contrastAlpha'))} · Denoise={_safe(cfg.get('denoiseMethod'))} · "
+                f"<b>appliedToClassifier={_safe(prep.get('appliedToClassifier', False))}</b> "
+                "(original EXIF-stripped RGB was classified by M1).",
+                body_style,
+            )
+        )
+
+    # Optional v0.3 Morphology Taxonomy Summary
+    if survey.taxonomy:
+        tax = survey.taxonomy
+        conf_val = tax.get("confidence")
+        conf_str = f"{float(conf_val) * 100:.1f}%" if isinstance(conf_val, (int, float)) else "—"
+        story.append(Paragraph("Optional Coral Morphology Taxonomy (v0.3)", h2_style))
+        story.append(
+            Paragraph(
+                f"Level: {_safe(tax.get('level'))} · Prediction: <b>{_safe(tax.get('displayLabel'))}</b> "
+                f"({_safe(tax.get('predictedClass'))}, confidence={_safe(conf_str)}, "
+                f"reviewRequired={_safe(tax.get('reviewRequired'))}) · "
+                f"Model: {_safe(tax.get('modelId'))}. "
+                "Independent morphology estimate only; does not claim species identity or override M1 health.",
+                body_style,
+            )
+        )
+
+    # Optional v0.3 ViT Visual Explainability Summary
+    if survey.xai:
+        xai = survey.xai
+        story.append(Paragraph("Optional ViT Visual Explainability (v0.3)", h2_style))
+        grid_sz = xai.get("gridSize") or [14, 14]
+        story.append(
+            Paragraph(
+                f"Method: {_safe(xai.get('method'))} · Target Class: <b>{_safe(xai.get('targetClass'))}</b> · "
+                f"Patch Grid: {_safe(grid_sz[0])}×{_safe(grid_sz[1])} · "
+                f"Peak Patch: {_safe(xai.get('peakPatch'))}",
+                body_style,
+            )
+        )
+        xai_rl = _build_rl_thumbnail(xai_path, 48 * mm, 48 * mm) if xai_path else None
+        if xai_rl is not None:
+            story.append(Spacer(1, 3))
+            story.append(xai_rl)
+        story.append(
+            Paragraph(
+                _safe(
+                    xai.get("disclaimer")
+                    or "ViT patch attribution highlights classifier attention/gradient regions and is NOT a pixel-level semantic segmentation mask."
+                ),
+                muted_style,
+            )
+        )
+
+    # Optional v0.3 Detection Summary (if attached)
+    if survey.detection:
+        det = survey.detection
+        boxes = det.get("boxes") or []
+        story.append(Paragraph("Optional Coral Detection Metadata (v0.3)", h2_style))
+        story.append(
+            Paragraph(
+                f"Model: {_safe(det.get('modelId'))} · Candidate Boxes: {_safe(len(boxes))}",
                 body_style,
             )
         )

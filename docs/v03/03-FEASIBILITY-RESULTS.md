@@ -1,6 +1,6 @@
 # ReefGuard AI v0.3 — Empirical Feasibility Results
 
-**Status:** M0 Baseline and M1–M4 (Phases 1–5) Verified; Phase 6 **`PENDING`** empirical execution in Milestone `M5`.  
+**Status:** M0 Baseline and M1–M5 (Phases 1–7) Verified; ready for Phase 8 (`M6`) comprehensive audit & verification.  
 **Rule:** Only verified target-machine measurements are recorded here. Unrun benchmarks, accuracies, and dataset audits remain explicitly marked `PENDING`.
 
 ---
@@ -67,10 +67,10 @@ Measured directly on target machine (`2026-12-06`):
 
 ---
 
-## 6. Phase 6 Feasibility (R6: ViT Visual XAI & Copernicus Marine) — `PENDING (M5)`
+## 6. Phase 6 Feasibility (R6: ViT Visual XAI & Copernicus Marine) — **VERIFIED (`M5`)**
 
-| Check | Pre-Registered Gate Criterion | Empirical Result |
+| Check | Pre-Registered Gate Criterion | Empirical Result (`2026-12-06`) |
 |---|---|---|
-| **ViT Eager vs SDPA Parity** | `M1` loaded with `attn_implementation="eager"` achieves `max |Δp| <= 1e-5` vs default `sdpa` | `PENDING` |
-| **Class-Conditional Attribution** | Distinct `14x14` patch attribution maps for `CORAL` vs `CORAL_BL` target classes; verified CPU latency & overlay quality | `PENDING` |
-| **Copernicus Marine Access** | Official account/credential requirements, dataset IDs, spatial/temporal resolution, `copernicusmarine` API compatibility, and license documented | `PENDING` |
+| **ViT Eager vs SDPA Parity** | `M1` loaded with `attn_implementation="eager"` achieves `max |Δp| <= 1e-5` vs default `sdpa` | **PASS** (`artifacts/v03/xai/vit_xai_eval.json`): Confirmed default `sdpa` returns `attentions=None`; switching `VisionClassifier.load()` to `attn_implementation="eager"` yielded **`max |Δp| = 4.1723e-07 <= 1e-5`** across all `20` D1 test patches with **`20/20` label agreements**. |
+| **Class-Conditional Attribution** | Distinct `14x14` patch attribution maps for `CORAL` vs `CORAL_BL` target classes; verified CPU latency & overlay quality | **PASS (`enable_vit_xai = true`)**: Gradient-Weighted Attention Rollout (`14x14` tokens, `12` layers × `12` heads) produced distinct `CORAL` vs `CORAL_BL` maps on all `20/20` D1 patches (`mean cos_sim = 0.815498`, `max cos_sim = 0.952212 < 0.99`, `min L1 = 0.031915 > 0`, `mean L1 = 0.11066`). CPU latency: mean **`446.32 ms`** (median `490.91 ms`, P95 `551.51 ms`), peak RSS **`1,700.28 MB`**. Saved 4 overlay PNGs in `artifacts/v03/xai/`. |
+| **Copernicus Marine Access** | Official account/credential requirements, dataset IDs, spatial/temporal resolution, `copernicusmarine` API compatibility, and license documented | **BLOCKED — CREDENTIALS REQUIRED (`enable_copernicus = false`)** (`artifacts/v03/copernicus/copernicus_audit.json`): Product `GLOBAL_ANALYSISFORECAST_PHY_001_024` (`cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m`, `uo`/`vo`/`thetao`/`so`, `1/12°` / `~9 km`, 50 levels, `Copernicus Marine Service License`); STAC metadata & landing page HTTP `200`; `copernicusmarine==2.5.2` `pip install --dry-run` exited `0` (compatible with `numpy==2.4.6`, +48 extra packages). Kept disabled (`status="blocked"`, `errorCode="CREDENTIALS_REQUIRED"`) because no registered credentials are present and synthetic data is prohibited. |

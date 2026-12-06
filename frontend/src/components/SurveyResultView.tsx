@@ -9,6 +9,7 @@ import {
   Layers,
   Loader2,
   ShieldCheck,
+  SlidersHorizontal,
 } from 'lucide-react';
 import { ApiError, buildApiUrl, downloadSurveyReportPdf } from '../lib/api';
 import { formatNumber, formatUtcTimestamp } from '../lib/noaa';
@@ -20,6 +21,8 @@ import {
   ClimateStatusBadge,
   SurveyStatusBadge,
 } from './StatusBadge';
+import { TaxonomyResultPanel } from './TaxonomyResultPanel';
+import { VitXaiPanel } from './VitXaiPanel';
 
 export function SurveyResultView({
   survey,
@@ -59,15 +62,41 @@ export function SurveyResultView({
   const seg = survey.segmentation as
     | {
         segmentationId?: string;
+        method?: string;
         modelId?: string;
         revision?: string;
         allowlistVersion?: string;
         overlayUrl?: string;
         maskUrl?: string;
         visibleHardCoralFraction?: number;
+        visibleSelectedFraction?: number;
         hardCoralPixelCount?: number;
         elapsedMs?: number;
         classCounts?: SemanticClassStat[];
+      }
+    | null
+    | undefined;
+
+  const segFraction =
+    typeof seg?.visibleHardCoralFraction === 'number'
+      ? seg.visibleHardCoralFraction
+      : typeof seg?.visibleSelectedFraction === 'number'
+      ? seg.visibleSelectedFraction
+      : null;
+
+  const prep = survey.preprocessing as
+    | {
+        preprocessId?: string;
+        previewUrl?: string;
+        appliedToClassifier?: boolean;
+        elapsedMs?: number;
+        config?: {
+          whiteBalance?: string;
+          claheEnabled?: boolean;
+          claheClipLimit?: number;
+          contrastAlpha?: number;
+          denoiseMethod?: string;
+        };
       }
     | null
     | undefined;
@@ -332,28 +361,30 @@ export function SurveyResultView({
             <p className="mt-4 text-sm text-[#526879]">No visual classifier result recorded.</p>
           )}
 
-          {/* Optional S11 SegFormer Summary */}
+          {/* Optional S11 SegFormer / SAM2 Summary */}
           {seg && (
             <div className="mt-5 space-y-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3.5">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <h4 className="flex items-center gap-1.5 text-xs font-semibold text-[#172D3B]">
                   <Layers className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
-                  Experimental SegFormer Segmentation (P1)
+                  {seg.method === 'sam2_prompt'
+                    ? 'Experimental SAM2.1 Prompt Segmentation'
+                    : 'Experimental SegFormer Segmentation (P1)'}
                 </h4>
-                {seg.allowlistVersion && (
+                {(seg.allowlistVersion || seg.method) && (
                   <span className="font-mono text-[11px] text-[#526879]">
-                    {seg.allowlistVersion}
+                    {seg.allowlistVersion ?? seg.method}
                   </span>
                 )}
               </div>
 
-              {typeof seg.visibleHardCoralFraction === 'number' && (
+              {segFraction !== null && (
                 <div className="rounded border border-[#DCE5EB] bg-white px-3 py-2 text-xs tabular-nums">
                   <span className="text-[#526879]">
                     Visible image pixel fraction (not reef-wide coverage):{' '}
                   </span>
                   <strong className="font-mono text-[#087F83]">
-                    {(seg.visibleHardCoralFraction * 100).toFixed(2)}%
+                    {(segFraction * 100).toFixed(2)}%
                   </strong>
                   {typeof seg.hardCoralPixelCount === 'number' && (
                     <span className="ml-1 font-mono text-[#526879]">
@@ -435,6 +466,66 @@ export function SurveyResultView({
                       </span>
                     ))}
                 </div>
+              )}
+            </div>
+          )}
+
+          {/* Optional v0.3 ViT Visual Explainability */}
+          {survey.xai && <VitXaiPanel xai={survey.xai} cropUrl={survey.image.cropUrl} />}
+
+          {/* Optional v0.3 Morphology Taxonomy */}
+          {survey.taxonomy && (
+            <div className="mt-5">
+              <TaxonomyResultPanel
+                enabled={false}
+                result={{
+                  taxonomyId: survey.taxonomy.taxonomyId ?? survey.id,
+                  uploadId: survey.taxonomy.uploadId ?? survey.image.uploadId,
+                  status: survey.taxonomy.status,
+                  level: survey.taxonomy.level,
+                  predictedClass: survey.taxonomy.predictedClass,
+                  displayLabel: survey.taxonomy.displayLabel,
+                  scores: survey.taxonomy.scores,
+                  confidence: survey.taxonomy.confidence,
+                  threshold: survey.taxonomy.threshold,
+                  reviewRequired: survey.taxonomy.reviewRequired,
+                  modelId: survey.taxonomy.modelId,
+                  revision: survey.taxonomy.revision,
+                  device: survey.taxonomy.device,
+                  roi: survey.taxonomy.roi,
+                  elapsedMs: survey.taxonomy.elapsedMs,
+                  warnings: survey.taxonomy.warnings,
+                }}
+                readOnly
+              />
+            </div>
+          )}
+
+          {/* Optional v0.3 OpenCV Preprocessing Metadata */}
+          {prep && (
+            <div className="mt-5 space-y-2 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3.5 text-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <h4 className="flex items-center gap-1.5 font-semibold text-[#172D3B]">
+                  <SlidersHorizontal className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
+                  OpenCV Underwater Visual Preprocessing (v0.3)
+                </h4>
+                <span className="font-mono text-[11px] text-[#526879]">
+                  appliedToClassifier={String(prep.appliedToClassifier ?? false)}
+                </span>
+              </div>
+              {prep.config && (
+                <p className="font-mono text-[11px] text-[#526879]">
+                  WB={prep.config.whiteBalance ?? '—'} · CLAHE={String(prep.config.claheEnabled ?? false)}{' '}
+                  (clip {prep.config.claheClipLimit ?? '—'}) · Contrast={prep.config.contrastAlpha ?? '—'} ·
+                  Denoise={prep.config.denoiseMethod ?? '—'}
+                </p>
+              )}
+              {prep.previewUrl && (
+                <img
+                  src={buildApiUrl(prep.previewUrl)}
+                  alt="Saved OpenCV visual preprocessing preview"
+                  className="max-h-40 rounded border border-[#DCE5EB] bg-white object-contain"
+                />
               )}
             </div>
           )}

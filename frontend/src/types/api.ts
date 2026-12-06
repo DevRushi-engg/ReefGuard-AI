@@ -34,6 +34,33 @@ export interface NoaaCacheHealth {
   newestFetchedAt?: string | null;
 }
 
+export type CapabilityStatus =
+  | 'ready'
+  | 'experimental'
+  | 'disabled'
+  | 'unavailable'
+  | 'failed'
+  | 'blocked';
+
+export interface CapabilityInfo {
+  id: string;
+  label: string;
+  category: string;
+  status: CapabilityStatus;
+  enabled: boolean;
+  liveIntegrated: boolean;
+  modelId?: string | null;
+  revision?: string | null;
+  license?: string | null;
+  disclaimer: string;
+  errorCode?: string | null;
+}
+
+export interface CapabilitiesResponse {
+  version: string;
+  capabilities: Record<string, CapabilityInfo>;
+}
+
 export interface HealthResponse {
   status: 'ok' | 'degraded';
   db: DbHealth;
@@ -41,6 +68,7 @@ export interface HealthResponse {
   segmentation?: SegmentationHealth | null;
   noaaCache: NoaaCacheHealth;
   version: string;
+  capabilities?: Record<string, CapabilityInfo> | null;
 }
 
 export type ClimateStatus = 'live' | 'cached' | 'cached_stale' | 'unavailable';
@@ -181,6 +209,11 @@ export interface SurveyCreateRequest {
   environmentAsOf?: string | null;
   pairingConfirmed?: boolean;
   segmentationId?: string | null;
+  preprocessingId?: string | null;
+  sam2SegmentationId?: string | null;
+  detectionId?: string | null;
+  enableXai?: boolean;
+  enableTaxonomy?: boolean;
   notes?: string;
 }
 
@@ -218,6 +251,40 @@ export interface RecommendationItem {
   evidence: string[];
 }
 
+export interface VitXaiMetadata {
+  method: string;
+  targetClass: 'CORAL' | 'CORAL_BL' | string;
+  targetScore?: number;
+  gridSize: [number, number] | number[];
+  numLayers?: number;
+  peakPatch?: { row: number; col: number };
+  modelId: string;
+  revision: string;
+  heatmapUrl: string;
+  artifactId?: string;
+  elapsedMs?: number;
+  disclaimer: string;
+}
+
+export interface TaxonomySurveyMetadata {
+  taxonomyId?: string;
+  uploadId?: string;
+  status: 'complete' | 'unavailable' | 'failed';
+  level: 'genus' | 'morphology';
+  predictedClass: string;
+  displayLabel: string;
+  scores: Record<string, number>;
+  confidence: number;
+  threshold: number;
+  reviewRequired: boolean;
+  modelId: string;
+  revision: string;
+  device: string;
+  roi: RoiBox;
+  elapsedMs: number;
+  warnings: string[];
+}
+
 export interface SurveyRecord {
   id: string;
   createdAt: string;
@@ -235,6 +302,11 @@ export interface SurveyRecord {
   health?: HealthResult | null;
   climate?: ClimateResult | null;
   segmentation?: Record<string, unknown> | null;
+  preprocessing?: Record<string, unknown> | null;
+  detection?: Record<string, unknown> | null;
+  taxonomy?: TaxonomySurveyMetadata | null;
+  xai?: VitXaiMetadata | null;
+  environmentalModels?: Record<string, unknown> | null;
   recommendations: RecommendationItem[];
   ruleVersion: string;
   warnings: string[];

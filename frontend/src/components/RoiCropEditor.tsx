@@ -11,6 +11,7 @@ interface RoiCropEditorProps {
   roi: RoiBox;
   onChange: (next: RoiBox) => void;
   overlayUrl?: string | null;
+  overlayAlt?: string;
   showOverlay?: boolean;
 }
 
@@ -23,6 +24,7 @@ export function RoiCropEditor({
   roi,
   onChange,
   overlayUrl,
+  overlayAlt = 'Experimental hard-coral mask overlay',
   showOverlay = false,
 }: RoiCropEditorProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
@@ -226,7 +228,7 @@ export function RoiCropEditor({
             {showOverlay && overlayUrl && (
               <img
                 src={buildApiUrl(overlayUrl)}
-                alt="Experimental SegFormer hard-coral semantic mask overlay"
+                alt={overlayAlt}
                 className="pointer-events-none absolute inset-0 h-full w-full object-contain"
                 draggable={false}
               />

@@ -3,6 +3,7 @@ import { ExternalLink, Info, Loader2, RefreshCw } from 'lucide-react';
 import { SingleMetricChart } from '../components/ClimateCharts';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { ProvenanceFootnote } from '../components/ProvenanceFootnote';
+import { SstForecastPanel } from '../components/SstForecastPanel';
 import { AlertCodeBadge, ClimateStatusBadge } from '../components/StatusBadge';
 import { useAppContext } from '../context/AppContext';
 import {
@@ -12,6 +13,7 @@ import {
   refreshOutlook,
   refreshRegionClimate,
 } from '../lib/api';
+import { fetchRegionSstForecast, type SstForecastResponse } from '../lib/v03_forecast';
 import {
   formatNumber,
   formatUtcTimestamp,
@@ -22,6 +24,7 @@ import type { ClimateResult, OutlookResponse } from '../types/api';
 
 export function ClimatePage() {
   const {
+    capabilities,
     regions,
     regionsError,
     selectedRegionId,
@@ -36,6 +39,12 @@ export function ClimatePage() {
   const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState<ApiError | Error | null>(null);
   const [reloadTick, setReloadTick] = useState(0);
+
+  const [forecast, setForecast] = useState<SstForecastResponse | null>(null);
+  const [forecastLoading, setForecastLoading] = useState(false);
+  const [forecastError, setForecastError] = useState<string | null>(null);
+  const sstForecastEnabled =
+    capabilities.sst_forecast?.status === 'ready' && capabilities.sst_forecast?.liveIntegrated;
 
   const [outlook, setOutlook] = useState<OutlookResponse | null>(null);
   const [outlookLoading, setOutlookLoading] = useState(true);
@@ -94,6 +103,32 @@ export function ClimatePage() {
 
     return () => controller.abort();
   }, [selectedRegionId, days, asOf, reloadTick]);
+
+  useEffect(() => {
+    if (!selectedRegionId || !sstForecastEnabled) {
+      setForecast(null);
+      setForecastError(null);
+      return;
+    }
+    const controller = new AbortController();
+    setForecastLoading(true);
+    setForecastError(null);
+
+    fetchRegionSstForecast(selectedRegionId, {
+      asOf: asOf || null,
+      signal: controller.signal,
+    })
+      .then((res) => setForecast(res))
+      .catch((err) => {
+        if ((err as Error).name === 'AbortError') return;
+        setForecastError(err instanceof Error ? err.message : 'SST forecast request failed.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setForecastLoading(false);
+      });
+
+    return () => controller.abort();
+  }, [selectedRegionId, asOf, reloadTick, sstForecastEnabled, climate?.fetchedAt]);
 
   const handleRefreshFromNoaa = async () => {
     if (!selectedRegionId || refreshing) return;
@@ -419,6 +454,16 @@ export function ClimatePage() {
             emptyMessage="No cached DHW rows available."
           />
         </div>
+      )}
+
+      {/* Experimental PyTorch LSTM Regional SST Trajectory (Gated, Clearly Separate from NOAA Outlook) */}
+      {sstForecastEnabled && (
+        <SstForecastPanel
+          enabled={sstForecastEnabled}
+          forecast={forecast}
+          loading={forecastLoading}
+          errorMessage={forecastError}
+        />
       )}
 
       {/* Verified 0..7 Alert Scale Legend + Official External NOAA 4-Month Outlook (S13) */}

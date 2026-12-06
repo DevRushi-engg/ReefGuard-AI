@@ -7,19 +7,20 @@
 ## 1. Capability Flags & Non-Degrading Health Contract
 
 ### Settings (`backend/app/config.py`, `.env.example`)
-All experimental `v0.3` toggles default safely so absent optional weights or datasets never break startup:
+Gate-verified defaults in `backend/app/config.py` (while `.env.example` keeps optional/unconfigured heavy toggles explicit and `backend/app/services/capabilities.py` handles missing weights/artifacts non-fatally):
 - `enable_preprocessing: bool = True`
-- `enable_sam2_segmentation: bool = False`, `sam2_model_id: str = "facebook/sam2.1-hiera-tiny"`, `sam2_model_revision: str = ""`, `sam2_max_dim: int = 1024`
-- `enable_sst_forecast: bool = False`, `lstm_model_dir: Path = Path("./models/v03/lstm")`, `lstm_artifact_dir: Path = Path("./artifacts/v03/lstm")`
-- `enable_bleaching_risk_model: bool = False`, `xgboost_model_dir: Path = Path("./models/v03/xgboost")`, `xgboost_artifact_dir: Path = Path("./artifacts/v03/xgboost")`
-- `enable_coral_detection: bool = False`, `detector_weights_path: Path | None = None`
-- `enable_species_taxonomy: bool = False`, `taxonomy_weights_path: Path | None = None`
-- `enable_vit_xai: bool = False`
-- `enable_copernicus: bool = False`
+- `enable_sam2_segmentation: bool = True`, `sam2_model_id: str = "facebook/sam2.1-hiera-tiny"`, `sam2_model_revision: str = "de431c4043854a71d8101e17995dfe596bf101a5"`, `sam2_max_dim: int = 1024`
+- `enable_sst_forecast: bool = True`, `lstm_model_dir: Path = Path("./models/v03/lstm")`, `lstm_artifact_dir: Path = Path("./artifacts/v03/lstm")`
+- `enable_bleaching_risk_model: bool = True`, `xgboost_model_dir: Path = Path("./models/v03/xgboost")`, `xgboost_artifact_dir: Path = Path("./artifacts/v03/xgboost")`
+- `enable_coral_detection: bool = False`, `detector_weights_path: Path | None = None` (gated after M4 `mAP50=0.3914 < 0.45`)
+- `enable_species_taxonomy: bool = True`, `taxonomy_weights_path: Path | None = Path("./models/v03/taxonomy/efficientnetv2s_coral_morphology.safetensors")`
+- `enable_vit_xai: bool = True`
+- `enable_copernicus: bool = False` (blocked: `CREDENTIALS_REQUIRED`)
 
-### Readiness Endpoints
-- **`GET /api/v1/capabilities`** -> `CapabilitiesResponse { version, capabilities: dict[str, CapabilityInfo] }` where `CapabilityInfo` exposes `{ id, label, category, status, enabled, liveIntegrated, modelId, revision, license, disclaimer, errorCode }`.
+### Readiness & Unified HTTP Surface (`21` OpenAPI Paths in `docs/openapi.json`)
+- **`GET /api/v1/capabilities`** -> `CapabilitiesResponse { version, capabilities: dict[str, CapabilityInfo] }` where `CapabilityInfo` exposes `{ id, label, category, status, enabled, liveIntegrated, modelId, revision, license, disclaimer, errorCode }` across all 10 capabilities (`bleaching_classifier`, `semantic_segmentation`, `underwater_preprocessing`, `sam2_segmentation`, `sst_forecast`, `bleaching_risk_xgboost`, `coral_detection`, `species_taxonomy`, `vit_xai`, `copernicus_marine`).
 - **`GET /api/v1/health`** -> Preserves all `v0.2.1` fields (`status`, `db`, `model`, `segmentation`, `noaaCache`, `version`) and adds optional `capabilities`. Core `HealthResponse.status` remains `"ok"` iff `db.status == "ok"` and `model.status == "ready"`.
+- **v0.3 Endpoints Wired in Unified Router:** `POST /uploads/{upload_id}/preprocess`, `POST /uploads/{upload_id}/segment-sam2`, `POST /uploads/{upload_id}/detect` (`503` while gated), `POST /uploads/{upload_id}/classify-taxonomy`, `GET /regions/{region_id}/forecast`, `GET /research/bleaching-risk/evaluation`, `POST /research/bleaching-risk/explain`, `GET /research/bleaching-risk/plots/{plot_name}`.
 - Disabled or unavailable experimental endpoints return HTTP `503` with canonical `ErrorEnvelope` (`{error: {code, message, field, requestId}}`) rather than crashing or returning synthetic data.
 
 ---
@@ -73,5 +74,5 @@ EXIF-stripped Upload RGB (immutable original)
 
 ## 5. Frontend Integration & No-Dead-Controls Rule
 
-- **Capability-Driven Rendering:** `AppContext` fetches `/api/v1/capabilities` (or `health.capabilities`). Frontend panels (`PreprocessingPanel`, `Sam2PromptPanel`, `DetectionOverlayPanel`, `TaxonomyResultPanel`, `VitXaiPanel`, `SstForecastPanel`, `BleachingRiskShapPanel`) render controls **only** when the corresponding capability is ready/enabled; blocked or gated capabilities appear transparently in `/about` (and research drawer if applicable) with zero dead/nonfunctional buttons.
-- **Responsive Design:** All routes retain `v0.2.1` tokens (`#F4F7FA`, `#102D43`, `#087F83`), `tabular-nums`, WCAG AA contrast, and zero horizontal overflow at `1440x900`, `1024x768`, and `390x844`.
+- **Capability-Driven Rendering & `/research` Route:** `AppContext` fetches `/api/v1/capabilities` (or `health.capabilities`). Frontend panels (`PreprocessingPanel`, `Sam2PromptPanel`, `DetectionOverlayPanel`, `TaxonomyResultPanel`, `VitXaiPanel`, `SstForecastPanel`, `BleachingRiskShapPanel`) render controls **only** when the corresponding capability is ready/enabled; `/research` (`ResearchPage.tsx`) hosts the gated BCO-DMO XGBoost + SHAP research evaluation module, and blocked/gated capabilities appear transparently in `/about` with zero dead/nonfunctional buttons.
+- **Responsive Design:** All routes (`/`, `/analysis/new`, `/map`, `/climate`, `/history`, `/history/:id`, `/research`, `/about`) retain `v0.2.1` tokens (`#F4F7FA`, `#102D43`, `#087F83`), `tabular-nums`, WCAG AA contrast, and zero horizontal overflow at `1440x900`, `1024x768`, and `390x844`.
