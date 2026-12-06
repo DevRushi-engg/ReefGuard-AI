@@ -1,6 +1,6 @@
 # ReefGuard AI — Provenance, Licensing Review & Resource Manifest
 
-**Updated:** 2026-12-05 (Phase 1 Feasibility Gate)  
+**Updated:** 2026-12-05 (Phase 5 Handover — synchronized with `LICENSE`, `NOTICE`, `README.md`, and `docs/DEPLOY.md`)  
 **Scope:** Local Semester I prototype verification ledger. All hashes, revisions, file sizes, and measurements below were captured directly on the target machine on 2026-12-05.
 
 ---
@@ -59,7 +59,7 @@
   - `34`: `stylophora alive`
   - `36`: `meandering alive`
   - *Explicitly excluded:* Dead coral classes (`3`, `20`, `23`, `32`, `37`), hydrocoral/fire coral (`21`: `millepora`), algae/rubble/sand/unknown hard substrate (`5`, `10`, `12`, `18`), background/dark/fauna/transect (`1`, `2`, `7`, `8`, `9`, `11`, `13`, `14`, `15`, `24`, `26`, `29`, `30`, `35`, `38`, `39`).
-- **Local Smoke Status:** Tested on `artifacts/samples/coralscapes_demo_site23.png` (`2048×1024`, `EPFL-ECEO/coralscapes_demo` SHA `7d12746c8c7fcc6507460d824967d5340cee5cd7`): `loadMs=30,403.84 ms` (cold download), `elapsedMs=15,219.07 ms` (15.22s), **peak RSS `5,844,220 KiB` (~5.57 GiB)** because `do_resize: false` feeds full 2048×1024 pixels through self-attention. Viable for P1 only with explicit input resizing/tiling cap and memory isolation.
+- **Local Smoke Status:** Tested on `artifacts/samples/coralscapes_demo_site23.png` (`2048×1024`, `EPFL-ECEO/coralscapes_demo` SHA `7d12746c8c7fcc6507460d824967d5340cee5cd7`): `loadMs=30,403.84 ms` (cold download), `elapsedMs=15,219.07 ms` (15.22s), **peak RSS `5,844,220 KiB` (~5.57 GiB)** at native `2048×1024`. With Phase 4B `SEGMENTATION_MAX_DIM=1024` (`1024×512` input resize + upsample to `2048×1024` mask), runtime is **`~3.29–4.33 s`** and peak RSS is **`~1.97 GiB`**. Runtime allowlist manifest stored in `backend/app/data/coralscapes_hard_coral_allowlist.json` (`coralscapes-hard-coral-v1`).
 
 ### M4 & Other Permissive Classifier Candidates Investigated (Rejected)
 | Candidate | Source & SHA/Branch | Stated License | Evaluation & Reason for Rejection |
@@ -124,3 +124,9 @@ Live snapshots fetched 2026-12-05 UTC via `experiments/noaa_station.py` (all 3 f
    - `6`: Bleaching Alert Level 4 (`16 <= DHW < 20`)
    - `7`: Bleaching Alert Level 5 (`DHW >= 20`)
 4. **Spatial Caveat:** Polygon middle coordinates represent 5 km regional satellite virtual stations, **not** point colony sensors.
+
+### External NOAA 4-Month Coral Bleaching Outlook (P1 S13)
+- **Product:** NOAA Coral Reef Watch 4-Month Coral Bleaching Outlook (CFSv2 v5, 90% probabilistic, `0.5 degree` global resolution)
+- **Product Page:** `https://coralreefwatch.noaa.gov/satellite/bleachingoutlook_cfs/index_all.php`
+- **90%-Probability CFSv2 v5 Map URL:** `https://coralreefwatch.noaa.gov/satellite/bleachingoutlook_cfs/current_image/090pct/cur_web_cfsv2_outlook-4mon_v5_090pct_45ns.gif`
+- **Verified Snapshot (2026-12-05 UTC):** `issuedAt = 2026-12-01T15:04:10+00:00` (`Last-Modified`), `rawSha256 = 9d62e8a557d19ebc1c1ee7c684fccb2d13c83080b49278ce40c1a00212a300a0` (`9,230` B). Explicitly labelled as an external NOAA CFSv2 v5 experimental outlook—never presented as an original ReefGuard LSTM/XGBoost forecast.

@@ -1,0 +1,70 @@
+{
+  "version": "coralscapes-hard-coral-v1",
+  "datasetId": "EPFL-ECEO/coralscapes",
+  "datasetRevision": "ce6fa7f56460e1a8f683e4d73b2858145cf70020",
+  "modelId": "EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024",
+  "modelRevision": "c4bf10da31d01e6d628da7febec9dc52f8c708e4",
+  "license": "apache-2.0",
+  "notes": "Explicitly reviewed Scleractinian live/bleached hard-coral classes from EPFL-ECEO/coralscapes/id2label.json. M3 config.json contains integer IDs 0..39 only and stale ImageNet label2id, so runtime maps class IDs through this versioned manifest.",
+  "id2label": {
+    "0": "semantic_loss_ignore_index",
+    "1": "seagrass",
+    "2": "trash",
+    "3": "other coral dead",
+    "4": "other coral bleached",
+    "5": "sand",
+    "6": "other coral alive",
+    "7": "human",
+    "8": "transect tools",
+    "9": "fish",
+    "10": "algae covered substrate",
+    "11": "other animal",
+    "12": "unknown hard substrate",
+    "13": "background",
+    "14": "dark",
+    "15": "transect line",
+    "16": "massive/meandering bleached",
+    "17": "massive/meandering alive",
+    "18": "rubble",
+    "19": "branching bleached",
+    "20": "branching dead",
+    "21": "millepora",
+    "22": "branching alive",
+    "23": "massive/meandering dead",
+    "24": "clam",
+    "25": "acropora alive",
+    "26": "sea cucumber",
+    "27": "turbinaria",
+    "28": "table acropora alive",
+    "29": "sponge",
+    "30": "anemone",
+    "31": "pocillopora alive",
+    "32": "table acropora dead",
+    "33": "meandering bleached",
+    "34": "stylophora alive",
+    "35": "sea urchin",
+    "36": "meandering alive",
+    "37": "meandering dead",
+    "38": "crown of thorn",
+    "39": "dead clam"
+  },
+  "hardCoralIds": [4, 6, 16, 17, 19, 22, 25, 27, 28, 31, 33, 34, 36],
+  "excludedRationale": {
+    "deadCoral": {
+      "ids": [3, 20, 23, 32, 37],
+      "reason": "Dead coral skeletons are excluded from live/bleached hard-coral health classification scope."
+    },
+    "hydrocoral": {
+      "ids": [21],
+      "reason": "Millepora (fire coral) is a hydrocoral rather than Scleractinian hard coral."
+    },
+    "substrateAndAlgae": {
+      "ids": [5, 10, 12, 18],
+      "reason": "Sand, algae-covered substrate, rubble, and unknown hard substrate are non-coral substrates."
+    },
+    "otherFaunaAndArtifacts": {
+      "ids": [0, 1, 2, 7, 8, 9, 11, 13, 14, 15, 24, 26, 29, 30, 35, 38, 39],
+      "reason": "Ignore index, background, dark, seagrass, fauna, trash, humans, and transect gear."
+    }
+  }
+}

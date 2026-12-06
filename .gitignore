@@ -20,3 +20,4 @@ references/original-project-documents/
 *.onnx
 *.safetensors
 *.sqlite3
+.agents/

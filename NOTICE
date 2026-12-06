@@ -1,0 +1,69 @@
+ReefGuard AI — Third-Party Notices and Licensing Attribution
+
+This application is distributed under the GNU Affero General Public License,
+Version 3 (AGPL-3.0) (see LICENSE) to satisfy Corresponding Source and
+network-interaction requirements (AGPL-3.0 Section 13) arising from integration
+with AGPL-3.0 pretrained model weights.
+
+================================================================================
+1. NOAA PIFSC ESD Coral Bleaching ViT Classifier (M1)
+================================================================================
+Model ID:   NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1
+Revision:   678da240bd46d5a00d5d0f26cd5e4e129685ca71
+URL:        https://huggingface.co/NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1
+License:    GNU Affero General Public License v3.0 (AGPL-3.0)
+Attribution:
+  Pacific Islands Fisheries Science Center (PIFSC), Ecosystem Sciences Division
+  (ESD), National Oceanic and Atmospheric Administration (NOAA).
+  Base architecture: google/vit-base-patch16-224 (Apache-2.0).
+
+Disclaimer:
+  This software and model integration are an experimental academic prototype.
+  They are not an official NOAA or U.S. Department of Commerce product or
+  communication, and no endorsement by NOAA or DOC is implied.
+
+================================================================================
+2. NOAA Coral Reef Watch (CRW) Regional Virtual Stations (v3.1)
+================================================================================
+Source URLs:
+  - https://www.coralreefwatch.noaa.gov/product/vs/data/lakshadweep.txt
+  - https://www.coralreefwatch.noaa.gov/product/vs/data/gulf_of_kutch.txt
+  - https://www.coralreefwatch.noaa.gov/product/vs/data/gulf_of_mannar.txt
+Methodology:
+  NOAA Coral Reef Watch Daily Global 5km Satellite Coral Bleaching Heat Stress
+  Monitoring (v3.1, Dec 2023 expanded 0-7 BAA_7day_max alert scale).
+  Data represent 5 km regional virtual station indicators, not in-situ colony
+  temperature loggers.
+
+================================================================================
+3. P1 Runtime Components & Reference Resources
+================================================================================
+- EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024 (M3):
+  Revision: c4bf10da31d01e6d628da7febec9dc52f8c708e4
+  URL:      https://huggingface.co/EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024
+  License:  Apache-2.0
+  Role:     Active P1 optional semantic segmentation (S11 / T23), gated by
+            ENABLE_SEGMENTATION and reviewed hard-coral ID allowlist.
+- EPFL-ECEO/coralscapes (D2 id2label.json):
+  Revision: ce6fa7f56460e1a8f683e4d73b2858145cf70020
+  URL:      https://huggingface.co/datasets/EPFL-ECEO/coralscapes
+  License:  Apache-2.0
+  Role:     Authoritative 39-class Coralscapes taxonomy mapping used by the
+            active P1 hard-coral allowlist (coralscapes-hard-coral-v1).
+- NOAA Coral Reef Watch 4-Month Coral Bleaching Outlook (CFSv2 v5, 90%):
+  URLs:     https://coralreefwatch.noaa.gov/satellite/bleachingoutlook_cfs/index_all.php
+            https://coralreefwatch.noaa.gov/satellite/bleachingoutlook_cfs/current_image/090pct/cur_web_cfsv2_outlook-4mon_v5_090pct_45ns.gif
+  Role:     Active P1 external experimental 0.5-degree outlook integration
+            (S13 / T25); explicitly attributed to NOAA CRW, not a local model.
+- NMFS-OSI/NOAA-PIFSC-ESD-CORAL-Bleaching-Dataset (D1):
+  License:  Public Domain (NOAA Open Data / Public Access)
+  Role:     Reference dataset used solely for local functional smoke testing
+            and integration verification (not redistributed or run in production).
+
+================================================================================
+4. Corresponding Source Offer (AGPL-3.0 Section 13)
+================================================================================
+If you interact with this software over a computer network, the full
+Corresponding Source for the ReefGuard AI application is made available under
+the terms of AGPL-3.0 alongside this repository and referenced in the
+application's /about view.

@@ -1,0 +1,375 @@
+"""P1 ReportLab PDF export from immutable saved SurveyRecord (S12 / T24)."""
+from __future__ import annotations
+
+from io import BytesIO
+from pathlib import Path
+from xml.sax.saxutils import escape
+
+from PIL import Image as PILImage
+from reportlab.lib import colors
+from reportlab.lib.pagesizes import A4
+from reportlab.lib.styles import ParagraphStyle, getSampleStyleSheet
+from reportlab.lib.units import mm
+from reportlab.platypus import (
+    Image as RLImage,
+    KeepTogether,
+    Paragraph,
+    SimpleDocTemplate,
+    Spacer,
+    Table,
+    TableStyle,
+)
+
+from app.schemas.surveys import SurveyRecord
+
+
+def _safe(text: object) -> str:
+    return escape(str(text if text is not None else "—"))
+
+
+def _build_rl_thumbnail(path: Path, max_w_pt: float, max_h_pt: float) -> RLImage | None:
+    if not path.is_file():
+        return None
+    try:
+        with PILImage.open(path) as im:
+            rgb = im.convert("RGB")
+            w, h = rgb.size
+            if w <= 0 or h <= 0:
+                return None
+            scale = min(max_w_pt / w, max_h_pt / h, 1.0)
+            disp_w = max(24.0, w * scale)
+            disp_h = max(24.0, h * scale)
+            buf = BytesIO()
+            rgb.thumbnail((600, 600), PILImage.Resampling.BILINEAR)
+            rgb.save(buf, format="PNG")
+            buf.seek(0)
+        return RLImage(buf, width=disp_w, height=disp_h)
+    except Exception:
+        return None
+
+
+def generate_survey_pdf(
+    survey: SurveyRecord,
+    *,
+    preview_path: Path | None,
+    crop_path: Path | None,
+) -> bytes:
+    """Render an immutable PDF report from saved survey evidence (no inference rerun)."""
+    buf = BytesIO()
+    doc = SimpleDocTemplate(
+        buf,
+        pagesize=A4,
+        leftMargin=16 * mm,
+        rightMargin=16 * mm,
+        topMargin=15 * mm,
+        bottomMargin=15 * mm,
+        title=f"ReefGuard AI Survey {survey.id}",
+        author="ReefGuard AI (AGPL-3.0 Experimental Prototype)",
+    )
+
+    styles = getSampleStyleSheet()
+    title_style = ParagraphStyle(
+        "RGTitle",
+        parent=styles["Heading1"],
+        fontSize=15,
+        leading=19,
+        textColor=colors.HexColor("#102D43"),
+        spaceAfter=4,
+    )
+    h2_style = ParagraphStyle(
+        "RGH2",
+        parent=styles["Heading2"],
+        fontSize=11.5,
+        leading=15,
+        textColor=colors.HexColor("#087F83"),
+        spaceBefore=8,
+        spaceAfter=4,
+    )
+    body_style = ParagraphStyle(
+        "RGBody",
+        parent=styles["Normal"],
+        fontSize=9,
+        leading=12.5,
+        textColor=colors.HexColor("#172D3B"),
+    )
+    muted_style = ParagraphStyle(
+        "RGMuted",
+        parent=styles["Normal"],
+        fontSize=8,
+        leading=11,
+        textColor=colors.HexColor("#526879"),
+    )
+    warn_style = ParagraphStyle(
+        "RGWarn",
+        parent=styles["Normal"],
+        fontSize=8.5,
+        leading=11.5,
+        textColor=colors.HexColor("#A65B13"),
+    )
+
+    story: list[object] = []
+
+    # 1. Header & Experimental Disclaimer
+    story.append(Paragraph("ReefGuard AI — Survey Decision-Support Report", title_style))
+    story.append(
+        Paragraph(
+            "Experimental Semester I marine decision-support prototype (AGPL-3.0). "
+            "Not an official NOAA/DOC communication or validated ecological diagnosis.",
+            muted_style,
+        )
+    )
+    story.append(Spacer(1, 6))
+
+    # 2. Survey Metadata Table
+    origin = survey.image_origin
+    origin_desc = _safe(origin.provenance)
+    if origin.label:
+        origin_desc += f" ({_safe(origin.label)})"
+    if origin.captured_on:
+        origin_desc += f" · captured {_safe(origin.captured_on.isoformat())}"
+    if origin.lat is not None and origin.lon is not None:
+        origin_desc += f" · ({origin.lat:.4f}, {origin.lon:.4f})"
+
+    meta_rows = [
+        [Paragraph("<b>Survey ID</b>", muted_style), Paragraph(_safe(survey.id), body_style)],
+        [Paragraph("<b>Created (UTC)</b>", muted_style), Paragraph(_safe(survey.created_at.isoformat()), body_style)],
+        [Paragraph("<b>Survey Status</b>", muted_style), Paragraph(_safe(survey.status), body_style)],
+        [
+            Paragraph("<b>Pairing &amp; Geo/Temporal</b>", muted_style),
+            Paragraph(
+                f"pairing={_safe(survey.pairing_status)} (confirmed={_safe(survey.pairing_confirmed)}) · "
+                f"geo={_safe(survey.geographical_match)} · temporal={_safe(survey.temporal_context)}",
+                body_style,
+            ),
+        ],
+        [Paragraph("<b>Image Origin</b>", muted_style), Paragraph(origin_desc, body_style)],
+        [Paragraph("<b>Env Region</b>", muted_style), Paragraph(_safe(survey.environment_region_id or "None selected"), body_style)],
+        [Paragraph("<b>Env As-Of</b>", muted_style), Paragraph(_safe(survey.environment_as_of.isoformat() if survey.environment_as_of else "Latest cached"), body_style)],
+    ]
+    if survey.legacy_rule_warning:
+        meta_rows.append(
+            [Paragraph("<b>Legacy Warning</b>", warn_style), Paragraph(_safe(survey.legacy_rule_warning), warn_style)]
+        )
+    meta_tbl = Table(meta_rows, colWidths=[40 * mm, 136 * mm])
+    meta_tbl.setStyle(
+        TableStyle(
+            [
+                ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE5EB")),
+                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F4F7FA")),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 4),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+            ]
+        )
+    )
+    story.append(meta_tbl)
+
+    # 3. Visual Artifacts & ROI
+    story.append(Paragraph("1. Confirmed Image & ROI Crop", h2_style))
+    roi = survey.health.roi if survey.health else None
+    roi_text = (
+        f"Normalized ROI: x={roi.x:.4f}, y={roi.y:.4f}, w={roi.w:.4f}, h={roi.h:.4f} "
+        f"(method={_safe(survey.health.roi_method)})"
+        if roi
+        else "ROI metadata unavailable"
+    )
+    story.append(
+        Paragraph(
+            f"Oriented Dimensions: {survey.image.width} × {survey.image.height} px · "
+            f"Original SHA-256: <font face='Courier'>{_safe(survey.image.original_sha256[:24])}…</font><br/>"
+            f"{roi_text}",
+            body_style,
+        )
+    )
+    story.append(Spacer(1, 4))
+
+    preview_rl = _build_rl_thumbnail(preview_path, 76 * mm, 54 * mm) if preview_path else None
+    crop_rl = _build_rl_thumbnail(crop_path, 54 * mm, 54 * mm) if crop_path else None
+    if preview_rl or crop_rl:
+        img_tbl = Table(
+            [
+                [
+                    Paragraph("<b>Oriented Upload (EXIF-stripped)</b>", muted_style),
+                    Paragraph("<b>Evaluated Hard-Coral Crop</b>", muted_style),
+                ],
+                [
+                    preview_rl if preview_rl else Paragraph("Preview unavailable", muted_style),
+                    crop_rl if crop_rl else Paragraph("Crop unavailable", muted_style),
+                ],
+            ],
+            colWidths=[92 * mm, 84 * mm],
+        )
+        img_tbl.setStyle(
+            TableStyle(
+                [
+                    ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE5EB")),
+                    ("ALIGN", (0, 1), (-1, 1), "CENTER"),
+                    ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
+        )
+        story.append(img_tbl)
+
+    # 4. Visual Health Classification (M1)
+    story.append(Paragraph("2. Hard-Coral Health Classification (M1 ViT)", h2_style))
+    if survey.health is not None:
+        h = survey.health
+        scores_str = ", ".join(
+            f"{_safe(k)}: {v:.4f}" for k, v in (h.scores or {}).items()
+        ) or "—"
+        latency_str = f"{h.elapsed_ms:.1f} ms" if h.elapsed_ms is not None else "—"
+        health_rows = [
+            [Paragraph("<b>Predicted Class</b>", muted_style), Paragraph(f"{_safe(h.display_label)} ({_safe(h.raw_label)})", body_style)],
+            [Paragraph("<b>Softmax Scores</b>", muted_style), Paragraph(scores_str, body_style)],
+            [Paragraph("<b>Review Status</b>", muted_style), Paragraph(f"reviewRequired={_safe(h.review_required)} (threshold={h.threshold:.2f})", body_style)],
+            [Paragraph("<b>Model &amp; Revision</b>", muted_style), Paragraph(f"{_safe(h.model_id)} @ {_safe(h.revision)}", body_style)],
+            [Paragraph("<b>Runtime / Latency</b>", muted_style), Paragraph(f"{_safe(h.runtime_version)} · device={_safe(h.device)} · {latency_str}", body_style)],
+        ]
+        htbl = Table(health_rows, colWidths=[40 * mm, 136 * mm])
+        htbl.setStyle(
+            TableStyle(
+                [
+                    ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE5EB")),
+                    ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F4F7FA")),
+                    ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                    ("TOPPADDING", (0, 0), (-1, -1), 4),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+                ]
+            )
+        )
+        story.append(KeepTogether([htbl]))
+    else:
+        story.append(Paragraph("Visual health result unavailable.", warn_style))
+
+    story.append(Spacer(1, 3))
+    story.append(
+        Paragraph(
+            "Caveat: Softmax is not calibrated ecological certainty. Model supports user-confirmed "
+            "hard-coral patches only (no species, disease, or soft-coral claims).",
+            warn_style,
+        )
+    )
+
+    # Optional S11 Segmentation Summary if attached
+    if survey.segmentation:
+        seg = survey.segmentation
+        frac = seg.get("visibleHardCoralFraction")
+        frac_pct = f"{float(frac) * 100:.2f}%" if isinstance(frac, (int, float)) else "—"
+        story.append(Paragraph("Optional Semantic Segmentation Context (M3 SegFormer)", h2_style))
+        story.append(
+            Paragraph(
+                f"Visible Hard-Coral Pixel Fraction: <b>{_safe(frac_pct)}</b> "
+                f"(visible image pixels only, not true reef cover) · "
+                f"Allowlist: {_safe(seg.get('allowlistVersion'))} · "
+                f"Model: {_safe(seg.get('modelId'))}@{_safe(str(seg.get('revision', ''))[:12])}",
+                body_style,
+            )
+        )
+
+    # 5. Environmental Context (NOAA CRW)
+    story.append(Paragraph("3. Regional Environmental Context (NOAA CRW Virtual Station)", h2_style))
+    c = survey.climate
+    if c is None:
+        story.append(Paragraph("No environmental region selected for this survey.", muted_style))
+    elif c.status == "unavailable" or c.latest is None:
+        story.append(
+            Paragraph(
+                f"NOAA virtual station data for <b>{_safe(c.station_name)}</b> ({_safe(c.station_id)}) "
+                f"was <b>unavailable</b> at analysis time. No synthetic fallback values were generated.",
+                warn_style,
+            )
+        )
+    else:
+        lt = c.latest
+        marker_str = f"{c.marker.lat:.3f}, {c.marker.lon:.3f}" if c.marker else "—"
+        env_rows = [
+            ["Station / Marker", f"{_safe(c.station_name)} ({_safe(c.station_id)}) · {marker_str}"],
+            ["Cache Status / Obs Date", f"status={_safe(c.status)} · delayed={_safe(c.delayed)} · observationDate={_safe(c.observation_date)}"],
+            ["Fetched At (UTC)", _safe(c.fetched_at)],
+            [
+                "SST / Anomaly / HotSpot",
+                f"SST={lt.sst_c if lt.sst_c is not None else 'null'} °C "
+                f"(min {lt.sst_min_c if lt.sst_min_c is not None else 'null'}, "
+                f"max {lt.sst_max_c if lt.sst_max_c is not None else 'null'}) · "
+                f"SSTA={lt.anomaly_c if lt.anomaly_c is not None else 'null'} °C · "
+                f"HS={lt.hotspot_c if lt.hotspot_c is not None else 'null'} °C",
+            ],
+            [
+                "DHW & BAA Alert",
+                f"DHW={lt.dhw_c_weeks if lt.dhw_c_weeks is not None else 'null'} °C-weeks · "
+                f"Alert={_safe(c.latest_alert_label)} (code={_safe(lt.alert_code)})",
+            ],
+            ["Source URL & SHA-256", f"{_safe(c.source_url)} · sha256={_safe((c.raw_sha256 or '')[:20])}…"],
+        ]
+        etbl = Table(env_rows, colWidths=[38 * mm, 138 * mm])
+        etbl.setStyle(
+            TableStyle(
+                [
+                    ("FONTNAME", (0, 0), (0, -1), "Helvetica-Bold"),
+                    ("FONTSIZE", (0, 0), (-1, -1), 8.2),
+                    ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE5EB")),
+                    ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F4F7FA")),
+                    ("LEFTPADDING", (0, 0), (-1, -1), 5),
+                    ("RIGHTPADDING", (0, 0), (-1, -1), 5),
+                    ("TOPPADDING", (0, 0), (-1, -1), 3),
+                    ("BOTTOMPADDING", (0, 0), (-1, -1), 3),
+                ]
+            )
+        )
+        story.append(etbl)
+        story.append(Spacer(1, 3))
+        story.append(
+            Paragraph(
+                "Note: NOAA Virtual Stations reflect 5 km regional satellite polygons, not in-situ colony temperatures.",
+                muted_style,
+            )
+        )
+
+    # 6. Evidence Rules & Notes
+    story.append(
+        Paragraph(
+            f"4. Evidence Synthesis & Notes (Rule Version: {_safe(survey.rule_version)})",
+            h2_style,
+        )
+    )
+    for rec in survey.recommendations:
+        ev = ", ".join(_safe(e) for e in rec.evidence)
+        story.append(
+            Paragraph(
+                f"• <b>[{_safe(rec.rule_id)}]</b> {_safe(rec.text)}<br/>"
+                f"<font size='7.5' color='#526879'>Evidence: {ev}</font>",
+                body_style,
+            )
+        )
+        story.append(Spacer(1, 2))
+
+    if survey.warnings:
+        story.append(Spacer(1, 3))
+        for w in survey.warnings:
+            story.append(Paragraph(f"⚠ {_safe(w)}", warn_style))
+
+    bounded_notes = (survey.notes or "").strip()[:2000]
+    if bounded_notes:
+        story.append(Spacer(1, 4))
+        story.append(Paragraph(f"<b>Operator Notes:</b> {_safe(bounded_notes)}", body_style))
+
+    # 7. Provenance & AGPL-3.0 Footer
+    story.append(Spacer(1, 8))
+    story.append(
+        Paragraph(
+            "<b>Provenance & Licensing:</b> ReefGuard AI application source is licensed under GNU AGPL-3.0 "
+            "(Corresponding Source available alongside repository LICENSE and NOTICE). "
+            "M1 weights: NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1 (AGPL-3.0, NOAA PIFSC ESD). "
+            "Environmental series: NOAA Coral Reef Watch v3.1 Virtual Stations.",
+            muted_style,
+        )
+    )
+
+    doc.build(story)
+    return buf.getvalue()

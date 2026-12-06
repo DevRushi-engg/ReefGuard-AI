@@ -1,0 +1,429 @@
+{
+  "model_id": "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1",
+  "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71",
+  "device": "cpu",
+  "offline_mode": true,
+  "dataset_source": "NMFS-OSI/NOAA-PIFSC-ESD-CORAL-Bleaching-Dataset (8175d66ef0346795ace415b8b3950ee612ae1463, test split)",
+  "disclaimer": "Small 20-patch deterministic functional evaluation on Hawaiian Archipelago test patches. NOT a scientifically validated generalization accuracy or Indian-reef validation.",
+  "sample_count": 20,
+  "correct_count": 18,
+  "sample_accuracy": 0.9,
+  "confusion_matrix": {
+    "labels": [
+      "CORAL",
+      "CORAL_BL"
+    ],
+    "matrix": {
+      "actual_CORAL": {
+        "pred_CORAL": 10,
+        "pred_CORAL_BL": 0
+      },
+      "actual_CORAL_BL": {
+        "pred_CORAL": 2,
+        "pred_CORAL_BL": 8
+      }
+    }
+  },
+  "metrics": {
+    "CORAL": {
+      "precision": 0.8333,
+      "recall": 1.0,
+      "f1_score": 0.9091
+    },
+    "CORAL_BL": {
+      "precision": 1.0,
+      "recall": 0.8,
+      "f1_score": 0.8889
+    },
+    "macro_avg": {
+      "precision": 0.9167,
+      "recall": 0.9,
+      "f1_score": 0.899
+    }
+  },
+  "review_required_count": 4,
+  "predictions": [
+    {
+      "sample_id": "FFS-B013_2019_15_1024",
+      "image_path": "artifacts/samples/CORAL/FFS-B013_2019_15_1024.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.984569,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.984569,
+        "CORAL_BL": 0.015431
+      },
+      "elapsed_ms": 731.07,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "KUR-B010_2019_30_5559",
+      "image_path": "artifacts/samples/CORAL/KUR-B010_2019_30_5559.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.756577,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.756577,
+        "CORAL_BL": 0.243423
+      },
+      "elapsed_ms": 860.7,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "LAN-B1825_2019_10_11064",
+      "image_path": "artifacts/samples/CORAL/LAN-B1825_2019_10_11064.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.938101,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.938101,
+        "CORAL_BL": 0.061899
+      },
+      "elapsed_ms": 689.92,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "LIS-B029_2019_40_14450",
+      "image_path": "artifacts/samples/CORAL/LIS-B029_2019_40_14450.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.944765,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.944765,
+        "CORAL_BL": 0.055235
+      },
+      "elapsed_ms": 553.23,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B2483_2019_30_16309",
+      "image_path": "artifacts/samples/CORAL/MAI-B2483_2019_30_16309.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.970818,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.970818,
+        "CORAL_BL": 0.029182
+      },
+      "elapsed_ms": 165.64,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B4002_2019_13_19573",
+      "image_path": "artifacts/samples/CORAL/MAI-B4002_2019_13_19573.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.963581,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.963581,
+        "CORAL_BL": 0.036419
+      },
+      "elapsed_ms": 158.93,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B4010_2019_25_22292",
+      "image_path": "artifacts/samples/CORAL/MAI-B4010_2019_25_22292.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.947887,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.947887,
+        "CORAL_BL": 0.052113
+      },
+      "elapsed_ms": 136.92,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B4025_2019_17_25809",
+      "image_path": "artifacts/samples/CORAL/MAI-B4025_2019_17_25809.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.819819,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.819819,
+        "CORAL_BL": 0.180181
+      },
+      "elapsed_ms": 170.02,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B4037_2019_26_28752",
+      "image_path": "artifacts/samples/CORAL/MAI-B4037_2019_26_28752.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.774525,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.774525,
+        "CORAL_BL": 0.225475
+      },
+      "elapsed_ms": 148.82,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "OAH-B3072_2019_04_34045",
+      "image_path": "artifacts/samples/CORAL/OAH-B3072_2019_04_34045.PNG",
+      "expected_label": "CORAL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": true,
+      "confidence": 0.860173,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.860173,
+        "CORAL_BL": 0.139827
+      },
+      "elapsed_ms": 136.98,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "FFS-B012_2019_41_703",
+      "image_path": "artifacts/samples/CORAL_BL/FFS-B012_2019_41_703.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.756875,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.243125,
+        "CORAL_BL": 0.756875
+      },
+      "elapsed_ms": 169.74,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "LAN-B1824_2019_10_10537",
+      "image_path": "artifacts/samples/CORAL_BL/LAN-B1824_2019_10_10537.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.556259,
+      "review_required": true,
+      "scores": {
+        "CORAL": 0.443741,
+        "CORAL_BL": 0.556259
+      },
+      "elapsed_ms": 148.57,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "LaehouShallow2015IMG_2682_7264",
+      "image_path": "artifacts/samples/CORAL_BL/LaehouShallow2015IMG_2682_7264.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.604866,
+      "review_required": true,
+      "scores": {
+        "CORAL": 0.395134,
+        "CORAL_BL": 0.604866
+      },
+      "elapsed_ms": 170.46,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "LaehouShallow2015IMG_2764_8356",
+      "image_path": "artifacts/samples/CORAL_BL/LaehouShallow2015IMG_2764_8356.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.811524,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.188476,
+        "CORAL_BL": 0.811524
+      },
+      "elapsed_ms": 137.25,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B2482_2019_26_15886",
+      "image_path": "artifacts/samples/CORAL_BL/MAI-B2482_2019_26_15886.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.992329,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.007671,
+        "CORAL_BL": 0.992329
+      },
+      "elapsed_ms": 169.35,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B2488_2019_27_17039",
+      "image_path": "artifacts/samples/CORAL_BL/MAI-B2488_2019_27_17039.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.918504,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.081496,
+        "CORAL_BL": 0.918504
+      },
+      "elapsed_ms": 137.23,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B4005_2019_01_20316",
+      "image_path": "artifacts/samples/CORAL_BL/MAI-B4005_2019_01_20316.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": false,
+      "confidence": 0.533069,
+      "review_required": true,
+      "scores": {
+        "CORAL": 0.533069,
+        "CORAL_BL": 0.466931
+      },
+      "elapsed_ms": 160.32,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B4036_2019_05_27786",
+      "image_path": "artifacts/samples/CORAL_BL/MAI-B4036_2019_05_27786.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL",
+      "display_label": "Healthy hard coral",
+      "correct": false,
+      "confidence": 0.688045,
+      "review_required": true,
+      "scores": {
+        "CORAL": 0.688045,
+        "CORAL_BL": 0.311955
+      },
+      "elapsed_ms": 159.4,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "MAI-B4039_2019_03_29214",
+      "image_path": "artifacts/samples/CORAL_BL/MAI-B4039_2019_03_29214.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.854475,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.145525,
+        "CORAL_BL": 0.854475
+      },
+      "elapsed_ms": 148.67,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    },
+    {
+      "sample_id": "OAH-B3027_2019_29_33043",
+      "image_path": "artifacts/samples/CORAL_BL/OAH-B3027_2019_29_33043.PNG",
+      "expected_label": "CORAL_BL",
+      "predicted_label": "CORAL_BL",
+      "display_label": "Bleached hard coral",
+      "correct": true,
+      "confidence": 0.96141,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.03859,
+        "CORAL_BL": 0.96141
+      },
+      "elapsed_ms": 158.62,
+      "model_revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71"
+    }
+  ],
+  "non_coral_and_low_quality_probes": [
+    {
+      "probe": "real_non_coral_water_background",
+      "description": "Real 224x224 open-water/background crop from coralscapes_demo_site23.png (top-left)",
+      "predicted_label": "CORAL",
+      "confidence": 0.764878,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.764878,
+        "CORAL_BL": 0.235122
+      },
+      "note": "Real non-coral underwater background still receives a forced binary score; manual hardCoralConfirmed=true gate is required."
+    },
+    {
+      "probe": "real_non_coral_substrate_rubble",
+      "description": "Real 224x224 substrate/rubble crop from coralscapes_demo_site23.png (bottom-left)",
+      "predicted_label": "CORAL",
+      "confidence": 0.805515,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.805515,
+        "CORAL_BL": 0.194485
+      },
+      "note": "Demonstrates that the binary classifier cannot automatically reject every unsupported benthic image."
+    },
+    {
+      "probe": "synthetic_non_coral_solid_blue",
+      "description": "Synthetic 224x224 solid ocean-blue image (not coral)",
+      "predicted_label": "CORAL_BL",
+      "confidence": 0.536272,
+      "review_required": true,
+      "scores": {
+        "CORAL": 0.463728,
+        "CORAL_BL": 0.536272
+      },
+      "note": "Closed-set binary classifier always outputs CORAL or CORAL_BL; UI/API must enforce hardCoralConfirmed=true."
+    },
+    {
+      "probe": "synthetic_non_coral_sand",
+      "description": "Synthetic 224x224 uniform sand-colored image (not coral)",
+      "predicted_label": "CORAL_BL",
+      "confidence": 0.513975,
+      "review_required": true,
+      "scores": {
+        "CORAL": 0.486025,
+        "CORAL_BL": 0.513975
+      },
+      "note": "Closed-set binary classifier always outputs CORAL or CORAL_BL; UI/API must enforce hardCoralConfirmed=true."
+    },
+    {
+      "probe": "low_quality_heavy_blur",
+      "description": "Heavily Gaussian-blurred (radius=12) version of FFS-B013_2019_15_1024 (expected CORAL)",
+      "predicted_label": "CORAL",
+      "confidence": 0.834147,
+      "review_required": false,
+      "scores": {
+        "CORAL": 0.834147,
+        "CORAL_BL": 0.165853
+      },
+      "note": "Heavy blur degrades confidence from 0.984569 to 0.834147."
+    }
+  ]
+}
