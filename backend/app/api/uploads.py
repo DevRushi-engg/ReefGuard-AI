@@ -8,11 +8,16 @@ from fastapi import APIRouter, Depends, File, UploadFile, status
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import get_app_settings, get_segmentation_service
+from app.api.deps import (
+    ensure_owner_or_admin,
+    get_app_settings,
+    get_current_user,
+    get_segmentation_service,
+)
 from app.config import Settings
 from app.db import get_db
 from app.exceptions import AppError
-from app.models import Upload
+from app.models import Upload, User
 from app.schemas.segmentation import SegmentationResponse
 from app.schemas.uploads import UploadResponse
 from app.services.image_validation import save_validated_upload, stream_upload_bytes
@@ -26,9 +31,12 @@ async def create_upload(
     image: UploadFile = File(...),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
+    current_user: User = Depends(get_current_user),
 ) -> UploadResponse:
     raw_bytes = await stream_upload_bytes(image, settings.max_upload_bytes)
-    upload = save_validated_upload(raw_bytes, db=db, settings=settings)
+    upload = save_validated_upload(
+        raw_bytes, db=db, settings=settings, owner_id=current_user.id
+    )
     return UploadResponse(
         upload_id=upload.id,
         width=upload.width,
@@ -46,6 +54,7 @@ async def segment_upload(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     segmentation: SegmentationService = Depends(get_segmentation_service),
+    current_user: User = Depends(get_current_user),
 ) -> SegmentationResponse:
     if not settings.enable_segmentation:
         raise AppError(
@@ -66,6 +75,11 @@ async def segment_upload(
             message="Referenced uploadId does not exist.",
             field="uploadId",
         )
+    ensure_owner_or_admin(
+        owner_id=upload.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to segment this upload.",
+    )
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     expires_at = upload.expires_at
@@ -79,4 +93,4 @@ async def segment_upload(
             field="uploadId",
         )
 
-    return await segmentation.segment_upload(db, upload=upload)
+    return await segmentation.segment_upload(db, upload=upload, owner_id=upload.owner_id)

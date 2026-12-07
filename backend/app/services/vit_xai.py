@@ -184,6 +184,7 @@ class VitXaiService:
         survey_id: uuid.UUID,
         cropped_image: Image.Image,
         xai_out: dict[str, Any],
+        owner_id: uuid.UUID | None = None,
     ) -> dict[str, Any]:
         png_bytes = render_xai_heatmap_png(cropped_image, xai_out["grid"])
         art = create_artifact_record(
@@ -193,6 +194,7 @@ class VitXaiService:
             relative_path=f"xai/{survey_id}.png",
             content_type="image/png",
             data=png_bytes,
+            owner_id=owner_id,
         )
         return {
             "method": XAI_METHOD,

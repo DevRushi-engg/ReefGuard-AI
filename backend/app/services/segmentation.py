@@ -372,6 +372,7 @@ class SegmentationService:
         db: Session,
         *,
         upload: Upload,
+        owner_id: uuid.UUID | None = None,
     ) -> SegmentationResponse:
         if not self._settings.enable_segmentation:
             raise AppError(
@@ -439,6 +440,7 @@ class SegmentationService:
         mask_bytes = _render_mask_png(mask)
         overlay_bytes = _render_overlay_png(mask, self._hard_coral_set)
 
+        effective_owner = owner_id if owner_id is not None else upload.owner_id
         mask_artifact = create_artifact_record(
             db,
             data_dir=self._settings.data_dir,
@@ -446,6 +448,7 @@ class SegmentationService:
             relative_path=f"seg/{seg_id}_mask.png",
             content_type="image/png",
             data=mask_bytes,
+            owner_id=effective_owner,
         )
         overlay_artifact = create_artifact_record(
             db,
@@ -454,6 +457,7 @@ class SegmentationService:
             relative_path=f"seg/{seg_id}_overlay.png",
             content_type="image/png",
             data=overlay_bytes,
+            owner_id=effective_owner,
         )
         db.commit()
 

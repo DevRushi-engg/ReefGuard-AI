@@ -6,6 +6,7 @@ from pathlib import Path
 import uuid
 
 from fastapi.testclient import TestClient
+from pydantic import SecretStr
 import pytest
 
 from app.config import Settings
@@ -13,6 +14,7 @@ from app.db import Base, configure_db, get_engine, get_session_factory
 from app.main import create_app
 from app.models import Region
 from app.services.climate import ingest_noaa_raw_bytes
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SAMPLES_DIR = REPO_ROOT / "artifacts" / "samples"
@@ -54,6 +56,7 @@ def test_real_m1_survey_flow_idempotency_and_pinned_climate(tmp_path: Path) -> N
         health_model_revision="678da240bd46d5a00d5d0f26cd5e4e129685ca71",
         model_offline=True,
         skip_model_load=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -61,6 +64,7 @@ def test_real_m1_survey_flow_idempotency_and_pinned_climate(tmp_path: Path) -> N
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             health = client.get("/api/v1/health").json()
             assert health["status"] == "ok"
             assert health["model"]["status"] == "ready"

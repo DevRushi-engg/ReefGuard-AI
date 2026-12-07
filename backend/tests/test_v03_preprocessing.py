@@ -12,6 +12,7 @@ from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 from PIL import Image
+from pydantic import SecretStr
 import pytest
 
 from app.config import Settings, reset_settings_cache
@@ -21,6 +22,7 @@ from app.models import Upload
 from app.schemas.preprocessing import PreprocessConfig
 from app.services.preprocessing import apply_underwater_preprocessing
 from app.services.vision import InferenceOutput
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = REPO_ROOT / "backend"
@@ -123,6 +125,7 @@ def test_preprocess_endpoint_validation_preserves_original_and_links_survey(
     monkeypatch.setattr(vision, "predict", _stub_predict)
 
     with TestClient(app) as client:
+        authenticate_client(client)
         # 404 on unknown upload
         r_404 = client.post(f"/api/v1/uploads/{uuid.uuid4()}/preprocess", json={})
         assert r_404.status_code == 404
@@ -264,12 +267,14 @@ def test_preprocess_disabled_returns_503(tmp_path: Path) -> None:
         model_offline=True,
         skip_model_load=True,
         enable_preprocessing=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             r = client.post(f"/api/v1/uploads/{uuid.uuid4()}/preprocess", json={})
             assert r.status_code == 503
             assert r.json()["error"]["code"] == "PREPROCESSING_UNAVAILABLE"
@@ -340,10 +345,19 @@ def test_alembic_0002_migration_roundtrip_preserves_v02_surveys(
         hf_home=HF_CACHE,
         model_offline=True,
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
+        initial_admin_email="admin@example.org",
+        initial_admin_password=SecretStr("AdminPass123!"),
     )
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(
+                client,
+                email="admin@example.org",
+                password="AdminPass123!",
+                role="administrator",
+            )
             r = client.get(f"/api/v1/surveys/{survey_id}")
             assert r.status_code == 200, r.text
             rec = r.json()

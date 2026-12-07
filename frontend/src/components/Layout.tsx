@@ -1,21 +1,25 @@
 import React, { useState } from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   Activity,
   BookOpen,
   FlaskConical,
   History,
   LayoutDashboard,
+  LogOut,
   Map as MapIcon,
   Menu,
   PlusCircle,
+  Shield,
+  Users,
   Waves,
   X,
 } from 'lucide-react';
 import { useAppContext } from '../context/AppContext';
+import { useAuth } from '../context/AuthContext';
 import { ModelStatusBadge } from './StatusBadge';
 
-const NAV_ITEMS = [
+const BASE_NAV_ITEMS = [
   { to: '/', label: 'Overview', icon: LayoutDashboard, end: true },
   { to: '/analysis/new', label: 'New survey', icon: PlusCircle, end: false },
   { to: '/map', label: 'Reef map', icon: MapIcon, end: false },
@@ -28,6 +32,18 @@ const NAV_ITEMS = [
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { health, regions, selectedRegionId, setSelectedRegionId } = useAppContext();
+  const { user, isAdmin, logout } = useAuth();
+  const navigate = useNavigate();
+
+  const navItems = isAdmin
+    ? [...BASE_NAV_ITEMS, { to: '/admin/users', label: 'Admin Users', icon: Users, end: false }]
+    : BASE_NAV_ITEMS;
+
+  const handleLogout = async () => {
+    setMobileMenuOpen(false);
+    await logout();
+    navigate('/login', { replace: true });
+  };
 
   const sidebarContent = (
     <div className="flex h-full flex-col bg-[#102D43] text-[#E0ECF2]">
@@ -52,7 +68,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       <nav aria-label="Primary navigation" className="flex-1 space-y-1 px-3 py-4">
-        {NAV_ITEMS.map((item) => {
+        {navItems.map((item) => {
           const Icon = item.icon;
           return (
             <NavLink
@@ -141,30 +157,60 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </div>
             </div>
 
-            <div className="flex items-center gap-2">
-              <label
-                htmlFor="global-region-switcher"
-                className="text-xs font-medium text-[#526879]"
-              >
-                Monitoring region
-              </label>
-              <select
-                id="global-region-switcher"
-                value={selectedRegionId}
-                onChange={(e) => setSelectedRegionId(e.target.value)}
-                disabled={regions.length === 0}
-                className="max-w-[200px] rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 text-sm text-[#172D3B] focus:border-[#087F83] disabled:opacity-60"
-              >
-                {regions.length === 0 ? (
-                  <option value="">Loading regions…</option>
-                ) : (
-                  regions.map((r) => (
-                    <option key={r.id} value={r.id}>
-                      {r.name}
-                    </option>
-                  ))
-                )}
-              </select>
+            <div className="flex flex-wrap items-center gap-3">
+              <div className="flex items-center gap-2">
+                <label
+                  htmlFor="global-region-switcher"
+                  className="text-xs font-medium text-[#526879]"
+                >
+                  Monitoring region
+                </label>
+                <select
+                  id="global-region-switcher"
+                  value={selectedRegionId}
+                  onChange={(e) => setSelectedRegionId(e.target.value)}
+                  disabled={regions.length === 0}
+                  className="max-w-[200px] rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 text-sm text-[#172D3B] focus:border-[#087F83] disabled:opacity-60"
+                >
+                  {regions.length === 0 ? (
+                    <option value="">Loading regions…</option>
+                  ) : (
+                    regions.map((r) => (
+                      <option key={r.id} value={r.id}>
+                        {r.name}
+                      </option>
+                    ))
+                  )}
+                </select>
+              </div>
+
+              {user && (
+                <div className="flex flex-wrap items-center gap-2 border-l border-[#DCE5EB] pl-3">
+                  <div className="flex items-center gap-1.5 text-xs">
+                    <span className="max-w-[150px] truncate font-medium text-[#172D3B]" title={user.email}>
+                      {user.fullName || user.email}
+                    </span>
+                    <span
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                        isAdmin
+                          ? 'border-[#087F83]/30 bg-teal-50 text-[#087F83]'
+                          : 'border-[#DCE5EB] bg-[#F4F7FA] text-[#526879]'
+                      }`}
+                    >
+                      {isAdmin && <Shield className="h-3 w-3" aria-hidden="true" />}
+                      {user.role}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => void handleLogout()}
+                    className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+                  >
+                    <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
+                    Logout
+                  </button>
+                </div>
+              )}
             </div>
           </div>
         </header>

@@ -8,11 +8,11 @@ from fastapi import APIRouter, Body, Depends, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import get_app_settings
+from app.api.deps import ensure_owner_or_admin, get_app_settings, get_current_user
 from app.config import Settings
 from app.db import get_db
 from app.exceptions import AppError
-from app.models import Upload
+from app.models import Upload, User
 from app.schemas.detection import DetectionRequest, DetectionResponse
 from app.services.coral_detection import CoralDetectorService
 
@@ -37,6 +37,7 @@ async def detect_upload_coral(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     detector: CoralDetectorService = Depends(get_coral_detector),
+    current_user: User = Depends(get_current_user),
 ) -> DetectionResponse:
     if not settings.enable_coral_detection:
         raise AppError(
@@ -57,6 +58,11 @@ async def detect_upload_coral(
             message="Referenced uploadId does not exist.",
             field="uploadId",
         )
+    ensure_owner_or_admin(
+        owner_id=upload.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to run detection on this upload.",
+    )
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     expires_at = upload.expires_at
@@ -70,4 +76,6 @@ async def detect_upload_coral(
             field="uploadId",
         )
 
-    return await detector.detect_upload(db, upload=upload, request_payload=payload)
+    return await detector.detect_upload(
+        db, upload=upload, request_payload=payload, owner_id=upload.owner_id
+    )

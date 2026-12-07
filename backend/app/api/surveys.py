@@ -14,7 +14,9 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session, joinedload
 
 from app.api.deps import (
+    ensure_owner_or_admin,
     get_app_settings,
+    get_current_user,
     get_taxonomy_service,
     get_vision_classifier,
     get_vit_xai_service,
@@ -22,7 +24,7 @@ from app.api.deps import (
 from app.config import Settings
 from app.db import get_db
 from app.exceptions import AppError
-from app.models import AnalysisResult, Artifact, ClimateSnapshot, Region, Survey, Upload
+from app.models import AnalysisResult, Artifact, ClimateSnapshot, Region, Survey, Upload, User
 from app.schemas.climate import ClimateResult, GeoMarker
 from app.schemas.surveys import (
     HealthResult,
@@ -265,6 +267,7 @@ async def create_survey(
     vision: VisionClassifier = Depends(get_vision_classifier),
     vit_xai: VitXaiService = Depends(get_vit_xai_service),
     taxonomy: TaxonomyService = Depends(get_taxonomy_service),
+    current_user: User = Depends(get_current_user),
 ) -> SurveyRecord:
     if not idempotency_key or not idempotency_key.strip():
         raise AppError(
@@ -294,7 +297,10 @@ async def create_survey(
     existing_survey = db.scalar(
         select(Survey)
         .options(joinedload(Survey.upload), joinedload(Survey.analysis_result))
-        .where(Survey.idempotency_key == idem_key)
+        .where(
+            Survey.owner_id == current_user.id,
+            Survey.idempotency_key == idem_key,
+        )
     )
     if existing_survey is not None:
         if existing_survey.request_hash != request_hash:
@@ -327,6 +333,11 @@ async def create_survey(
             message="Referenced uploadId does not exist.",
             field="uploadId",
         )
+    ensure_owner_or_admin(
+        owner_id=upload.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to create a survey from this upload.",
+    )
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     expires_at = upload.expires_at
@@ -448,6 +459,7 @@ async def create_survey(
         roi=payload.roi,
         survey_id=survey_id,
         data_dir=settings.data_dir,
+        owner_id=current_user.id,
     )
     crop_path = resolve_artifact_path(settings.data_dir, crop_artifact.relative_path)
     xai_path = None
@@ -466,6 +478,7 @@ async def create_survey(
                 survey_id=survey_id,
                 cropped_image=cropped_image,
                 xai_out=xai_raw,
+                owner_id=current_user.id,
             )
             xai_path = resolve_artifact_path(settings.data_dir, f"xai/{survey_id}.png")
 
@@ -573,6 +586,7 @@ async def create_survey(
 
     survey = Survey(
         id=survey_id,
+        owner_id=current_user.id,
         upload_id=upload.id,
         crop_artifact_id=crop_artifact.id,
         region_id=region.id if region else None,
@@ -621,7 +635,10 @@ async def create_survey(
         raced = db.scalar(
             select(Survey)
             .options(joinedload(Survey.upload), joinedload(Survey.analysis_result))
-            .where(Survey.idempotency_key == idem_key)
+            .where(
+                Survey.owner_id == current_user.id,
+                Survey.idempotency_key == idem_key,
+            )
         )
         if raced is not None:
             if raced.request_hash != request_hash:
@@ -682,14 +699,30 @@ def list_surveys(
     offset: int = Query(default=0, ge=0),
     region: str | None = Query(default=None),
     status_filter: str | None = Query(default=None, alias="status"),
+    owner_id: uuid.UUID | None = Query(default=None, alias="ownerId"),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
+    current_user: User = Depends(get_current_user),
 ) -> SurveyListResponse:
     stmt = (
         select(Survey)
         .options(joinedload(Survey.upload), joinedload(Survey.analysis_result))
     )
     count_stmt = select(func.count(Survey.id))
+
+    if current_user.role != "administrator":
+        if owner_id is not None and owner_id != current_user.id:
+            raise AppError(
+                status_code=403,
+                code="FORBIDDEN",
+                message="Only administrators may filter surveys by another user.",
+                field="ownerId",
+            )
+        stmt = stmt.where(Survey.owner_id == current_user.id)
+        count_stmt = count_stmt.where(Survey.owner_id == current_user.id)
+    elif owner_id is not None:
+        stmt = stmt.where(Survey.owner_id == owner_id)
+        count_stmt = count_stmt.where(Survey.owner_id == owner_id)
 
     if region is not None:
         if "\x00" in region:
@@ -749,6 +782,7 @@ def get_survey(
     survey_id: uuid.UUID,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
+    current_user: User = Depends(get_current_user),
 ) -> SurveyRecord:
     survey = db.scalar(
         select(Survey)
@@ -761,6 +795,11 @@ def get_survey(
             code="SURVEY_NOT_FOUND",
             message="Survey record not found.",
         )
+    ensure_owner_or_admin(
+        owner_id=survey.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to access this survey.",
+    )
     return _survey_to_record(
         db, survey=survey, settings=settings, include_climate_rows=True
     )
@@ -779,6 +818,7 @@ async def export_survey_pdf(
     survey_id: uuid.UUID,
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
+    current_user: User = Depends(get_current_user),
 ) -> Response:
     if not settings.enable_report_export:
         raise AppError(
@@ -798,6 +838,11 @@ async def export_survey_pdf(
             code="SURVEY_NOT_FOUND",
             message="Survey record not found.",
         )
+    ensure_owner_or_admin(
+        owner_id=survey.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to export this survey report.",
+    )
 
     record = _survey_to_record(
         db, survey=survey, settings=settings, include_climate_rows=False

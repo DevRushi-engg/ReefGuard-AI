@@ -1,12 +1,17 @@
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
+import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppProvider } from './context/AppContext';
+import { AuthProvider } from './context/AuthContext';
 import { AboutPage } from './pages/AboutPage';
+import { AdminUsersPage } from './pages/AdminUsersPage';
 import { ClimatePage } from './pages/ClimatePage';
 import { HistoryPage } from './pages/HistoryPage';
+import { LoginPage } from './pages/LoginPage';
 import { MapPage } from './pages/MapPage';
 import { NewSurveyPage } from './pages/NewSurveyPage';
 import { OverviewPage } from './pages/OverviewPage';
+import { RegisterPage } from './pages/RegisterPage';
 import { ResearchPage } from './pages/ResearchPage';
 import { SurveyDetailPage } from './pages/SurveyDetailPage';
 
@@ -29,21 +34,114 @@ function NotFoundPage() {
 
 export function AppRoutes() {
   return (
-    <AppProvider>
-      <Layout>
+    <AuthProvider>
+      <AppProvider>
         <Routes>
-          <Route path="/" element={<OverviewPage />} />
-          <Route path="/analysis/new" element={<NewSurveyPage />} />
-          <Route path="/map" element={<MapPage />} />
-          <Route path="/climate" element={<ClimatePage />} />
-          <Route path="/history" element={<HistoryPage />} />
-          <Route path="/history/:id" element={<SurveyDetailPage />} />
-          <Route path="/research" element={<ResearchPage />} />
-          <Route path="/about" element={<AboutPage />} />
-          <Route path="*" element={<NotFoundPage />} />
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <OverviewPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/analysis/new"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <NewSurveyPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/map"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <MapPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/climate"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <ClimatePage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/history"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <HistoryPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/history/:id"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <SurveyDetailPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/research"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <ResearchPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/about"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <AboutPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="/admin/users"
+            element={
+              <ProtectedRoute requireAdmin>
+                <Layout>
+                  <AdminUsersPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+          <Route
+            path="*"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <NotFoundPage />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
         </Routes>
-      </Layout>
-    </AppProvider>
+      </AppProvider>
+    </AuthProvider>
   );
 }
 

@@ -3,8 +3,10 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '../context/AppContext';
+import { AuthProvider } from '../context/AuthContext';
 import * as api from '../lib/api';
 import * as copernicusApi from '../lib/v03_copernicus';
+import { TEST_RESEARCHER_SESSION } from '../test/authHelpers';
 import { ClimatePage } from './ClimatePage';
 
 vi.mock('../lib/api', async (importOriginal) => {
@@ -105,9 +107,11 @@ describe('ClimatePage S13 Official External NOAA 4-Month Outlook', () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <ClimatePage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <ClimatePage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -158,9 +162,11 @@ describe('ClimatePage S13 Official External NOAA 4-Month Outlook', () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <ClimatePage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <ClimatePage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -211,9 +217,11 @@ describe('ClimatePage S13 Official External NOAA 4-Month Outlook', () => {
 
     render(
       <MemoryRouter>
-        <AppProvider>
-          <ClimatePage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <ClimatePage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -347,9 +355,11 @@ describe('ClimatePage S13 Official External NOAA 4-Month Outlook', () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <ClimatePage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <ClimatePage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 

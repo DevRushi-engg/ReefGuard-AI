@@ -7,12 +7,16 @@ from fastapi import APIRouter, Depends, Query
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_copernicus_service
+from app.api.deps import get_copernicus_service, get_current_user
 from app.db import get_db
 from app.schemas.copernicus import CopernicusResult
 from app.services.copernicus import CopernicusService
 
-router = APIRouter(prefix="/regions", tags=["copernicus"])
+router = APIRouter(
+    prefix="/regions",
+    tags=["copernicus"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.get("/{region_id}/copernicus", response_model=CopernicusResult)

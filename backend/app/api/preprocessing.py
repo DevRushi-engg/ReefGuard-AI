@@ -8,11 +8,11 @@ from fastapi import APIRouter, Body, Depends
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import get_app_settings
+from app.api.deps import ensure_owner_or_admin, get_app_settings, get_current_user
 from app.config import Settings
 from app.db import get_db
 from app.exceptions import AppError
-from app.models import Upload
+from app.models import Upload, User
 from app.schemas.preprocessing import PreprocessConfig, PreprocessResponse
 from app.services.preprocessing import preprocess_upload
 
@@ -25,6 +25,7 @@ def preprocess_upload_endpoint(
     config: PreprocessConfig = Body(default_factory=PreprocessConfig),
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
+    current_user: User = Depends(get_current_user),
 ) -> PreprocessResponse:
     if not settings.enable_preprocessing:
         raise AppError(
@@ -45,6 +46,11 @@ def preprocess_upload_endpoint(
             message="Referenced uploadId does not exist.",
             field="uploadId",
         )
+    ensure_owner_or_admin(
+        owner_id=upload.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to preprocess this upload.",
+    )
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     expires_at = upload.expires_at
@@ -58,4 +64,6 @@ def preprocess_upload_endpoint(
             field="uploadId",
         )
 
-    return preprocess_upload(db, upload=upload, config=config, settings=settings)
+    return preprocess_upload(
+        db, upload=upload, config=config, settings=settings, owner_id=upload.owner_id
+    )

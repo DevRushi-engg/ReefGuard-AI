@@ -13,6 +13,7 @@ from alembic import command
 from alembic.config import Config
 from fastapi.testclient import TestClient
 import numpy as np
+from pydantic import SecretStr
 import pytest
 import xarray as xr
 
@@ -28,6 +29,7 @@ from app.services.copernicus import (
     CopernicusUpstreamError,
     parse_copernicus_netcdf_files,
 )
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_DIR = REPO_ROOT / "backend"
@@ -283,12 +285,14 @@ def test_copernicus_endpoints_cache_refresh_and_error_fallbacks(
         model_offline=True,
         skip_model_load=True,
         enable_copernicus=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app_blocked = create_app(settings_override=s_blocked, load_model_on_startup=True)
         with TestClient(app_blocked) as client:
+            authenticate_client(client, email="cmems@example.org")
             r_get = client.get("/api/v1/regions/lakshadweep/copernicus")
             assert r_get.status_code == 503
             assert r_get.json()["error"]["code"] == "CREDENTIALS_REQUIRED"
@@ -308,9 +312,11 @@ def test_copernicus_endpoints_cache_refresh_and_error_fallbacks(
             enable_copernicus=True,
             copernicusmarine_service_username="test-user",
             copernicusmarine_service_password="test-password",
+            jwt_secret=SecretStr(TEST_JWT_SECRET),
         )
         app_enabled = create_app(settings_override=s_enabled, load_model_on_startup=True)
         with TestClient(app_enabled) as client:
+            authenticate_client(client, email="cmems@example.org")
             caps0 = client.get("/api/v1/capabilities").json()["capabilities"]
             assert caps0["copernicus_marine"]["status"] == "unavailable"
             assert caps0["copernicus_marine"]["errorCode"] == "COPERNICUS_UNVERIFIED"
@@ -416,6 +422,7 @@ def test_copernicus_endpoints_cache_refresh_and_error_fallbacks(
         # 3. Fresh app instance (simulating server restart) reads persisted DB snapshot -> ready!
         app_restarted = create_app(settings_override=s_enabled, load_model_on_startup=True)
         with TestClient(app_restarted) as client2:
+            authenticate_client(client2, email="cmems@example.org")
             caps_restart = client2.get("/api/v1/capabilities").json()["capabilities"]
             assert caps_restart["copernicus_marine"]["status"] == "ready"
             assert caps_restart["copernicus_marine"]["liveIntegrated"] is True

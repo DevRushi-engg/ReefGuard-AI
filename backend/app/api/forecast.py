@@ -8,13 +8,17 @@ from pathlib import Path
 from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_app_settings
+from app.api.deps import get_app_settings, get_current_user
 from app.config import Settings
 from app.db import get_db
 from app.schemas.forecast import SstForecastResponse
 from app.services.sst_forecast import SstForecastService, generate_region_forecast
 
-router = APIRouter(prefix="/regions", tags=["forecast"])
+router = APIRouter(
+    prefix="/regions",
+    tags=["forecast"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @lru_cache(maxsize=8)

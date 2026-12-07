@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '../context/AppContext';
+import { AuthProvider } from '../context/AuthContext';
 import * as api from '../lib/api';
+import { TEST_RESEARCHER_SESSION } from '../test/authHelpers';
 import { NewSurveyPage } from './NewSurveyPage';
 
 vi.mock('../lib/api', async (importOriginal) => {
@@ -64,9 +66,11 @@ describe('NewSurveyPage hard-coral confirmation, model readiness, and S11 segmen
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <NewSurveyPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <NewSurveyPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -170,9 +174,11 @@ describe('NewSurveyPage hard-coral confirmation, model readiness, and S11 segmen
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <NewSurveyPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <NewSurveyPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -247,9 +253,11 @@ describe('NewSurveyPage hard-coral confirmation, model readiness, and S11 segmen
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <NewSurveyPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <NewSurveyPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 

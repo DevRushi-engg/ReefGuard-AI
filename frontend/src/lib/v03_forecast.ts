@@ -1,4 +1,4 @@
-import { buildApiUrl, parseApiError } from './api';
+import { authFetch, buildApiUrl, parseApiError } from './api';
 
 export interface SstHorizonPrediction {
   horizonDays: number;
@@ -49,7 +49,7 @@ export async function fetchRegionSstForecast(
   }
   const qs = params.toString();
   const path = `/api/v1/regions/${encodeURIComponent(regionId)}/forecast${qs ? `?${qs}` : ''}`;
-  const res = await fetch(buildApiUrl(path), { signal: options?.signal });
+  const res = await authFetch(buildApiUrl(path), { signal: options?.signal });
   if (!res.ok) {
     throw await parseApiError(res);
   }

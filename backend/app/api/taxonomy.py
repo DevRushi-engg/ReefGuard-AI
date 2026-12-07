@@ -8,11 +8,11 @@ from fastapi import APIRouter, Depends, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import get_app_settings
+from app.api.deps import ensure_owner_or_admin, get_app_settings, get_current_user
 from app.config import Settings
 from app.db import get_db
 from app.exceptions import AppError
-from app.models import Upload
+from app.models import Upload, User
 from app.schemas.taxonomy import TaxonomyRequest, TaxonomyResponse
 from app.services.taxonomy import TaxonomyService
 
@@ -37,6 +37,7 @@ async def classify_upload_taxonomy(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     taxonomy: TaxonomyService = Depends(get_taxonomy_service),
+    current_user: User = Depends(get_current_user),
 ) -> TaxonomyResponse:
     if not settings.enable_species_taxonomy:
         raise AppError(
@@ -57,6 +58,11 @@ async def classify_upload_taxonomy(
             message="Referenced uploadId does not exist.",
             field="uploadId",
         )
+    ensure_owner_or_admin(
+        owner_id=upload.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to classify this upload.",
+    )
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     expires_at = upload.expires_at

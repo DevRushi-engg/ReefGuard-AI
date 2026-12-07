@@ -11,6 +11,7 @@ import uuid
 from fastapi.testclient import TestClient
 import numpy as np
 from PIL import Image
+from pydantic import SecretStr
 import pytest
 
 from app.config import Settings
@@ -18,6 +19,7 @@ from app.db import Base, configure_db, get_engine, get_session_factory
 from app.main import create_app
 from app.models import Upload
 from app.services.vision import InferenceOutput
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HF_CACHE = REPO_ROOT / "models" / "hf-cache"
@@ -43,12 +45,14 @@ def test_sam2_disabled_and_missing_cache_fail_closed(tmp_path: Path) -> None:
         model_offline=True,
         skip_model_load=True,
         enable_sam2_segmentation=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings_disabled, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             r = client.post(
                 f"/api/v1/uploads/{uuid.uuid4()}/segment-sam2",
                 json={"points": [{"x": 0.5, "y": 0.5, "label": 1}]},
@@ -68,12 +72,14 @@ def test_sam2_disabled_and_missing_cache_fail_closed(tmp_path: Path) -> None:
         model_offline=True,
         skip_model_load=True,
         enable_sam2_segmentation=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url2)
     Base.metadata.create_all(bind=get_engine())
     try:
         app2 = create_app(settings_override=settings_skipped, load_model_on_startup=True)
         with TestClient(app2) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("c.png", _make_png_bytes(), "image/png")},
@@ -156,6 +162,7 @@ def test_sam2_real_cpu_prompt_segmentation_and_survey_linkage(
         sam2_model_id="facebook/sam2.1-hiera-tiny",
         sam2_model_revision=SAM2_REVISION,
         sam2_max_dim=1024,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -192,6 +199,7 @@ def test_sam2_real_cpu_prompt_segmentation_and_survey_linkage(
         monkeypatch.setattr(vision, "predict", _stub_predict)
 
         with TestClient(app) as client:
+            authenticate_client(client)
             caps = client.get("/api/v1/capabilities").json()["capabilities"]
             assert caps["sam2_segmentation"]["status"] == "ready"
             assert caps["sam2_segmentation"]["liveIntegrated"] is True

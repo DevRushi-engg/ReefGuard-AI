@@ -32,6 +32,8 @@ if str(BACKEND_DIR) not in sys.path:
 from app.config import Settings  # noqa: E402
 from app.db import Base, configure_db, get_engine  # noqa: E402
 from app.main import create_app  # noqa: E402
+from tests.conftest import TEST_JWT_SECRET, authenticate_client  # noqa: E402
+from pydantic import SecretStr  # noqa: E402
 
 OPENAPI_PATH = REPO_ROOT / "docs" / "openapi.json"
 SAMPLES_DIR = REPO_ROOT / "artifacts" / "samples"
@@ -233,12 +235,14 @@ def _isolated_client(
         health_model_revision=model_revision,
         model_offline=model_offline,
         skip_model_load=skip_model_load,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client, email="blackbox@example.org")
             yield client, settings, db_path
     finally:
         get_engine().dispose()
@@ -301,6 +305,7 @@ def test_t01_t20_startup_degraded_missing_or_corrupt_model_cache(tmp_path: Path)
 import json, pathlib, sys
 from fastapi.testclient import TestClient
 sys.path.insert(0, sys.argv[1])
+from pydantic import SecretStr
 from app.config import Settings
 from app.db import Base, configure_db, get_engine
 from app.main import create_app
@@ -319,6 +324,7 @@ settings = Settings(
     model_device="cpu",
     model_offline=True,
     skip_model_load=False,
+    jwt_secret=SecretStr("reefguard-test-jwt-secret-key-minimum-32-bytes-0123456789"),
 )
 configure_db(db_url)
 Base.metadata.create_all(bind=get_engine())
@@ -326,6 +332,8 @@ app = create_app(settings_override=settings, load_model_on_startup=True)
 try:
     with TestClient(app) as client:
         h = client.get("/api/v1/health")
+        reg = client.post("/api/v1/auth/register", json={"email": "probe@example.org", "fullName": "Probe", "password": "ProbePassword123!"})
+        client.headers.update({"Authorization": f"Bearer {reg.json()['accessToken']}"})
         up = client.post("/api/v1/uploads", files={"image": ("c.png", png_path.read_bytes(), "image/png")})
         up_id = up.json()["uploadId"]
         s = client.post(
@@ -1152,12 +1160,14 @@ def test_disabled_p1_stubs_return_503_error_envelope(
         skip_model_load=True,
         enable_segmentation=False,
         enable_report_export=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("stub.png", _make_png_bytes(96, 96), "image/png")},

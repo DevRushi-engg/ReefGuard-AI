@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { RotateCcw, SlidersHorizontal, Sparkles } from 'lucide-react';
-import { buildApiUrl } from '../lib/api';
 import {
   DEFAULT_PREPROCESS_CONFIG,
   preprocessUpload,
   type PreprocessConfig,
   type PreprocessResponse,
 } from '../lib/v03_vision';
+import { AuthorizedImage } from './AuthorizedImage';
 
 interface PreprocessingPanelProps {
   uploadId: string;
@@ -218,8 +218,8 @@ export function PreprocessingPanel({
                 <figcaption className="mb-1 text-[11px] font-semibold text-[#526879]">
                   Original EXIF-stripped RGB
                 </figcaption>
-                <img
-                  src={buildApiUrl(originalPreviewUrl)}
+                <AuthorizedImage
+                  src={originalPreviewUrl}
                   alt="Original coral reef upload"
                   className="max-h-64 w-full rounded object-contain"
                 />
@@ -230,8 +230,8 @@ export function PreprocessingPanel({
                 <figcaption className="mb-1 text-[11px] font-semibold text-[#087F83]">
                   OpenCV Enhanced Preview (visual only)
                 </figcaption>
-                <img
-                  src={buildApiUrl(result.previewUrl)}
+                <AuthorizedImage
+                  src={result.previewUrl}
                   alt="OpenCV underwater enhanced coral preview"
                   className="max-h-64 w-full rounded object-contain"
                 />

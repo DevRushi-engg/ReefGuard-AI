@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from fastapi import APIRouter, Depends, Request
 
+from app.api.deps import get_current_user
 from app.config import Settings, get_settings
 from app.exceptions import AppError
 from app.schemas.bleaching_risk_noaa import (
@@ -15,7 +16,11 @@ from app.services.bleaching_risk_operational import (
     get_cached_operational_bleaching_risk_service,
 )
 
-router = APIRouter(prefix="/bleaching-risk/noaa", tags=["bleaching-risk-noaa"])
+router = APIRouter(
+    prefix="/bleaching-risk/noaa",
+    tags=["bleaching-risk-noaa"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 def _resolve_settings(request: Request) -> Settings:

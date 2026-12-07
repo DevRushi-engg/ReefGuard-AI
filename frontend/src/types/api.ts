@@ -332,3 +332,41 @@ export interface ErrorDetail {
 export interface ErrorEnvelope {
   error: ErrorDetail;
 }
+
+export type UserRole = 'researcher' | 'administrator';
+
+export interface UserSummary {
+  id: string;
+  email: string;
+  fullName: string;
+  role: UserRole;
+  isActive: boolean;
+  createdAt: string;
+}
+
+export interface AuthTokenResponse {
+  accessToken: string;
+  tokenType: 'bearer';
+  expiresAt: string;
+  user: UserSummary;
+}
+
+export interface LoginRequest {
+  email: string;
+  password: string;
+}
+
+export interface RegisterRequest {
+  email: string;
+  fullName: string;
+  password: string;
+}
+
+export interface AdminUserListResponse {
+  items: UserSummary[];
+  total: number;
+}
+
+export interface AdminUserRoleUpdateRequest {
+  role: UserRole;
+}

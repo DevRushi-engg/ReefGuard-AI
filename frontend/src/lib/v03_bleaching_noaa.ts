@@ -1,4 +1,4 @@
-import { buildApiUrl, parseApiError } from './api';
+import { authFetch, buildApiUrl, parseApiError } from './api';
 import type { ClassificationMetrics, CvFoldMetricsSummary } from './v03_bleaching';
 
 export interface NoaaFeatureMetadataItem {
@@ -163,7 +163,7 @@ export interface NoaaBleachingAssessResponse {
 }
 
 async function requestNoaaBleachingJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(buildApiUrl(path), init);
+  const res = await authFetch(buildApiUrl(path), init);
   if (!res.ok) {
     throw await parseApiError(res);
   }

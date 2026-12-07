@@ -35,6 +35,49 @@ def utcnow() -> dt.datetime:
     return dt.datetime.now(dt.timezone.utc)
 
 
+class User(Base):
+    __tablename__ = "users"
+    __table_args__ = (
+        CheckConstraint(
+            "role IN ('researcher', 'administrator')",
+            name="ck_users_role",
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    email: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    full_name: Mapped[str] = mapped_column(Text, nullable=False)
+    password_hash: Mapped[str] = mapped_column(Text, nullable=False)
+    role: Mapped[str] = mapped_column(Text, nullable=False, default="researcher")
+    is_active: Mapped[bool] = mapped_column(Boolean, nullable=False, default=True)
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+    updated_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+
+class AuthSession(Base):
+    __tablename__ = "auth_sessions"
+    __table_args__ = (
+        Index("ix_auth_sessions_user_id", "user_id"),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    user_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="CASCADE"), nullable=False
+    )
+    jti: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
+    revoked_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    created_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+
+    user: Mapped[User] = relationship()
+
+
 class Region(Base):
     __tablename__ = "regions"
     __table_args__ = (
@@ -62,9 +105,17 @@ class Artifact(Base):
             name="ck_artifacts_kind",
         ),
         CheckConstraint("bytes >= 0", name="ck_artifacts_bytes"),
+        CheckConstraint(
+            "kind IN ('noaa_raw', 'copernicus_raw') OR owner_id IS NOT NULL",
+            name="ck_artifacts_owner_required",
+        ),
+        Index("ix_artifacts_owner_id", "owner_id"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=True
+    )
     kind: Mapped[str] = mapped_column(Text, nullable=False)
     relative_path: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
     content_type: Mapped[str] = mapped_column(Text, nullable=False)
@@ -73,6 +124,8 @@ class Artifact(Base):
     created_at: Mapped[dt.datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, default=utcnow
     )
+
+    owner: Mapped[User | None] = relationship()
 
 
 class ClimateSnapshot(Base):
@@ -135,9 +188,13 @@ class Upload(Base):
     __tablename__ = "uploads"
     __table_args__ = (
         CheckConstraint("width >= 64 AND height >= 64", name="ck_uploads_dimensions"),
+        Index("ix_uploads_owner_id", "owner_id"),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
     artifact_id: Mapped[uuid.UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("artifacts.id", ondelete="RESTRICT"), nullable=False
     )
@@ -149,6 +206,7 @@ class Upload(Base):
     )
     expires_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), nullable=False)
 
+    owner: Mapped[User] = relationship()
     artifact: Mapped[Artifact] = relationship()
 
 
@@ -177,11 +235,16 @@ class Survey(Base):
             "status IN ('complete', 'partial', 'running', 'failed')",
             name="ck_surveys_status",
         ),
+        UniqueConstraint("owner_id", "idempotency_key", name="uq_surveys_owner_idempotency"),
         Index("ix_surveys_created_at_desc", desc("created_at")),
         Index("ix_surveys_region_created_at_desc", "region_id", desc("created_at")),
+        Index("ix_surveys_owner_created_at_desc", "owner_id", desc("created_at")),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    owner_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("users.id", ondelete="RESTRICT"), nullable=False
+    )
     upload_id: Mapped[uuid.UUID] = mapped_column(
         Uuid(as_uuid=True), ForeignKey("uploads.id", ondelete="RESTRICT"), nullable=False
     )
@@ -199,9 +262,10 @@ class Survey(Base):
         DateTime(timezone=True), nullable=False, default=utcnow
     )
     notes: Mapped[str] = mapped_column(Text, nullable=False, default="")
-    idempotency_key: Mapped[str] = mapped_column(Text, nullable=False, unique=True)
+    idempotency_key: Mapped[str] = mapped_column(Text, nullable=False)
     request_hash: Mapped[str] = mapped_column(CHAR(64), nullable=False)
 
+    owner: Mapped[User] = relationship()
     upload: Mapped[Upload] = relationship()
     crop_artifact: Mapped[Artifact] = relationship()
     region: Mapped[Region | None] = relationship()

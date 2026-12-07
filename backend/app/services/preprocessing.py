@@ -98,6 +98,7 @@ def preprocess_upload(
     upload: Upload,
     config: PreprocessConfig,
     settings: Settings,
+    owner_id: uuid.UUID | None = None,
 ) -> PreprocessResponse:
     if not settings.enable_preprocessing:
         raise AppError(
@@ -140,6 +141,7 @@ def preprocess_upload(
         relative_path=f"prep/{prep_id}.png",
         content_type="image/png",
         data=png_bytes,
+        owner_id=owner_id if owner_id is not None else upload.owner_id,
     )
     db.commit()
 

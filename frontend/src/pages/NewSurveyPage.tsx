@@ -11,6 +11,7 @@ import {
   RotateCcw,
   UploadCloud,
 } from 'lucide-react';
+import { AuthorizedImage } from '../components/AuthorizedImage';
 import { DetectionOverlayPanel } from '../components/DetectionOverlayPanel';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { PreprocessingPanel } from '../components/PreprocessingPanel';
@@ -22,7 +23,6 @@ import { useAppContext } from '../context/AppContext';
 import { BUILTIN_SAMPLE_IMAGES, type SampleImageItem } from '../data/samples';
 import {
   ApiError,
-  buildApiUrl,
   createSurvey,
   segmentUpload,
   uploadImage,
@@ -681,8 +681,8 @@ export function NewSurveyPage() {
                     {upload.width} × {upload.height} px
                   </span>
                 </div>
-                <img
-                  src={buildApiUrl(upload.previewUrl)}
+                <AuthorizedImage
+                  src={upload.previewUrl}
                   alt="Oriented uploaded reef image preview"
                   className="max-h-64 w-full rounded border border-[#DCE5EB] bg-white object-contain"
                 />

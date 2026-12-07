@@ -1,10 +1,11 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, PlusCircle, Search } from 'lucide-react';
+import { AuthorizedImage } from '../components/AuthorizedImage';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { ClassificationBadge, SurveyStatusBadge } from '../components/StatusBadge';
 import { useAppContext } from '../context/AppContext';
-import { ApiError, buildApiUrl, fetchSurveys } from '../lib/api';
+import { ApiError, fetchSurveys } from '../lib/api';
 import { formatUtcTimestamp } from '../lib/noaa';
 import type { SurveyListResponse } from '../types/api';
 
@@ -183,8 +184,8 @@ export function HistoryPage() {
                   to={`/history/${item.id}`}
                   className="flex items-start gap-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3 hover:border-[#087F83]"
                 >
-                  <img
-                    src={buildApiUrl(item.image.cropUrl)}
+                  <AuthorizedImage
+                    src={item.image.cropUrl}
                     alt={`Crop thumbnail for survey ${item.id}`}
                     className="h-14 w-14 shrink-0 rounded border border-[#DCE5EB] object-cover"
                   />
@@ -241,8 +242,8 @@ export function HistoryPage() {
                   {filteredItems.map((item) => (
                     <tr key={item.id} className="hover:bg-[#F4F7FA]">
                       <td className="px-3 py-2.5">
-                        <img
-                          src={buildApiUrl(item.image.cropUrl)}
+                        <AuthorizedImage
+                          src={item.image.cropUrl}
                           alt={`Crop thumbnail for survey ${item.id}`}
                           className="h-11 w-11 rounded border border-[#DCE5EB] object-cover"
                         />

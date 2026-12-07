@@ -117,6 +117,14 @@ class Settings(BaseSettings):
     serve_frontend: bool = Field(default=False)
     frontend_dist_dir: Path = Field(default=Path("./frontend/dist"))
 
+    # Authentication, JWT session & RBAC settings (M4)
+    jwt_secret: SecretStr | None = Field(default=None)
+    jwt_expiry_minutes: int = Field(default=480, ge=5, le=43200)
+    initial_admin_email: str | None = Field(default=None)
+    initial_admin_password: SecretStr | None = Field(default=None)
+    auth_rate_limit_max_attempts: int = Field(default=10, ge=1, le=500)
+    auth_rate_limit_window_seconds: int = Field(default=60, ge=5, le=3600)
+
     @field_validator(
         "data_dir",
         "hf_home",

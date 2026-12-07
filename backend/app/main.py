@@ -21,6 +21,7 @@ from app.db import get_session_factory
 from app.exceptions import AppError
 from app.models import Region, Survey
 from app.schemas.common import ErrorDetail, ErrorEnvelope
+from app.services.auth import AuthRateLimiter, ensure_initial_admin
 from app.services.bleaching_risk import BleachingRiskService
 from app.services.bleaching_risk_operational import OperationalBleachingRiskService
 from app.services.climate import ALLOWLISTED_STATIONS
@@ -71,6 +72,21 @@ def _recover_interrupted_running_surveys() -> None:
         db.commit()
 
 
+def _ensure_initial_admin(settings: Settings) -> None:
+    if not settings.initial_admin_email or settings.initial_admin_password is None:
+        return
+    pwd = settings.initial_admin_password.get_secret_value()
+    if not pwd:
+        return
+    session_factory = get_session_factory()
+    with session_factory() as db:
+        ensure_initial_admin(
+            db,
+            email=settings.initial_admin_email,
+            password=pwd,
+        )
+
+
 def create_app(
     settings_override: Settings | None = None,
     *,
@@ -90,6 +106,7 @@ def create_app(
         try:
             _seed_regions_if_missing()
             _recover_interrupted_running_surveys()
+            _ensure_initial_admin(settings)
         except Exception as exc:
             logger.warning("Startup DB bootstrap skipped/unavailable: %s", type(exc).__name__)
 
@@ -124,6 +141,8 @@ def create_app(
         lifespan=lifespan,
         responses={
             400: {"model": ErrorEnvelope},
+            401: {"model": ErrorEnvelope},
+            403: {"model": ErrorEnvelope},
             404: {"model": ErrorEnvelope},
             409: {"model": ErrorEnvelope},
             413: {"model": ErrorEnvelope},
@@ -147,13 +166,19 @@ def create_app(
     app.state.taxonomy = TaxonomyService(settings, app.state.vision)
     app.state.vit_xai = VitXaiService(settings, app.state.vision)
     app.state.copernicus = CopernicusService(settings)
+    app.state.auth_rate_limiter = AuthRateLimiter()
 
     app.add_middleware(
         CORSMiddleware,
         allow_origins=settings.cors_origin_list,
         allow_credentials=False,
-        allow_methods=["GET", "POST", "OPTIONS"],
-        allow_headers=["Content-Type", "Idempotency-Key", "X-Request-ID"],
+        allow_methods=["GET", "POST", "PATCH", "OPTIONS"],
+        allow_headers=[
+            "Content-Type",
+            "Idempotency-Key",
+            "X-Request-ID",
+            "Authorization",
+        ],
         expose_headers=["X-Request-ID"],
     )
 

@@ -259,6 +259,7 @@ class Sam2Service:
         *,
         upload: Upload,
         request_payload: Sam2SegmentRequest,
+        owner_id: uuid.UUID | None = None,
     ) -> Sam2SegmentResponse:
         if not self._settings.enable_sam2_segmentation:
             raise AppError(
@@ -311,6 +312,7 @@ class Sam2Service:
         mask_bytes = _render_sam2_mask_png(binary_mask)
         overlay_bytes = _render_sam2_overlay_png(binary_mask)
 
+        effective_owner = owner_id if owner_id is not None else upload.owner_id
         mask_artifact = create_artifact_record(
             db,
             data_dir=self._settings.data_dir,
@@ -318,6 +320,7 @@ class Sam2Service:
             relative_path=f"sam2/{seg_id}_mask.png",
             content_type="image/png",
             data=mask_bytes,
+            owner_id=effective_owner,
         )
         overlay_artifact = create_artifact_record(
             db,
@@ -326,6 +329,7 @@ class Sam2Service:
             relative_path=f"sam2/{seg_id}_overlay.png",
             content_type="image/png",
             data=overlay_bytes,
+            owner_id=effective_owner,
         )
         db.commit()
 

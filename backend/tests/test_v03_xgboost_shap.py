@@ -10,14 +10,19 @@ from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 import numpy as np
+from pydantic import SecretStr
 import pytest
 import shap
 import xgboost as xgb
 
+from app.api.auth import router as auth_router
 from app.api.bleaching_risk import router as bleaching_risk_router
 from app.config import Settings
+from app.db import Base, configure_db, get_engine
 from app.exceptions import AppError
 from app.schemas.common import ErrorDetail, ErrorEnvelope
+from app.services.auth import AuthRateLimiter
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 MODEL_DIR = REPO_ROOT / "models" / "v03" / "xgboost"
@@ -29,8 +34,11 @@ if str(REPO_ROOT) not in sys.path:
 
 
 def _build_standalone_app(settings: Settings) -> FastAPI:
+    configure_db(settings.database_url)
+    Base.metadata.create_all(bind=get_engine())
     app = FastAPI()
     app.state.settings = settings
+    app.state.auth_rate_limiter = AuthRateLimiter()
 
     @app.exception_handler(AppError)
     async def _app_err(request: Request, exc: AppError) -> JSONResponse:
@@ -48,6 +56,7 @@ def _build_standalone_app(settings: Settings) -> FastAPI:
             content=body.model_dump(mode="json", by_alias=True),
         )
 
+    app.include_router(auth_router, prefix="/api/v1")
     app.include_router(bleaching_risk_router, prefix="/api/v1")
     return app
 
@@ -166,8 +175,10 @@ def test_bleaching_risk_api_disabled_and_unavailable_return_503(tmp_path: Path) 
         xgboost_model_dir=MODEL_DIR,
         xgboost_artifact_dir=ARTIFACT_DIR,
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     with TestClient(_build_standalone_app(disabled_settings)) as client:
+        authenticate_client(client)
         r1 = client.get("/api/v1/research/bleaching-risk/evaluation")
         assert r1.status_code == 503
         assert r1.json()["error"]["code"] == "BLEACHING_RISK_DISABLED"
@@ -191,8 +202,10 @@ def test_bleaching_risk_api_disabled_and_unavailable_return_503(tmp_path: Path) 
         xgboost_model_dir=tmp_path / "missing_models",
         xgboost_artifact_dir=tmp_path / "missing_artifacts",
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     with TestClient(_build_standalone_app(missing_settings)) as client:
+        authenticate_client(client)
         r_unavail = client.get("/api/v1/research/bleaching-risk/evaluation")
         assert r_unavail.status_code == 503
         assert r_unavail.json()["error"]["code"] == "BLEACHING_RISK_UNAVAILABLE"
@@ -207,8 +220,10 @@ def test_bleaching_risk_api_evaluation_explain_and_plots(tmp_path: Path) -> None
         xgboost_model_dir=MODEL_DIR,
         xgboost_artifact_dir=ARTIFACT_DIR,
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     with TestClient(_build_standalone_app(settings)) as client:
+        authenticate_client(client)
         eval_resp = client.get("/api/v1/research/bleaching-risk/evaluation")
         assert eval_resp.status_code == 200, eval_resp.text
         body = eval_resp.json()

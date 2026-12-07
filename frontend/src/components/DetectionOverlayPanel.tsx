@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { ScanSearch } from 'lucide-react';
-import { buildApiUrl } from '../lib/api';
 import {
   detectUploadCoral,
   type DetectionBox,
   type DetectionResponse,
 } from '../lib/v03_detection_taxonomy';
 import type { RoiBox } from '../types/api';
+import { AuthorizedImage } from './AuthorizedImage';
 
 interface DetectionOverlayPanelProps {
   uploadId: string;
@@ -121,8 +121,8 @@ export function DetectionOverlayPanel({
       {result && (
         <div className="mt-3 space-y-3">
           <div className="relative inline-block max-w-full overflow-hidden rounded-lg border border-[#DCE5EB] bg-slate-900/5">
-            <img
-              src={buildApiUrl(previewUrl)}
+            <AuthorizedImage
+              src={previewUrl}
               alt="Coral detection base preview"
               className="block max-h-80 w-auto max-w-full object-contain"
               draggable={false}

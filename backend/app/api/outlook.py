@@ -4,12 +4,16 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends
 from fastapi.concurrency import run_in_threadpool
 
-from app.api.deps import get_app_settings
+from app.api.deps import get_app_settings, get_current_user
 from app.config import Settings
 from app.schemas.outlook import OutlookResponse
 from app.services.outlook import read_cached_outlook, refresh_outlook
 
-router = APIRouter(prefix="/outlook", tags=["outlook"])
+router = APIRouter(
+    prefix="/outlook",
+    tags=["outlook"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.get("", response_model=OutlookResponse)

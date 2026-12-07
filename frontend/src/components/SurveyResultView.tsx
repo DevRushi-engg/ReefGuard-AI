@@ -12,9 +12,10 @@ import {
   SlidersHorizontal,
   ScanSearch,
 } from 'lucide-react';
-import { ApiError, buildApiUrl, downloadSurveyReportPdf } from '../lib/api';
+import { ApiError, downloadSurveyReportPdf } from '../lib/api';
 import { formatNumber, formatUtcTimestamp } from '../lib/noaa';
 import type { SemanticClassStat, SurveyRecord } from '../types/api';
+import { AuthorizedImage } from './AuthorizedImage';
 import { ErrorAlert } from './ErrorAlert';
 import {
   AlertCodeBadge,
@@ -267,8 +268,8 @@ export function SurveyResultView({
 
           <div className="mt-4 grid grid-cols-2 gap-3">
             <figure className="rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2">
-              <img
-                src={buildApiUrl(survey.image.previewUrl)}
+              <AuthorizedImage
+                src={survey.image.previewUrl}
                 alt="Oriented uploaded reef image with EXIF stripped"
                 className="h-44 w-full rounded bg-white object-contain"
               />
@@ -277,8 +278,8 @@ export function SurveyResultView({
               </figcaption>
             </figure>
             <figure className="rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2">
-              <img
-                src={buildApiUrl(survey.image.cropUrl)}
+              <AuthorizedImage
+                src={survey.image.cropUrl}
                 alt="Confirmed hard-coral region of interest patch"
                 className="h-44 w-full rounded bg-white object-contain"
               />
@@ -459,8 +460,8 @@ export function SurveyResultView({
                   </div>
                   <div className="grid gap-2 sm:grid-cols-2">
                     <figure className="overflow-hidden rounded border border-[#DCE5EB] bg-white p-1.5">
-                      <img
-                        src={buildApiUrl(survey.image.previewUrl)}
+                      <AuthorizedImage
+                        src={survey.image.previewUrl}
                         alt="Original uploaded reef scene"
                         className="max-h-48 w-full object-contain"
                       />
@@ -470,14 +471,14 @@ export function SurveyResultView({
                     </figure>
                     <figure className="overflow-hidden rounded border border-[#DCE5EB] bg-white p-1.5">
                       <div className="relative">
-                        <img
-                          src={buildApiUrl(survey.image.previewUrl)}
+                        <AuthorizedImage
+                          src={survey.image.previewUrl}
                           alt="Original reef scene beneath segmentation overlay"
                           className="max-h-48 w-full object-contain"
                         />
                         {showSegOverlay && (
-                          <img
-                            src={buildApiUrl(seg.overlayUrl)}
+                          <AuthorizedImage
+                            src={seg.overlayUrl}
                             alt={
                               seg.method === 'sam2_prompt'
                                 ? 'Saved SAM2.1 prompt overlay'
@@ -673,8 +674,8 @@ export function SurveyResultView({
                 </p>
               )}
               {prep.previewUrl && (
-                <img
-                  src={buildApiUrl(prep.previewUrl)}
+                <AuthorizedImage
+                  src={prep.previewUrl}
                   alt="Saved OpenCV visual preprocessing preview"
                   className="max-h-40 rounded border border-[#DCE5EB] bg-white object-contain"
                 />

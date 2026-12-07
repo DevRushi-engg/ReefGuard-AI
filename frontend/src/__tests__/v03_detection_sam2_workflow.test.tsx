@@ -4,10 +4,12 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SurveyResultView } from '../components/SurveyResultView';
 import { AppProvider } from '../context/AppContext';
+import { AuthProvider } from '../context/AuthContext';
 import * as api from '../lib/api';
 import * as detTaxApi from '../lib/v03_detection_taxonomy';
 import * as visionV03Api from '../lib/v03_vision';
 import { NewSurveyPage } from '../pages/NewSurveyPage';
+import { TEST_RESEARCHER_SESSION } from '../test/authHelpers';
 import type { CapabilitiesResponse, HealthResponse, SurveyRecord } from '../types/api';
 
 vi.mock('../lib/api', async (importOriginal) => {
@@ -258,9 +260,11 @@ describe('Milestone M1 YOLO11 -> SAM2.1 -> Survey Workflow', () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <NewSurveyPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <NewSurveyPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -441,9 +445,11 @@ describe('Milestone M1 YOLO11 -> SAM2.1 -> Survey Workflow', () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <NewSurveyPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <NewSurveyPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 

@@ -1,8 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Crop, Maximize2 } from 'lucide-react';
-import { buildApiUrl } from '../lib/api';
 import { clampRoiBox, roiToPixelBox } from '../lib/roi';
 import type { RoiBox } from '../types/api';
+import { AuthorizedImage } from './AuthorizedImage';
 
 interface RoiCropEditorProps {
   previewUrl: string;
@@ -170,8 +170,6 @@ export function RoiCropEditor({
     }
   };
 
-  const resolvedUrl = buildApiUrl(previewUrl);
-
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -214,11 +212,11 @@ export function RoiCropEditor({
             onPointerCancel={endDrag}
             className="relative inline-block max-w-full select-none overflow-hidden rounded-lg border border-[#DCE5EB] bg-slate-900/5"
           >
-            <img
+            <AuthorizedImage
               ref={(el) => {
                 loadedImgRef.current = el;
               }}
-              src={resolvedUrl}
+              src={previewUrl}
               alt="Uploaded oriented coral reef preview for ROI selection"
               onLoad={() => setImgLoaded(true)}
               className="block max-h-[420px] w-auto max-w-full object-contain"
@@ -226,8 +224,8 @@ export function RoiCropEditor({
             />
 
             {showOverlay && overlayUrl && (
-              <img
-                src={buildApiUrl(overlayUrl)}
+              <AuthorizedImage
+                src={overlayUrl}
                 alt={overlayAlt}
                 className="pointer-events-none absolute inset-0 h-full w-full object-contain"
                 draggable={false}

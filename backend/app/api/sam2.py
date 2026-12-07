@@ -8,11 +8,16 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.orm import Session, joinedload
 
-from app.api.deps import get_app_settings, get_sam2_service
+from app.api.deps import (
+    ensure_owner_or_admin,
+    get_app_settings,
+    get_current_user,
+    get_sam2_service,
+)
 from app.config import Settings
 from app.db import get_db
 from app.exceptions import AppError
-from app.models import Upload
+from app.models import Upload, User
 from app.schemas.sam2 import Sam2SegmentRequest, Sam2SegmentResponse
 from app.services.sam2_segmentation import Sam2Service
 
@@ -26,6 +31,7 @@ async def segment_upload_sam2(
     db: Session = Depends(get_db),
     settings: Settings = Depends(get_app_settings),
     sam2: Sam2Service = Depends(get_sam2_service),
+    current_user: User = Depends(get_current_user),
 ) -> Sam2SegmentResponse:
     if not settings.enable_sam2_segmentation:
         raise AppError(
@@ -46,6 +52,11 @@ async def segment_upload_sam2(
             message="Referenced uploadId does not exist.",
             field="uploadId",
         )
+    ensure_owner_or_admin(
+        owner_id=upload.owner_id,
+        current_user=current_user,
+        detail="You do not have permission to segment this upload.",
+    )
 
     now_utc = dt.datetime.now(dt.timezone.utc)
     expires_at = upload.expires_at
@@ -59,4 +70,6 @@ async def segment_upload_sam2(
             field="uploadId",
         )
 
-    return await sam2.segment_upload(db, upload=upload, request_payload=payload)
+    return await sam2.segment_upload(
+        db, upload=upload, request_payload=payload, owner_id=upload.owner_id
+    )

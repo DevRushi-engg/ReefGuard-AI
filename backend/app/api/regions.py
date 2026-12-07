@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, Query
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
 
-from app.api.deps import get_app_settings
+from app.api.deps import get_app_settings, get_current_user
 from app.config import Settings
 from app.db import get_db
 from app.schemas.climate import ClimateResult, RegionListResponse
@@ -17,7 +17,11 @@ from app.services.climate import (
     refresh_region_climate,
 )
 
-router = APIRouter(prefix="/regions", tags=["regions"])
+router = APIRouter(
+    prefix="/regions",
+    tags=["regions"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.get("", response_model=RegionListResponse)

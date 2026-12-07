@@ -9,6 +9,7 @@ import uuid
 from fastapi.testclient import TestClient
 import numpy as np
 from PIL import Image
+from pydantic import SecretStr
 import pytest
 import torch
 from transformers import AutoImageProcessor, AutoModelForImageClassification
@@ -20,6 +21,7 @@ from app.schemas.climate import ClimateResult, ClimateRow
 from app.schemas.surveys import HealthResult, ImageOrigin, RoiBox
 from app.services.copernicus import CopernicusService
 from app.services.evidence import RULE_VERSION, evaluate_evidence
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HF_CACHE = REPO_ROOT / "models" / "hf-cache"
@@ -126,6 +128,7 @@ def test_vit_eager_vs_sdpa_parity_and_distinct_class_attribution(tmp_path: Path)
         enable_sam2_segmentation=False,
         enable_species_taxonomy=False,
         enable_vit_xai=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     settings.export_hf_env()
 
@@ -200,12 +203,14 @@ def test_survey_end_to_end_with_preprocessing_xai_taxonomy_and_pdf(tmp_path: Pat
         enable_species_taxonomy=True,
         taxonomy_weights_path=REAL_TAX_WEIGHTS,
         enable_vit_xai=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("bleached.png", D1_BLEACHED.read_bytes(), "image/png")},
@@ -296,6 +301,7 @@ def test_enable_xai_when_disabled_returns_503(tmp_path: Path) -> None:
         model_offline=True,
         skip_model_load=True,
         enable_vit_xai=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -305,6 +311,7 @@ def test_enable_xai_when_disabled_returns_503(tmp_path: Path) -> None:
         app.state.vision._model = object()
         app.state.vision._processor = object()
         with TestClient(app) as client:
+            authenticate_client(client)
             buf = BytesIO()
             Image.new("RGB", (128, 128), (100, 120, 130)).save(buf, format="PNG")
             up = client.post(

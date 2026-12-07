@@ -4,6 +4,7 @@ from __future__ import annotations
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import FileResponse
 
+from app.api.deps import get_current_user
 from app.config import Settings, get_settings
 from app.exceptions import AppError
 from app.schemas.bleaching_risk import (
@@ -16,7 +17,11 @@ from app.services.bleaching_risk import (
     get_cached_bleaching_risk_service,
 )
 
-router = APIRouter(prefix="/research/bleaching-risk", tags=["bleaching-risk"])
+router = APIRouter(
+    prefix="/research/bleaching-risk",
+    tags=["bleaching-risk"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 def _resolve_settings(request: Request) -> Settings:

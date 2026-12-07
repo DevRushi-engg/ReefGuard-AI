@@ -13,6 +13,7 @@ import uuid
 from fastapi.testclient import TestClient
 import numpy as np
 from PIL import Image
+from pydantic import SecretStr
 import pytest
 from safetensors.torch import save_file
 import torch
@@ -30,6 +31,7 @@ from app.services.coral_detection import (
     load_saved_detection_metadata,
 )
 from app.services.taxonomy import TaxonomyService
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HF_CACHE = REPO_ROOT / "models" / "hf-cache"
@@ -100,12 +102,14 @@ def test_disabled_detection_and_taxonomy_return_503(tmp_path: Path) -> None:
         skip_model_load=True,
         enable_coral_detection=False,
         enable_species_taxonomy=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = _mount_m4_app(settings)
         with TestClient(app) as client:
+            authenticate_client(client)
             r_det = client.post(f"/api/v1/uploads/{uuid.uuid4()}/detect", json={})
             assert r_det.status_code == 503
             assert r_det.json()["error"]["code"] == "DETECTION_UNAVAILABLE"
@@ -242,12 +246,14 @@ def test_enabled_but_unready_services_surface_specific_503_error_code(tmp_path: 
         skip_model_load=True,
         enable_coral_detection=True,
         enable_species_taxonomy=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = _mount_m4_app(settings)
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("c.png", _make_png_bytes(), "image/png")},
@@ -283,6 +289,7 @@ def test_taxonomy_confirmation_guard_thresholding_and_expiry(tmp_path: Path) -> 
         skip_model_load=False,
         enable_species_taxonomy=True,
         taxonomy_weights_path=weights_path,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     # Only skip vision/segformer heavy HF loads while keeping taxonomy real
     configure_db(db_url)
@@ -296,6 +303,7 @@ def test_taxonomy_confirmation_guard_thresholding_and_expiry(tmp_path: Path) -> 
         app.state.taxonomy = tax
 
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("reef.png", _make_png_bytes(240, 200), "image/png")},
@@ -375,6 +383,7 @@ def test_detection_with_mock_onnx_session_and_shared_lane(
         skip_model_load=False,
         enable_coral_detection=True,
         detector_weights_path=fake_onnx,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -412,6 +421,7 @@ def test_detection_with_mock_onnx_session_and_shared_lane(
         app.state.coral_detector = det
 
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("c.png", _make_png_bytes(320, 240), "image/png")},
@@ -478,6 +488,7 @@ def test_real_exported_yolo_onnx_inference_smoke(tmp_path: Path) -> None:
         skip_model_load=False,
         enable_coral_detection=True,
         detector_weights_path=REAL_YOLO_ONNX,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -490,6 +501,7 @@ def test_real_exported_yolo_onnx_inference_smoke(tmp_path: Path) -> None:
         app.state.coral_detector = det
 
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("site23.png", CORALSCAPES_IMG.read_bytes(), "image/png")},
@@ -527,6 +539,7 @@ def test_real_trained_taxonomy_inference_on_demo_scene(tmp_path: Path) -> None:
         skip_model_load=False,
         enable_species_taxonomy=True,
         taxonomy_weights_path=REAL_TAX_WEIGHTS,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -539,6 +552,7 @@ def test_real_trained_taxonomy_inference_on_demo_scene(tmp_path: Path) -> None:
         app.state.taxonomy = tax
 
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("site23.png", CORALSCAPES_IMG.read_bytes(), "image/png")},
@@ -652,6 +666,7 @@ def test_detect_and_sam2_preprocess_id_validation_and_provenance(
         enable_coral_detection=True,
         enable_sam2_segmentation=True,
         detector_weights_path=fake_onnx,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -699,6 +714,7 @@ def test_detect_and_sam2_preprocess_id_validation_and_provenance(
         monkeypatch.setattr(sam2, "_infer_prompt_sync", _fake_sam2_infer)
 
         with TestClient(app) as client:
+            authenticate_client(client)
             up1 = client.post(
                 "/api/v1/uploads",
                 files={"image": ("reef1.png", _make_png_bytes(320, 240), "image/png")},
@@ -860,6 +876,7 @@ def test_survey_selected_detection_box_validation_persistence_pdf_and_hash_parit
         enable_sam2_segmentation=True,
         enable_report_export=True,
         detector_weights_path=fake_onnx,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -933,6 +950,7 @@ def test_survey_selected_detection_box_validation_persistence_pdf_and_hash_parit
         monkeypatch.setattr(vision, "predict", _stub_predict)
 
         with TestClient(app) as client:
+            authenticate_client(client)
             up = client.post(
                 "/api/v1/uploads",
                 files={"image": ("coral_wide.png", _make_png_bytes(640, 480), "image/png")},
@@ -1066,12 +1084,14 @@ def test_full_app_detection_disabled_returns_503_detection_unavailable(tmp_path:
         model_offline=True,
         skip_model_load=True,
         enable_coral_detection=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             caps = client.get("/api/v1/capabilities").json()["capabilities"]
             assert caps["coral_detection"]["status"] == "disabled"
             assert caps["coral_detection"]["liveIntegrated"] is False

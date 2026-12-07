@@ -360,6 +360,7 @@ class CoralDetectorService:
         *,
         upload: Upload,
         request_payload: DetectionRequest | None = None,
+        owner_id: uuid.UUID | None = None,
     ) -> DetectionResponse:
         if not self._settings.enable_coral_detection:
             raise AppError(
@@ -418,6 +419,7 @@ class CoralDetectorService:
             relative_path=f"det/{det_id}_overlay.png",
             content_type="image/png",
             data=overlay_bytes,
+            owner_id=owner_id if owner_id is not None else upload.owner_id,
         )
         db.commit()
 

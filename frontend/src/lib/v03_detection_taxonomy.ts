@@ -1,4 +1,4 @@
-import { buildApiUrl, parseApiError } from './api';
+import { authFetch, buildApiUrl, parseApiError } from './api';
 import type { RoiBox } from '../types/api';
 
 export interface DetectionRequestPayload {
@@ -56,7 +56,7 @@ export interface TaxonomyResponse {
 }
 
 async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-  const res = await fetch(buildApiUrl(path), init);
+  const res = await authFetch(buildApiUrl(path), init);
   if (!res.ok) {
     throw await parseApiError(res);
   }

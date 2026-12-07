@@ -59,12 +59,14 @@ def create_artifact_record(
     content_type: str,
     data: bytes,
     artifact_id: uuid.UUID | None = None,
+    owner_id: uuid.UUID | None = None,
 ) -> Artifact:
     target = resolve_artifact_path(data_dir, relative_path)
     atomic_write_bytes(target, data)
     digest = hashlib.sha256(data).hexdigest()
     artifact = Artifact(
         id=artifact_id or uuid.uuid4(),
+        owner_id=owner_id,
         kind=kind,
         relative_path=relative_path,
         content_type=content_type,

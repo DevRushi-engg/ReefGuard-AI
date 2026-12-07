@@ -14,16 +14,20 @@ from fastapi.responses import JSONResponse
 from fastapi.testclient import TestClient
 import numpy as np
 import pandas as pd
+from pydantic import SecretStr
 import pytest
 import requests
 import xgboost as xgb
 
+from app.api.auth import router as auth_router
 from app.api.bleaching_risk import router as bleaching_risk_router
 from app.api.bleaching_risk_noaa import router as bleaching_risk_noaa_router
 from app.config import Settings
+from app.db import Base, configure_db, get_engine
 from app.exceptions import AppError
 from app.schemas.bleaching_risk_noaa import NoaaBleachingAssessRequest
 from app.schemas.common import ErrorDetail, ErrorEnvelope
+from app.services.auth import AuthRateLimiter
 from app.services.bleaching_risk_operational import (
     GridFetcherFn,
     OperationalBleachingRiskService,
@@ -35,6 +39,7 @@ from app.services.noaa_crw_features import (
     features_dict_to_vector,
     snap_to_crw_grid,
 )
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 NOAA_MODEL_DIR = REPO_ROOT / "models" / "v03" / "xgboost_noaa_crw"
@@ -63,8 +68,11 @@ def _build_standalone_noaa_app(
     grid_fetcher: GridFetcherFn | None = None,
     include_cortad: bool = False,
 ) -> FastAPI:
+    configure_db(settings.database_url)
+    Base.metadata.create_all(bind=get_engine())
     app = FastAPI()
     app.state.settings = settings
+    app.state.auth_rate_limiter = AuthRateLimiter()
     app.state.bleaching_risk_noaa = OperationalBleachingRiskService(
         settings,
         grid_fetcher=grid_fetcher,
@@ -86,6 +94,7 @@ def _build_standalone_noaa_app(
             content=body.model_dump(mode="json", by_alias=True),
         )
 
+    app.include_router(auth_router, prefix="/api/v1")
     app.include_router(bleaching_risk_noaa_router, prefix="/api/v1")
     if include_cortad:
         app.include_router(bleaching_risk_router, prefix="/api/v1")
@@ -105,6 +114,7 @@ def _make_settings(tmp_path: Path, **overrides) -> Settings:
         "xgboost_model_dir": CORTAD_MODEL_DIR,
         "xgboost_artifact_dir": CORTAD_ARTIFACT_DIR,
         "skip_model_load": True,
+        "jwt_secret": SecretStr(TEST_JWT_SECRET),
     }
     defaults.update(overrides)
     return Settings(**defaults)
@@ -195,6 +205,7 @@ def test_shared_feature_parity_and_shap_additivity_all_10_series(tmp_path: Path)
     app = _build_standalone_noaa_app(settings, grid_fetcher=_mock_grid_fetcher)
 
     with TestClient(app) as client:
+        authenticate_client(client)
         for item in series_list:
             expected_feats: dict[str, float] = item["expected_features"]
             daily_df = pd.DataFrame(item["daily_series"])
@@ -452,6 +463,7 @@ def test_error_envelope_422_gates(tmp_path: Path) -> None:
     app = _build_standalone_noaa_app(settings, grid_fetcher=_dummy_fetcher)
 
     with TestClient(app) as client:
+        authenticate_client(client)
         # 422 INVALID_COORDINATES (lat 95, lon 200)
         r_coords = client.post(
             "/api/v1/bleaching-risk/noaa/assess",
@@ -497,6 +509,7 @@ def test_error_envelope_422_gates(tmp_path: Path) -> None:
 
     app_land = _build_standalone_noaa_app(settings, grid_fetcher=_land_pixel_fetcher)
     with TestClient(app_land) as client:
+        authenticate_client(client)
         r_land = client.post(
             "/api/v1/bleaching-risk/noaa/assess",
             json={
@@ -517,6 +530,7 @@ def test_error_envelope_422_gates(tmp_path: Path) -> None:
 
     app_short = _build_standalone_noaa_app(settings, grid_fetcher=_short_history_fetcher)
     with TestClient(app_short) as client:
+        authenticate_client(client)
         r_short = client.post(
             "/api/v1/bleaching-risk/noaa/assess",
             json={
@@ -535,6 +549,7 @@ def test_error_envelope_503_disabled_corrupted_sha_and_erddap_unavailable(
     # 503 BLEACHING_RISK_NOAA_DISABLED
     disabled_settings = _make_settings(tmp_path, enable_noaa_bleaching_risk=False)
     with TestClient(_build_standalone_noaa_app(disabled_settings)) as client:
+        authenticate_client(client)
         r_info = client.get("/api/v1/bleaching-risk/noaa/model-info")
         assert r_info.status_code == 503
         assert r_info.json()["error"]["code"] == "BLEACHING_RISK_NOAA_DISABLED"
@@ -552,6 +567,7 @@ def test_error_envelope_503_disabled_corrupted_sha_and_erddap_unavailable(
     (bad_model_dir / "model.ubj").write_bytes(b"corrupted-ubj-bytes")
     corrupt_settings = _make_settings(tmp_path, xgboost_noaa_model_dir=bad_model_dir)
     with TestClient(_build_standalone_noaa_app(corrupt_settings)) as client:
+        authenticate_client(client)
         r_bad_info = client.get("/api/v1/bleaching-risk/noaa/model-info")
         assert r_bad_info.status_code == 503
         assert r_bad_info.json()["error"]["code"] == "BLEACHING_RISK_NOAA_UNAVAILABLE"
@@ -572,6 +588,7 @@ def test_error_envelope_503_disabled_corrupted_sha_and_erddap_unavailable(
         tmp_path, noaa_erddap_cache_dir=tmp_path / "empty_erddap_cache"
     )
     with TestClient(_build_standalone_noaa_app(net_settings, grid_fetcher=None)) as client:
+        authenticate_client(client)
         r_net = client.post(
             "/api/v1/bleaching-risk/noaa/assess",
             json={
@@ -617,6 +634,7 @@ def test_model_info_cache_roundtrip_and_cortad_preservation(
     app = _build_standalone_noaa_app(settings, grid_fetcher=None, include_cortad=True)
 
     with TestClient(app) as client:
+        authenticate_client(client)
         # 1. GET /api/v1/bleaching-risk/noaa/model-info
         info_resp = client.get("/api/v1/bleaching-risk/noaa/model-info")
         assert info_resp.status_code == 200, info_resp.text

@@ -123,6 +123,7 @@ def save_validated_upload(
     *,
     db: Session,
     settings: Settings,
+    owner_id: uuid.UUID,
 ) -> Upload:
     original_sha256 = hashlib.sha256(raw_bytes).hexdigest()
     oriented, png_bytes = decode_and_strip_image(
@@ -144,11 +145,13 @@ def save_validated_upload(
         content_type="image/png",
         data=png_bytes,
         artifact_id=artifact_id,
+        owner_id=owner_id,
     )
     db.flush()
 
     upload = Upload(
         id=upload_id,
+        owner_id=owner_id,
         artifact_id=artifact.id,
         original_sha256=original_sha256,
         width=oriented.width,
@@ -189,6 +192,7 @@ def create_crop_artifact_from_upload(
     roi: RoiBox,
     survey_id: uuid.UUID,
     data_dir: Path,
+    owner_id: uuid.UUID | None = None,
 ) -> tuple[Artifact, Image.Image]:
     if upload.artifact is None:
         raise AppError(
@@ -222,5 +226,6 @@ def create_crop_artifact_from_upload(
         relative_path=f"crops/{survey_id}.png",
         content_type="image/png",
         data=crop_bytes,
+        owner_id=owner_id if owner_id is not None else upload.owner_id,
     )
     return crop_artifact, cropped

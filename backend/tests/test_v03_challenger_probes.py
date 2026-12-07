@@ -15,6 +15,7 @@ from alembic.config import Config
 from fastapi.testclient import TestClient
 import numpy as np
 from PIL import Image
+from pydantic import SecretStr
 import pytest
 import shap
 import xgboost as xgb
@@ -38,6 +39,7 @@ from app.services.coral_detection import CoralDetectorService  # noqa: E402
 from app.services.evidence import RULE_VERSION  # noqa: E402
 from app.services.storage import resolve_artifact_path  # noqa: E402
 from app.services.vision import InferenceOutput  # noqa: E402
+from tests.conftest import TEST_JWT_SECRET, authenticate_client  # noqa: E402
 from experiments.v03.lstm_sst import (  # noqa: E402
     HORIZONS,
     LOOKBACK_DAYS,
@@ -99,6 +101,7 @@ def test_preprocessing_and_sam2_boundary_cross_upload_and_sha_invariance(
         enable_preprocessing=True,
         enable_species_taxonomy=False,
         enable_vit_xai=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -133,6 +136,7 @@ def test_preprocessing_and_sam2_boundary_cross_upload_and_sha_invariance(
         monkeypatch.setattr(vision, "predict", _stub_predict)
 
         with TestClient(app) as client:
+            authenticate_client(client)
             raw_bytes = D1_HEALTHY.read_bytes()
             expected_raw_sha = hashlib.sha256(raw_bytes).hexdigest()
 
@@ -394,6 +398,7 @@ def test_lstm_calendar_gap_5_days_differential_and_endpoint_rejection(
 
     app = create_app(settings_override=settings, load_model_on_startup=False)
     with TestClient(app) as client:
+        authenticate_client(client)
         # Gap=5 days -> insufficient_history with validConsecutiveDays == 20 (no shift/extrapolation)
         r_gap = client.get("/api/v1/regions/lakshadweep/forecast")
         assert r_gap.status_code == 200
@@ -437,6 +442,7 @@ def test_xgboost_shap_boundary_differential_and_invalid_shapes(tmp_path: Path) -
         enable_bleaching_risk_model=True,
         xgboost_model_dir=REAL_XGB_DIR,
         xgboost_artifact_dir=REAL_XGB_ART_DIR,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -495,6 +501,7 @@ def test_xgboost_shap_boundary_differential_and_invalid_shapes(tmp_path: Path) -
 
         app = create_app(settings_override=settings, load_model_on_startup=False)
         with TestClient(app) as client:
+            authenticate_client(client)
             for raw in (
                 b"{}",
                 b'{"features":{"Depth_m":NaN}}',
@@ -613,6 +620,7 @@ def test_taxonomy_refuses_unconfirmed_and_flags_low_confidence_and_vit_xai_disti
         skip_model_load=True,
         enable_vit_xai=False,
         enable_species_taxonomy=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_off)
     Base.metadata.create_all(bind=get_engine())
@@ -630,6 +638,7 @@ def test_taxonomy_refuses_unconfirmed_and_flags_low_confidence_and_vit_xai_disti
         assert exc_xai.value.code == "VIT_XAI_DISABLED"
 
         with TestClient(app_off) as c_off:
+            authenticate_client(c_off)
             up = c_off.post("/api/v1/uploads", files={"image": ("c.png", _make_png_bytes(160, 160), "image/png")}).json()
             r_tax_503 = c_off.post(
                 f"/api/v1/uploads/{up['uploadId']}/classify-taxonomy",
@@ -654,12 +663,14 @@ def test_taxonomy_refuses_unconfirmed_and_flags_low_confidence_and_vit_xai_disti
         enable_species_taxonomy=True,
         taxonomy_weights_path=REAL_TAX_WEIGHTS,
         enable_vit_xai=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_on)
     Base.metadata.create_all(bind=get_engine())
     try:
         app_on = create_app(settings_override=s_on, load_model_on_startup=True)
         with TestClient(app_on) as client:
+            authenticate_client(client)
             # Uniform noise seed=0 produces < 0.55 confidence -> reviewRequired=True / "Unresolved / low confidence"
             noise_arr = np.random.default_rng(0).integers(0, 256, (224, 224, 3), dtype=np.uint8)
             noise_buf = BytesIO()
@@ -876,10 +887,19 @@ def test_alembic_0002_full_v021_survey_get_and_pdf_preserve_evidence_v2(
         hf_home=HF_CACHE,
         model_offline=True,
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
+        initial_admin_email="admin@example.org",
+        initial_admin_password=SecretStr("AdminPass123!"),
     )
     try:
         app = create_app(settings_override=settings, load_model_on_startup=False)
         with TestClient(app) as client:
+            authenticate_client(
+                client,
+                email="admin@example.org",
+                password="AdminPass123!",
+                role="administrator",
+            )
             r_get = client.get(f"/api/v1/surveys/{survey_id}")
             assert r_get.status_code == 200, r_get.text
             rec = r_get.json()

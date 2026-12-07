@@ -1,12 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Crosshair, Eye, EyeOff, Trash2, Undo2 } from 'lucide-react';
-import { buildApiUrl } from '../lib/api';
 import {
   segmentUploadSam2,
   type Sam2Point,
   type Sam2SegmentResponse,
 } from '../lib/v03_vision';
 import type { RoiBox } from '../types/api';
+import { AuthorizedImage } from './AuthorizedImage';
 
 interface Sam2PromptPanelProps {
   uploadId: string;
@@ -222,16 +222,16 @@ export function Sam2PromptPanel({
           }}
           className="relative inline-block max-w-full cursor-crosshair overflow-hidden rounded-lg border border-[#DCE5EB] bg-slate-900/5"
         >
-          <img
+          <AuthorizedImage
             ref={imgRef}
-            src={buildApiUrl(previewUrl)}
+            src={previewUrl}
             alt="SAM2 prompt canvas"
             className="block max-h-80 w-auto max-w-full object-contain"
             draggable={false}
           />
           {result && showOverlay && (
-            <img
-              src={buildApiUrl(result.overlayUrl)}
+            <AuthorizedImage
+              src={result.overlayUrl}
               alt="SAM2 binary foreground mask overlay"
               className="pointer-events-none absolute inset-0 h-full w-full object-contain"
               draggable={false}

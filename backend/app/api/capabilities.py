@@ -8,6 +8,7 @@ from app.api.deps import (
     get_app_settings,
     get_copernicus_service,
     get_coral_detector_service,
+    get_current_user,
     get_sam2_service,
     get_segmentation_service,
     get_taxonomy_service,
@@ -21,7 +22,10 @@ from app.services.copernicus import CopernicusService
 from app.services.segmentation import SegmentationService
 from app.services.vision import VisionClassifier
 
-router = APIRouter(tags=["capabilities"])
+router = APIRouter(
+    tags=["capabilities"],
+    dependencies=[Depends(get_current_user)],
+)
 
 
 @router.get("/capabilities", response_model=CapabilitiesResponse)

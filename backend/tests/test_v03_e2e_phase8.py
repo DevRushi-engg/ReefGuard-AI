@@ -16,6 +16,7 @@ from fastapi.testclient import TestClient
 import numpy as np
 import pandas as pd
 from PIL import Image
+from pydantic import SecretStr
 import pytest
 import shap
 from safetensors.torch import load_file as safetensors_load_file
@@ -35,6 +36,7 @@ from app.main import create_app  # noqa: E402
 from app.services.climate import ALLOWLISTED_STATIONS, parse_noaa_station_text  # noqa: E402
 from app.services.evidence import RULE_VERSION  # noqa: E402
 from app.services.sst_forecast import SstLstmNet as ServiceSstLstmNet  # noqa: E402
+from tests.conftest import TEST_JWT_SECRET, authenticate_client  # noqa: E402
 from experiments.v03.lstm_sst import (  # noqa: E402
     LOOKBACK_DAYS,
     STATION_IDS,
@@ -185,12 +187,14 @@ def test_phase8_capability_isolation_and_error_envelopes(tmp_path: Path) -> None
         enable_species_taxonomy=False,
         enable_vit_xai=False,
         enable_copernicus=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             health = client.get("/api/v1/health")
             assert health.status_code == 200
             h_body = health.json()
@@ -439,11 +443,20 @@ def test_phase8_alembic_0002_v021_backward_compat_and_pdf(
         hf_home=HF_CACHE,
         model_offline=True,
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
+        initial_admin_email="admin@example.org",
+        initial_admin_password=SecretStr("AdminPass123!"),
     )
     configure_db(db_url)
     try:
         app = create_app(settings_override=settings, load_model_on_startup=False)
         with TestClient(app) as client:
+            authenticate_client(
+                client,
+                email="admin@example.org",
+                password="AdminPass123!",
+                role="administrator",
+            )
             r_get = client.get(f"/api/v1/surveys/{survey_id}")
             assert r_get.status_code == 200, r_get.text
             rec = r_get.json()
@@ -500,12 +513,14 @@ def test_phase8_full_offline_e2e_workflow(tmp_path: Path) -> None:
         enable_species_taxonomy=True,
         enable_vit_xai=True,
         enable_copernicus=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             _seed_noaa_region_from_raw(client, db_path, NOAA_RAW_LAKSHADWEEP, "lakshadweep", tail_rows=120)
             _seed_noaa_region_from_raw(client, db_path, NOAA_RAW_LAKSHADWEEP, "gulf_of_kutch", tail_rows=30)
 

@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { SurveyResultView } from '../components/SurveyResultView';
 import { AppProvider } from '../context/AppContext';
+import { AuthProvider } from '../context/AuthContext';
 import * as api from '../lib/api';
 import * as bleachingApi from '../lib/v03_bleaching';
 import * as forecastApi from '../lib/v03_forecast';
@@ -12,6 +13,7 @@ import { AboutPage } from '../pages/AboutPage';
 import { ClimatePage } from '../pages/ClimatePage';
 import { NewSurveyPage } from '../pages/NewSurveyPage';
 import { ResearchPage } from '../pages/ResearchPage';
+import { TEST_RESEARCHER_SESSION } from '../test/authHelpers';
 import type { CapabilitiesResponse, HealthResponse, SurveyRecord } from '../types/api';
 
 vi.mock('../lib/api', async (importOriginal) => {
@@ -259,9 +261,11 @@ describe('v0.3 Phase 8 Frontend Integration Suite', () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <NewSurveyPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <NewSurveyPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -343,9 +347,11 @@ describe('v0.3 Phase 8 Frontend Integration Suite', () => {
 
     render(
       <MemoryRouter>
-        <AppProvider>
-          <ClimatePage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <ClimatePage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -503,9 +509,11 @@ describe('v0.3 Phase 8 Frontend Integration Suite', () => {
     const user = userEvent.setup();
     render(
       <MemoryRouter>
-        <AppProvider>
-          <ResearchPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <ResearchPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -525,9 +533,11 @@ describe('v0.3 Phase 8 Frontend Integration Suite', () => {
   it('AboutPage renders Live Module Capabilities & 7-Category Registry and AGPL-3.0 disclosures', async () => {
     render(
       <MemoryRouter>
-        <AppProvider>
-          <AboutPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <AboutPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 

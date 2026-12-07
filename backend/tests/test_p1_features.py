@@ -9,6 +9,7 @@ import uuid
 
 from fastapi.testclient import TestClient
 from PIL import Image
+from pydantic import SecretStr
 import pytest
 
 from app.config import Settings
@@ -17,6 +18,7 @@ from app.main import create_app
 from app.models import Region
 from app.services.climate import ingest_noaa_raw_bytes
 from app.services.outlook import OUTLOOK_IMAGE_URL, OUTLOOK_PAGE_URL
+from tests.conftest import TEST_JWT_SECRET, authenticate_client
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HF_CACHE = REPO_ROOT / "models" / "hf-cache"
@@ -70,6 +72,7 @@ def test_s11_segmentation_and_s12_pdf_export_end_to_end(tmp_path: Path) -> None:
         enable_segmentation=True,
         segmentation_max_dim=1024,
         enable_report_export=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
@@ -77,6 +80,7 @@ def test_s11_segmentation_and_s12_pdf_export_end_to_end(tmp_path: Path) -> None:
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             health = client.get("/api/v1/health").json()
             assert health["status"] == "ok"
             assert health["model"]["status"] == "ready"

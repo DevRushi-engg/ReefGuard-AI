@@ -2,7 +2,9 @@ import { render, screen, waitFor } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { AppProvider } from '../context/AppContext';
+import { AuthProvider } from '../context/AuthContext';
 import * as api from '../lib/api';
+import { TEST_RESEARCHER_SESSION } from '../test/authHelpers';
 import { OverviewPage } from './OverviewPage';
 
 vi.mock('../components/LeafletStationMap', () => ({
@@ -92,9 +94,11 @@ describe('OverviewPage empty and populated states', () => {
 
     render(
       <MemoryRouter>
-        <AppProvider>
-          <OverviewPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <OverviewPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 
@@ -154,9 +158,11 @@ describe('OverviewPage empty and populated states', () => {
 
     render(
       <MemoryRouter>
-        <AppProvider>
-          <OverviewPage />
-        </AppProvider>
+        <AuthProvider initialSession={TEST_RESEARCHER_SESSION}>
+          <AppProvider>
+            <OverviewPage />
+          </AppProvider>
+        </AuthProvider>
       </MemoryRouter>,
     );
 

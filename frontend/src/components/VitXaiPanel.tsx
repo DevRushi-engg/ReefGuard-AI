@@ -1,6 +1,6 @@
 import { Eye, Info } from 'lucide-react';
-import { buildApiUrl } from '../lib/api';
 import type { VitXaiMetadata } from '../types/api';
+import { AuthorizedImage } from './AuthorizedImage';
 
 interface VitXaiPanelProps {
   xai: VitXaiMetadata;
@@ -27,8 +27,8 @@ export function VitXaiPanel({ xai, cropUrl }: VitXaiPanelProps) {
 
       <div className="grid gap-2 sm:grid-cols-2">
         <figure className="overflow-hidden rounded border border-[#DCE5EB] bg-white p-1.5">
-          <img
-            src={buildApiUrl(cropUrl)}
+          <AuthorizedImage
+            src={cropUrl}
             alt="Original cropped hard-coral ROI passed to ViT"
             className="max-h-48 w-full object-contain"
           />
@@ -37,8 +37,8 @@ export function VitXaiPanel({ xai, cropUrl }: VitXaiPanelProps) {
           </figcaption>
         </figure>
         <figure className="overflow-hidden rounded border border-[#DCE5EB] bg-white p-1.5">
-          <img
-            src={buildApiUrl(xai.heatmapUrl)}
+          <AuthorizedImage
+            src={xai.heatmapUrl}
             alt={`ViT gradient-weighted attention rollout heatmap for target ${xai.targetClass}`}
             className="max-h-48 w-full object-contain"
           />

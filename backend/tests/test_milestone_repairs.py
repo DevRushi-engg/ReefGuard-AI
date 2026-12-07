@@ -36,6 +36,7 @@ from app.schemas.surveys import (
 from app.services.climate import ingest_noaa_raw_bytes
 from app.services.pdf_report import generate_survey_pdf
 from app.services.vision import EXPECTED_ID2LABEL, InferenceOutput, VisionClassifier
+from tests.conftest import authenticate_client, create_test_user
 
 
 def _make_png_bytes(width: int = 128, height: int = 128) -> bytes:
@@ -173,6 +174,7 @@ def test_saved_survey_climate_fetched_at_and_delayed_are_immutable(
     monkeypatch.setattr(vision, "predict", _stub_predict)
 
     with TestClient(app) as client:
+        authenticate_client(client)
         up = client.post(
             "/api/v1/uploads",
             files={"image": ("patch.png", _make_png_bytes(), "image/png")},
@@ -251,11 +253,16 @@ def test_ensure_model_version_row_does_not_commit_prematurely_and_handles_race(
     vision._model = object()
     vision._processor = object()
 
+    with get_session_factory()() as db:
+        owner = create_test_user(db)
+        owner_id = owner.id
+
     art_id = uuid.uuid4()
     with get_session_factory()() as db:
         db.add(
             Artifact(
                 id=art_id,
+                owner_id=owner_id,
                 kind="survey_crop",
                 relative_path=f"crops/{art_id}.png",
                 content_type="image/png",
@@ -295,6 +302,7 @@ def test_ensure_model_version_row_does_not_commit_prematurely_and_handles_race(
         db.add(
             Artifact(
                 id=art2_id,
+                owner_id=owner_id,
                 kind="survey_crop",
                 relative_path=f"crops/{art2_id}.png",
                 content_type="image/png",

@@ -7,11 +7,14 @@ import uuid
 
 from fastapi.testclient import TestClient
 import psycopg
+from pydantic import SecretStr
 import pytest
 
 from app.config import Settings
-from app.db import Base, configure_db, get_engine
+from app.db import Base, configure_db, get_engine, get_session_factory
 from app.main import create_app
+from app.models import User
+from tests.conftest import TEST_JWT_SECRET, authenticate_client, create_test_user
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 HF_CACHE = REPO_ROOT / "models" / "hf-cache"
@@ -54,12 +57,14 @@ def test_capabilities_matrix_gate_enforcement_and_graceful_skip_load(tmp_path: P
         taxonomy_weights_path=tmp_path / "missing_tax.safetensors",
         model_offline=True,
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings_skip, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             health = client.get("/api/v1/health").json()
             caps = client.get("/api/v1/capabilities").json()["capabilities"]
             assert health["status"] == "degraded"  # vision is unavailable under skip_model_load
@@ -97,12 +102,14 @@ def test_capabilities_matrix_with_real_v03_artifacts_and_mounted_routes(tmp_path
         hf_home=HF_CACHE,
         model_offline=True,
         skip_model_load=False,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(db_url)
     Base.metadata.create_all(bind=get_engine())
     try:
         app = create_app(settings_override=settings, load_model_on_startup=True)
         with TestClient(app) as client:
+            authenticate_client(client)
             health = client.get("/api/v1/health").json()
             caps = client.get("/api/v1/capabilities").json()["capabilities"]
             assert health["status"] == "ok"
@@ -175,11 +182,19 @@ def test_postgres16_0002_schema_and_existing_v02_surveys_readable() -> None:
         hf_home=HF_CACHE,
         model_offline=True,
         skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
     )
     configure_db(sa_url)
+    temp_email = f"pg16-check-{uuid.uuid4().hex[:10]}@example.org"
     try:
         app = create_app(settings_override=settings, load_model_on_startup=False)
         with TestClient(app) as client:
+            authenticate_client(
+                client,
+                email=temp_email,
+                password="PgCheckPassword123!",
+                role="administrator",
+            )
             r = client.get("/api/v1/surveys?limit=5")
             assert r.status_code == 200
             body = r.json()
@@ -189,4 +204,14 @@ def test_postgres16_0002_schema_and_existing_v02_surveys_readable() -> None:
                 assert "xai" in item
                 assert "taxonomy" in item
     finally:
+        try:
+            with get_session_factory()() as db:
+                from sqlalchemy import select
+
+                u = db.scalar(select(User).where(User.email == temp_email))
+                if u is not None:
+                    db.delete(u)
+                    db.commit()
+        except Exception:
+            pass
         get_engine().dispose()

@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { AlertTriangle, BarChart3, FlaskConical, Play, ShieldAlert } from 'lucide-react';
-import { buildApiUrl } from '../lib/api';
 import {
   explainBleachingRisk,
   fetchBleachingEvaluation,
@@ -8,6 +7,7 @@ import {
   type BleachingRiskExplainResponse,
   type ClassificationMetrics,
 } from '../lib/v03_bleaching';
+import { AuthorizedImage } from './AuthorizedImage';
 
 interface BleachingRiskShapPanelProps {
   enabled: boolean;
@@ -445,8 +445,8 @@ export function BleachingRiskShapPanel({ enabled }: BleachingRiskShapPanelProps)
               <figcaption className="mb-1 text-[11px] font-semibold text-[#526879]">
                 Global Mean |SHAP| Importance
               </figcaption>
-              <img
-                src={buildApiUrl(evaluation.plotUrls.summary_bar)}
+              <AuthorizedImage
+                src={evaluation.plotUrls.summary_bar}
                 alt="XGBoost global mean absolute SHAP feature importance"
                 className="w-full rounded object-contain"
               />
@@ -457,8 +457,8 @@ export function BleachingRiskShapPanel({ enabled }: BleachingRiskShapPanelProps)
               <figcaption className="mb-1 text-[11px] font-semibold text-[#526879]">
                 Held-Out High-Risk SHAP Waterfall
               </figcaption>
-              <img
-                src={buildApiUrl(evaluation.plotUrls.waterfall_high_risk)}
+              <AuthorizedImage
+                src={evaluation.plotUrls.waterfall_high_risk}
                 alt="TreeExplainer SHAP waterfall plot for a held-out high-risk bleaching sample"
                 className="w-full rounded object-contain"
               />

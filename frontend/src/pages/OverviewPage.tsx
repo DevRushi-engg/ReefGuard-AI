@@ -11,6 +11,7 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { AuthorizedImage } from '../components/AuthorizedImage';
 import { SingleMetricChart } from '../components/ClimateCharts';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { LeafletStationMap } from '../components/LeafletStationMap';
@@ -22,7 +23,7 @@ import {
   SurveyStatusBadge,
 } from '../components/StatusBadge';
 import { useAppContext } from '../context/AppContext';
-import { ApiError, buildApiUrl, fetchRegionClimate, fetchSurveys } from '../lib/api';
+import { ApiError, fetchRegionClimate, fetchSurveys } from '../lib/api';
 import { formatNumber, formatUtcTimestamp } from '../lib/noaa';
 import type { ClimateResult, SurveyListResponse } from '../types/api';
 
@@ -524,8 +525,8 @@ export function OverviewPage() {
                   to={`/history/${s.id}`}
                   className="flex items-start gap-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3 hover:border-[#087F83]"
                 >
-                  <img
-                    src={buildApiUrl(s.image.cropUrl)}
+                  <AuthorizedImage
+                    src={s.image.cropUrl}
                     alt={`Cropped coral patch for survey ${s.id}`}
                     className="h-12 w-12 shrink-0 rounded border border-[#DCE5EB] bg-white object-cover"
                   />
@@ -577,8 +578,8 @@ export function OverviewPage() {
                 {recentSurveys.map((s) => (
                   <tr key={s.id} className="hover:bg-[#F4F7FA]">
                     <td className="px-3 py-2">
-                      <img
-                        src={buildApiUrl(s.image.cropUrl)}
+                      <AuthorizedImage
+                        src={s.image.cropUrl}
                         alt={`Cropped coral patch for survey ${s.id}`}
                         className="h-10 w-10 rounded border border-[#DCE5EB] object-cover"
                       />

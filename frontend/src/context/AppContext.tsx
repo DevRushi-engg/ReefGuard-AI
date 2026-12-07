@@ -1,6 +1,7 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { ApiError, fetchCapabilities, fetchHealth, fetchRegions } from '../lib/api';
+import { useAuth } from './AuthContext';
 import type { CapabilityInfo, HealthResponse, RegionSummary } from '../types/api';
 
 interface AppContextValue {
@@ -20,6 +21,7 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const { isAuthenticated, token } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const urlRegion = searchParams.get('region');
 
@@ -31,7 +33,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   );
 
   const [regions, setRegions] = useState<RegionSummary[]>([]);
-  const [regionsLoading, setRegionsLoading] = useState(true);
+  const [regionsLoading, setRegionsLoading] = useState(false);
   const [regionsError, setRegionsError] = useState<ApiError | null>(null);
 
   const [localRegionId, setLocalRegionId] = useState<string>(urlRegion ?? '');
@@ -44,14 +46,15 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
     const controller = new AbortController();
     setHealthLoading(true);
-    setRegionsLoading(true);
 
     fetchHealth(controller.signal)
       .then((res) => {
         setHealth(res);
         setHealthError(null);
         if (res.capabilities) {
-          setFetchedCapabilities(res.capabilities);
+          setFetchedCapabilities((prev) =>
+            Object.keys(prev).length > 0 ? prev : res.capabilities ?? {},
+          );
         }
       })
       .catch((err) => {
@@ -65,6 +68,22 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       .finally(() => {
         if (!controller.signal.aborted) setHealthLoading(false);
       });
+
+    return () => controller.abort();
+  }, [reloadNonce]);
+
+  useEffect(() => {
+    if (!isAuthenticated || !token) {
+      setFetchedCapabilities({});
+      setRegions([]);
+      setRegionsError(null);
+      setRegionsLoading(false);
+      return;
+    }
+
+    const controller = new AbortController();
+    setRegionsLoading(true);
+    setRegionsError(null);
 
     if (typeof fetchCapabilities === 'function') {
       fetchCapabilities(controller.signal)
@@ -96,7 +115,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
       });
 
     return () => controller.abort();
-  }, [reloadNonce]);
+  }, [isAuthenticated, token, reloadNonce]);
 
   useEffect(() => {
     if (urlRegion && urlRegion !== localRegionId) {

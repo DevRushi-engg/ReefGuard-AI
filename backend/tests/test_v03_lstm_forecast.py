@@ -25,14 +25,17 @@ if str(BACKEND_DIR) not in sys.path:
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from app.api.auth import router as auth_router  # noqa: E402
 from app.api.forecast import _get_forecast_service, router as forecast_router  # noqa: E402
 from app.config import Settings  # noqa: E402
 from app.db import get_session_factory  # noqa: E402
 from app.exceptions import AppError  # noqa: E402
 from app.models import Artifact, ClimateRowRecord, ClimateSnapshot, Region  # noqa: E402
 from app.schemas.common import ErrorDetail, ErrorEnvelope  # noqa: E402
+from app.services.auth import AuthRateLimiter  # noqa: E402
 from app.services.climate import ALLOWLISTED_STATIONS  # noqa: E402
 from app.services.sst_forecast import SstLstmNet as ServiceSstLstmNet  # noqa: E402
+from tests.conftest import authenticate_client  # noqa: E402
 from experiments.v03.lstm_sst import (  # noqa: E402
     HORIZONS,
     LOOKBACK_DAYS,
@@ -79,6 +82,7 @@ def _make_synthetic_rows(
 def _make_standalone_forecast_app(settings: Settings) -> FastAPI:
     app = FastAPI()
     app.state.settings = settings
+    app.state.auth_rate_limiter = AuthRateLimiter()
 
     @app.exception_handler(AppError)
     async def handle_app_error(_request: Request, exc: AppError) -> JSONResponse:
@@ -95,6 +99,7 @@ def _make_standalone_forecast_app(settings: Settings) -> FastAPI:
             content=envelope.model_dump(by_alias=True),
         )
 
+    app.include_router(auth_router, prefix="/api/v1")
     app.include_router(forecast_router, prefix="/api/v1")
     return app
 
@@ -347,6 +352,7 @@ def test_forecast_endpoint_disabled_503(isolated_env: Settings) -> None:
     settings = isolated_env.model_copy(update={"enable_sst_forecast": False})
     app = _make_standalone_forecast_app(settings)
     with TestClient(app) as client:
+        authenticate_client(client)
         resp = client.get("/api/v1/regions/lakshadweep/forecast")
     assert resp.status_code == 503
     assert resp.json()["error"]["code"] == "SST_FORECAST_DISABLED"
@@ -385,6 +391,7 @@ def test_forecast_endpoint_insufficient_history_and_gap(
 
     app = _make_standalone_forecast_app(settings)
     with TestClient(app) as client:
+        authenticate_client(client)
         r1 = client.get("/api/v1/regions/lakshadweep/forecast")
         assert r1.status_code == 200
         d1 = r1.json()
@@ -430,6 +437,7 @@ def test_forecast_endpoint_ready_with_60_days(
 
     app = _make_standalone_forecast_app(settings)
     with TestClient(app) as client:
+        authenticate_client(client)
         resp = client.get("/api/v1/regions/gulf_of_mannar/forecast")
     assert resp.status_code == 200
     body = resp.json()
@@ -465,6 +473,7 @@ def test_real_trained_lstm_bundle_loads_and_serves_benchmarks(
 
     app = _make_standalone_forecast_app(settings)
     with TestClient(app) as client:
+        authenticate_client(client)
         resp = client.get("/api/v1/regions/lakshadweep/forecast")
     assert resp.status_code == 200
     body = resp.json()

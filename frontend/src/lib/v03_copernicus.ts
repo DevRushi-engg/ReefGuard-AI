@@ -1,4 +1,4 @@
-import { buildApiUrl, parseApiError } from './api';
+import { authFetch, buildApiUrl, parseApiError } from './api';
 import type { ClimateStatus, GeoMarker } from '../types/api';
 
 export interface CopernicusBbox {
@@ -49,7 +49,7 @@ export async function fetchRegionCopernicus(
   if (opts.days !== undefined) params.set('days', String(opts.days));
   if (opts.asOf) params.set('as_of', opts.asOf);
   const qs = params.toString();
-  const res = await fetch(
+  const res = await authFetch(
     buildApiUrl(`/api/v1/regions/${encodeURIComponent(regionId)}/copernicus${qs ? `?${qs}` : ''}`),
     { signal: opts.signal },
   );
@@ -66,7 +66,7 @@ export async function refreshRegionCopernicus(
   const params = new URLSearchParams();
   if (opts.days !== undefined) params.set('days', String(opts.days));
   const qs = params.toString();
-  const res = await fetch(
+  const res = await authFetch(
     buildApiUrl(
       `/api/v1/regions/${encodeURIComponent(regionId)}/copernicus/refresh${qs ? `?${qs}` : ''}`,
     ),

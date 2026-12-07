@@ -2,6 +2,7 @@
 from app.models.tables import (
     AnalysisResult,
     Artifact,
+    AuthSession,
     ClimateRowRecord,
     ClimateSnapshot,
     CopernicusRowRecord,
@@ -10,9 +11,12 @@ from app.models.tables import (
     Region,
     Survey,
     Upload,
+    User,
 )
 
 __all__ = [
+    "User",
+    "AuthSession",
     "Region",
     "Artifact",
     "ClimateSnapshot",
