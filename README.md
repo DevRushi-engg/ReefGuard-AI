@@ -1,4 +1,4 @@
-# ReefGuard AI — Marine Coral Reef Decision-Support System
+# ReefGuard AI - Marine Coral Reef Decision-Support System
 
 **Version:** `0.3.0` · **License:** GNU Affero General Public License v3.0 (`LICENSE`, see `NOTICE`)  
 **Stack:** `FastAPI + PostgreSQL 16 + React / Vite / TypeScript`
