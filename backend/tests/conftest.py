@@ -13,9 +13,26 @@ REPO_ROOT = BACKEND_DIR.parent
 if str(BACKEND_DIR) not in sys.path:
     sys.path.insert(0, str(BACKEND_DIR))
 
-from app.config import Settings  # noqa: E402
+from app.config import Settings, get_settings  # noqa: E402
 from app.db import Base, configure_db, get_engine  # noqa: E402
 from app.main import create_app  # noqa: E402
+
+
+@pytest.fixture(autouse=True)
+def _isolate_host_env(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    """Ensure host .env secrets/flags never leak into pytest Settings()."""
+    for key in (
+        "ENABLE_COPERNICUS",
+        "COPERNICUSMARINE_SERVICE_USERNAME",
+        "COPERNICUSMARINE_SERVICE_PASSWORD",
+        "COPERNICUS_CACHE_TTL_SECONDS",
+        "COPERNICUS_DEFAULT_DAYS",
+        "JWT_SECRET",
+    ):
+        monkeypatch.delenv(key, raising=False)
+    get_settings.cache_clear()
+    yield
+    get_settings.cache_clear()
 
 
 @pytest.fixture()

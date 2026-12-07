@@ -6,7 +6,12 @@ from typing import Any
 
 from app.config import Settings
 from app.schemas.capabilities import CapabilityInfo, CapabilityStatus
-from app.services.copernicus import COPERNICUS_DISCLAIMER, COPERNICUS_LICENSE
+from app.services.copernicus import (
+    COPERNICUS_DISCLAIMER,
+    COPERNICUS_LICENSE,
+    COPERNICUS_PRODUCT_ID,
+    CopernicusService,
+)
 from app.services.segmentation import SegmentationService
 from app.services.sst_forecast import SstForecastService
 from app.services.vision import M1_LICENSE, VisionClassifier
@@ -35,6 +40,8 @@ def build_capabilities_map(
     sam2: Any | None = None,
     taxonomy: Any | None = None,
     coral_detector: Any | None = None,
+    copernicus: Any | None = None,
+    db: Any | None = None,
 ) -> dict[str, CapabilityInfo]:
     # 1. SAM2.1 promptable segmentation
     sam2_status: CapabilityStatus = "disabled"
@@ -158,6 +165,21 @@ def build_capabilities_map(
         else:
             xai_status = "unavailable"
             xai_error = vision.error_code or "VIT_XAI_UNAVAILABLE"
+
+    # 7. Copernicus Marine Service (verified functional/cached readiness only)
+    cop_svc = copernicus if copernicus is not None else CopernicusService(settings)
+    if hasattr(cop_svc, "evaluate_state"):
+        cop_raw_status, cop_error, cop_live = cop_svc.evaluate_state(db=db)
+    else:
+        cop_raw_status = getattr(cop_svc, "status", "blocked")
+        cop_error = getattr(cop_svc, "error_code", "CREDENTIALS_REQUIRED")
+        cop_live = bool(getattr(cop_svc, "live_integrated", False))
+    cop_status = _map_runtime_status(cop_raw_status)
+    cop_category = (
+        "Integrated — External Data Feed (Copernicus Marine)"
+        if cop_status == "ready"
+        else "Blocked / Deferred (Data, Compute, License, or API Constraint)"
+    )
 
     return {
         "bleaching_classifier": CapabilityInfo(
@@ -300,14 +322,14 @@ def build_capabilities_map(
         "copernicus_marine": CapabilityInfo(
             id="copernicus_marine",
             label="Copernicus Marine Service Integration",
-            category="Blocked / Deferred (Data, Compute, License, or API Constraint)",
-            status="ready" if settings.enable_copernicus else "blocked",
+            category=cop_category,
+            status=cop_status,
             enabled=settings.enable_copernicus,
-            live_integrated=False,
-            model_id="GLOBAL_ANALYSISFORECAST_PHY_001_024",
+            live_integrated=cop_live,
+            model_id=COPERNICUS_PRODUCT_ID,
             revision=None,
             license=COPERNICUS_LICENSE,
             disclaimer=COPERNICUS_DISCLAIMER,
-            error_code=None if settings.enable_copernicus else "CREDENTIALS_REQUIRED",
+            error_code=cop_error,
         ),
     }

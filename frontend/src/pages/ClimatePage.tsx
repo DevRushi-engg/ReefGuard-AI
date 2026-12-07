@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ExternalLink, Info, Loader2, RefreshCw } from 'lucide-react';
 import { SingleMetricChart } from '../components/ClimateCharts';
+import { CopernicusPanel } from '../components/CopernicusPanel';
 import { ErrorAlert } from '../components/ErrorAlert';
 import { ProvenanceFootnote } from '../components/ProvenanceFootnote';
 import { SstForecastPanel } from '../components/SstForecastPanel';
@@ -454,6 +455,17 @@ export function ClimatePage() {
             emptyMessage="No cached DHW rows available."
           />
         </div>
+      )}
+
+      {/* Copernicus Marine Physical Analysis (Independent from NOAA) */}
+      {selectedRegionId && (
+        <CopernicusPanel
+          regionId={selectedRegionId}
+          days={days}
+          asOf={asOf}
+          capability={capabilities.copernicus_marine}
+          onRefreshComplete={reloadSystemState}
+        />
       )}
 
       {/* Experimental PyTorch LSTM Regional SST Trajectory (Gated, Clearly Separate from NOAA Outlook) */}

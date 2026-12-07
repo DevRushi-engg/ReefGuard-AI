@@ -4,6 +4,7 @@ from fastapi import APIRouter
 from app.api.artifacts import router as artifacts_router
 from app.api.bleaching_risk import router as bleaching_risk_router
 from app.api.capabilities import router as capabilities_router
+from app.api.copernicus import router as copernicus_router
 from app.api.detection import router as detection_router
 from app.api.forecast import router as forecast_router
 from app.api.health import router as health_router
@@ -19,6 +20,7 @@ api_router = APIRouter(prefix="/api/v1")
 api_router.include_router(health_router)
 api_router.include_router(capabilities_router)
 api_router.include_router(regions_router)
+api_router.include_router(copernicus_router)
 api_router.include_router(forecast_router)
 api_router.include_router(outlook_router)
 api_router.include_router(bleaching_risk_router)

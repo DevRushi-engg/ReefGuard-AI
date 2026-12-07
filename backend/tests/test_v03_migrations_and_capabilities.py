@@ -27,6 +27,8 @@ def test_openapi_schema_matches_docs_openapi_json() -> None:
     saved_schema = json.loads(OPENAPI_PATH.read_text(encoding="utf-8"))
     assert live_schema == saved_schema
     assert "/api/v1/capabilities" in live_schema["paths"]
+    assert "/api/v1/regions/{region_id}/copernicus" in live_schema["paths"]
+    assert "/api/v1/regions/{region_id}/copernicus/refresh" in live_schema["paths"]
     assert "/api/v1/regions/{region_id}/forecast" in live_schema["paths"]
     assert "/api/v1/research/bleaching-risk/evaluation" in live_schema["paths"]
     assert "/api/v1/research/bleaching-risk/explain" in live_schema["paths"]
@@ -140,7 +142,16 @@ def test_postgres16_0002_schema_and_existing_v02_surveys_readable() -> None:
             with conn.cursor() as cur:
                 cur.execute("SELECT version_num FROM alembic_version")
                 versions = [r[0] for r in cur.fetchall()]
-                assert "0002_v03_extensions" in versions
+                assert any(
+                    v in versions
+                    for v in ("0003_copernicus_marine", "0004_auth_and_ownership")
+                )
+                cur.execute(
+                    "SELECT table_name FROM information_schema.tables "
+                    "WHERE table_schema = 'public'"
+                )
+                tables = {r[0] for r in cur.fetchall()}
+                assert {"copernicus_snapshots", "copernicus_rows"}.issubset(tables)
                 cur.execute(
                     "SELECT column_name FROM information_schema.columns "
                     "WHERE table_name = 'analysis_results'"

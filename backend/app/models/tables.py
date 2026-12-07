@@ -57,7 +57,8 @@ class Artifact(Base):
     __table_args__ = (
         CheckConstraint(
             "kind IN ('upload_preview', 'survey_crop', 'noaa_raw', 'seg_mask', 'seg_overlay', "
-            "'preprocessed_preview', 'sam2_mask', 'sam2_overlay', 'xai_heatmap', 'detection_overlay')",
+            "'preprocessed_preview', 'sam2_mask', 'sam2_overlay', 'xai_heatmap', 'detection_overlay', "
+            "'copernicus_raw')",
             name="ck_artifacts_kind",
         ),
         CheckConstraint("bytes >= 0", name="ck_artifacts_bytes"),
@@ -246,3 +247,58 @@ class AnalysisResult(Base):
     survey: Mapped[Survey] = relationship(back_populates="analysis_result")
     model_version: Mapped[ModelVersion | None] = relationship()
     climate_snapshot: Mapped[ClimateSnapshot | None] = relationship()
+
+
+class CopernicusSnapshot(Base):
+    __tablename__ = "copernicus_snapshots"
+    __table_args__ = (
+        Index("ix_copernicus_snapshots_region_fetched", "region_id", desc("fetched_at")),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
+    region_id: Mapped[str] = mapped_column(
+        Text, ForeignKey("regions.id", ondelete="RESTRICT"), nullable=False
+    )
+    product_id: Mapped[str] = mapped_column(Text, nullable=False)
+    dataset_ids: Mapped[dict[str, Any]] = mapped_column(JSONB_COMPAT, nullable=False)
+    bbox: Mapped[dict[str, Any]] = mapped_column(JSONB_COMPAT, nullable=False)
+    depth_m: Mapped[float] = mapped_column(Numeric(8, 4), nullable=False)
+    raw_sha256: Mapped[str] = mapped_column(CHAR(64), nullable=False)
+    fetched_at: Mapped[dt.datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, default=utcnow
+    )
+    raw_artifact_id: Mapped[uuid.UUID | None] = mapped_column(
+        Uuid(as_uuid=True), ForeignKey("artifacts.id", ondelete="RESTRICT"), nullable=True
+    )
+    parser_version: Mapped[str] = mapped_column(Text, nullable=False)
+    latest_observation_date: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+
+    region: Mapped[Region] = relationship()
+    raw_artifact: Mapped[Artifact | None] = relationship()
+    rows: Mapped[list[CopernicusRowRecord]] = relationship(
+        back_populates="snapshot",
+        order_by="CopernicusRowRecord.date",
+        cascade="all, delete-orphan",
+    )
+
+
+class CopernicusRowRecord(Base):
+    __tablename__ = "copernicus_rows"
+    __table_args__ = (
+        Index("ix_copernicus_rows_date", "date"),
+    )
+
+    snapshot_id: Mapped[uuid.UUID] = mapped_column(
+        Uuid(as_uuid=True),
+        ForeignKey("copernicus_snapshots.id", ondelete="RESTRICT"),
+        primary_key=True,
+    )
+    date: Mapped[dt.date] = mapped_column(Date, primary_key=True)
+    uo_ms: Mapped[float | None] = mapped_column(Numeric(9, 5), nullable=True)
+    vo_ms: Mapped[float | None] = mapped_column(Numeric(9, 5), nullable=True)
+    current_speed_ms: Mapped[float | None] = mapped_column(Numeric(9, 5), nullable=True)
+    current_dir_deg: Mapped[float | None] = mapped_column(Numeric(8, 3), nullable=True)
+    thetao_c: Mapped[float | None] = mapped_column(Numeric(8, 4), nullable=True)
+    so_psu: Mapped[float | None] = mapped_column(Numeric(8, 4), nullable=True)
+
+    snapshot: Mapped[CopernicusSnapshot] = relationship(back_populates="rows")

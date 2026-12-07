@@ -576,6 +576,273 @@
         }
       }
     },
+    "/api/v1/regions/{region_id}/copernicus": {
+      "get": {
+        "tags": [
+          "copernicus"
+        ],
+        "summary": "Get Region Copernicus",
+        "description": "Strictly cache-read-only endpoint; never triggers outbound Copernicus fetches.",
+        "operationId": "get_region_copernicus_api_v1_regions__region_id__copernicus_get",
+        "parameters": [
+          {
+            "name": "region_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region Id"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 1,
+              "default": 30,
+              "title": "Days"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CopernicusResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
+    "/api/v1/regions/{region_id}/copernicus/refresh": {
+      "post": {
+        "tags": [
+          "copernicus"
+        ],
+        "summary": "Post Refresh Region Copernicus",
+        "description": "Fetch bounded live Copernicus Marine NetCDF subsets and atomically update cache.",
+        "operationId": "post_refresh_region_copernicus_api_v1_regions__region_id__copernicus_refresh_post",
+        "parameters": [
+          {
+            "name": "region_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Region Id"
+            }
+          },
+          {
+            "name": "days",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 90,
+              "minimum": 1,
+              "default": 30,
+              "title": "Days"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CopernicusResult"
+                }
+              }
+            }
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Conflict"
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Request Entity Too Large"
+          },
+          "415": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unsupported Media Type"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          },
+          "429": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Too Many Requests"
+          },
+          "503": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            },
+            "description": "Service Unavailable"
+          }
+        }
+      }
+    },
     "/api/v1/regions/{region_id}/forecast": {
       "get": {
         "tags": [
@@ -3196,6 +3463,281 @@
         ],
         "title": "ClimateRow",
         "description": "Explicit snake_case daily NOAA observation row."
+      },
+      "CopernicusBbox": {
+        "properties": {
+          "minLon": {
+            "type": "number",
+            "title": "Minlon"
+          },
+          "maxLon": {
+            "type": "number",
+            "title": "Maxlon"
+          },
+          "minLat": {
+            "type": "number",
+            "title": "Minlat"
+          },
+          "maxLat": {
+            "type": "number",
+            "title": "Maxlat"
+          }
+        },
+        "type": "object",
+        "required": [
+          "minLon",
+          "maxLon",
+          "minLat",
+          "maxLat"
+        ],
+        "title": "CopernicusBbox"
+      },
+      "CopernicusResult": {
+        "properties": {
+          "regionId": {
+            "type": "string",
+            "title": "Regionid"
+          },
+          "regionName": {
+            "type": "string",
+            "title": "Regionname"
+          },
+          "marker": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/GeoMarker"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "productId": {
+            "type": "string",
+            "title": "Productid"
+          },
+          "datasetIds": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Datasetids"
+          },
+          "bbox": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CopernicusBbox"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "depthM": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Depthm"
+          },
+          "fetchedAt": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Fetchedat"
+          },
+          "observationDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observationdate"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "live",
+              "cached",
+              "cached_stale",
+              "unavailable"
+            ],
+            "title": "Status"
+          },
+          "currentConvention": {
+            "type": "string",
+            "title": "Currentconvention"
+          },
+          "resolution": {
+            "type": "string",
+            "title": "Resolution"
+          },
+          "license": {
+            "type": "string",
+            "title": "License"
+          },
+          "latest": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CopernicusRow"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/CopernicusRow"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          },
+          "rawSha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rawsha256"
+          },
+          "rawArtifactId": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Rawartifactid"
+          },
+          "parserVersion": {
+            "type": "string",
+            "title": "Parserversion"
+          }
+        },
+        "type": "object",
+        "required": [
+          "regionId",
+          "regionName",
+          "productId",
+          "datasetIds",
+          "status",
+          "currentConvention",
+          "resolution",
+          "license",
+          "rows",
+          "warnings",
+          "disclaimer",
+          "parserVersion"
+        ],
+        "title": "CopernicusResult"
+      },
+      "CopernicusRow": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "title": "Date"
+          },
+          "uoMs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Uoms"
+          },
+          "voMs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Voms"
+          },
+          "currentSpeedMs": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currentspeedms"
+          },
+          "currentDirDeg": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Currentdirdeg"
+          },
+          "thetaoC": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Thetaoc"
+          },
+          "soPsu": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Sopsu"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date"
+        ],
+        "title": "CopernicusRow"
       },
       "DbHealth": {
         "properties": {

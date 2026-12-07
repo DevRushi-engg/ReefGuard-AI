@@ -4,10 +4,11 @@ from __future__ import annotations
 from functools import lru_cache
 import os
 from pathlib import Path
+import sys
 from typing import Any
 
 from dotenv import load_dotenv
-from pydantic import Field, field_validator
+from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -18,9 +19,13 @@ def resolve_repo_root() -> Path:
     return Path(__file__).resolve().parents[2]
 
 
+def _running_under_pytest() -> bool:
+    return "PYTEST_CURRENT_TEST" in os.environ or "pytest" in sys.modules
+
+
 REPO_ROOT: Path = resolve_repo_root()
 ENV_FILE: Path = REPO_ROOT / ".env"
-if ENV_FILE.is_file():
+if ENV_FILE.is_file() and not _running_under_pytest():
     load_dotenv(ENV_FILE, override=False)
 
 
@@ -33,7 +38,7 @@ def _resolve_repo_path(value: str | Path, root: Path) -> Path:
 
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(
-        env_file=str(ENV_FILE) if ENV_FILE.is_file() else None,
+        env_file=None if _running_under_pytest() else (str(ENV_FILE) if ENV_FILE.is_file() else None),
         env_file_encoding="utf-8",
         extra="ignore",
         case_sensitive=False,
@@ -89,6 +94,10 @@ class Settings(BaseSettings):
     )
     enable_vit_xai: bool = Field(default=True)
     enable_copernicus: bool = Field(default=False)
+    copernicusmarine_service_username: SecretStr | None = Field(default=None)
+    copernicusmarine_service_password: SecretStr | None = Field(default=None)
+    copernicus_cache_ttl_seconds: int = Field(default=21600, ge=60)
+    copernicus_default_days: int = Field(default=30, ge=1, le=90)
 
     max_upload_mb: int = Field(default=10, ge=1, le=100)
     max_image_pixels: int = Field(default=16_000_000, ge=4096)

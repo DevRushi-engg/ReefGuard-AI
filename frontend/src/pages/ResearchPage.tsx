@@ -76,24 +76,39 @@ export function ResearchPage() {
         <section className="min-w-0 space-y-3 rounded-xl border border-[#DCE5EB] bg-white p-5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <h2 className="flex items-center gap-2 text-base font-semibold text-[#172D3B]">
-              <Lock className="h-4 w-4 shrink-0 text-[#AD3737]" aria-hidden="true" />
+              <Lock
+                className={`h-4 w-4 shrink-0 ${
+                  copCap?.status === 'ready' ? 'text-[#087F83]' : 'text-[#AD3737]'
+                }`}
+                aria-hidden="true"
+              />
               Copernicus Marine Service Integration
             </h2>
-            <span className="rounded-full border border-red-200 bg-[#FDF2F2] px-2.5 py-0.5 text-[11px] font-semibold text-[#AD3737]">
-              {copCap?.status ?? 'blocked'} ({copCap?.errorCode ?? 'CREDENTIALS_REQUIRED'})
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                copCap?.status === 'ready'
+                  ? 'border-teal-200 bg-teal-50 text-[#087F83]'
+                  : 'border-red-200 bg-[#FDF2F2] text-[#AD3737]'
+              }`}
+            >
+              {copCap?.status ?? 'blocked'}
+              {copCap?.errorCode ? ` (${copCap.errorCode})` : ''}
             </span>
           </div>
           <p className="break-words text-xs leading-relaxed text-[#526879]">
-            Target product: <code className="break-all">GLOBAL_ANALYSISFORECAST_PHY_001_024</code> (
-            <code className="break-all">cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m</code>, 1/12° horizontal resolution,
-            ocean currents <code>uo</code>/<code>vo</code>, potential temperature{' '}
-            <code>thetao</code>, salinity <code>so</code>) under Copernicus Marine Service License.
+            Product: <code className="break-all">GLOBAL_ANALYSISFORECAST_PHY_001_024</code> using
+            per-variable datasets{' '}
+            <code className="break-all">cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m</code> (
+            <code>uo</code>/<code>vo</code>),{' '}
+            <code className="break-all">cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m</code> (
+            <code>thetao</code>), and{' '}
+            <code className="break-all">cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m</code> (
+            <code>so</code>) under Copernicus Marine Service License.
           </p>
           <p className="break-words text-xs leading-relaxed text-[#526879]">
-            Public STAC metadata is reachable (HTTP 200) and <code>copernicusmarine==2.5.2</code>{' '}
-            passes pip dry-run against <code>numpy==2.4.6</code>, but subset/data downloads require
-            registered account credentials (<code className="break-all">COPERNICUSMARINE_SERVICE_USERNAME</code> /{' '}
-            <code>PASSWORD</code>). No credentials or synthetic ocean current fields are bundled.
+            {copCap?.status === 'ready'
+              ? 'Verified Copernicus Marine Toolbox access and cached NetCDF/xarray subsets are active on the Climate Monitor page. Coarse 1/12° (~9 km) grid resolution does not resolve reef-scale micro-currents; land-masked cells are preserved as null.'
+              : 'Requires registered account credentials (COPERNICUSMARINE_SERVICE_USERNAME / PASSWORD) and verified subset retrieval before reporting ready. Coarse 1/12° (~9 km) grid cells are kept separate from NOAA CRW 5 km virtual stations; no synthetic ocean current fields are bundled.'}
           </p>
         </section>
       </div>

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.api.deps import (
     get_app_settings,
+    get_copernicus_service,
     get_coral_detector_service,
     get_sam2_service,
     get_segmentation_service,
@@ -24,6 +25,7 @@ from app.schemas.health import (
     SegmentationHealth,
 )
 from app.services.capabilities import build_capabilities_map
+from app.services.copernicus import CopernicusService
 from app.services.segmentation import SegmentationService
 from app.services.vision import VisionClassifier
 
@@ -39,6 +41,7 @@ def get_health(
     sam2=Depends(get_sam2_service),
     taxonomy=Depends(get_taxonomy_service),
     coral_detector=Depends(get_coral_detector_service),
+    copernicus: CopernicusService = Depends(get_copernicus_service),
 ) -> HealthResponse:
     db_status, db_latency_ms = check_db_health(db)
 
@@ -97,5 +100,7 @@ def get_health(
             sam2=sam2,
             taxonomy=taxonomy,
             coral_detector=coral_detector,
+            copernicus=copernicus,
+            db=db if db_status == "ok" else None,
         ),
     )
