@@ -224,10 +224,11 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
   const chronoMetrics = modelInfo.chronologicalEvaluation.test_site_disjoint_ge_2016 ?? {};
   const indianHoldout = modelInfo.indianRegionEvaluation.global_holdout_evaluated_on_unseen_indian_sites;
   const indianCv = modelInfo.indianRegionEvaluation.indian_region_5fold_group_cv;
+  const indianHoldoutCount = indianHoldout?.n_events;
+  const indianCvCount =
+    indianCv?.n_events ?? modelInfo.indianRegionEvaluation.total_indian_region_matched_events;
 
-  const lstmDecision =
-    modelInfo.lstmFeasibilityVerdict.empirical_verdict?.decision ??
-    'DO_NOT_INTEGRATE_LSTM_BLEACHING_FORECAST';
+  const lstmDecision = modelInfo.lstmFeasibilityVerdict.empirical_verdict?.decision ?? null;
   const lstmReasons = modelInfo.lstmFeasibilityVerdict.empirical_verdict?.reasons ?? [];
   const densityAudit = modelInfo.lstmFeasibilityVerdict.longitudinal_survey_density_audit;
   const leadExperiments = modelInfo.lstmFeasibilityVerdict.lead_time_crw_forecasting_experiments;
@@ -500,32 +501,54 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                   <Database className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
                   ERDDAP Grid Input Provenance
                 </div>
-                <div className="grid grid-cols-1 gap-1 sm:grid-cols-2">
+                <dl className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                   <div>
-                    <span className="font-medium text-[#172D3B]">Server:</span>{' '}
-                    <code className="break-all">{assessResult.inputProvenance.erddapServer}</code>
+                    <dt className="inline font-medium text-[#172D3B]">Server:</dt>{' '}
+                    <dd className="inline">
+                      <code className="break-all">{assessResult.inputProvenance.erddapServer}</code>
+                    </dd>
                   </div>
                   <div>
-                    <span className="font-medium text-[#172D3B]">Datasets:</span>{' '}
-                    <code>{assessResult.inputProvenance.erddapDatasetIds.join(', ')}</code>
+                    <dt className="inline font-medium text-[#172D3B]">Datasets:</dt>{' '}
+                    <dd className="inline">
+                      <code>{assessResult.inputProvenance.erddapDatasetIds.join(', ')}</code>
+                    </dd>
                   </div>
                   <div>
-                    <span className="font-medium text-[#172D3B]">Snapped 0.05° Grid:</span>{' '}
-                    <span className="font-mono">
+                    <dt className="inline font-medium text-[#172D3B]">Snapped 0.05° Grid:</dt>{' '}
+                    <dd className="inline font-mono">
                       ({assessResult.inputProvenance.matchedGridLat.toFixed(3)},{' '}
                       {assessResult.inputProvenance.matchedGridLon.toFixed(3)}) ·{' '}
                       {assessResult.inputProvenance.gridDistanceKm.toFixed(2)} km
-                    </span>
+                    </dd>
                   </div>
                   <div>
-                    <span className="font-medium text-[#172D3B]">History &amp; Cache:</span>{' '}
-                    <span className="font-mono">
+                    <dt className="inline font-medium text-[#172D3B]">History &amp; Cache:</dt>{' '}
+                    <dd className="inline font-mono">
                       {assessResult.inputProvenance.historyDaysUsed}/90d (84d:{' '}
                       {assessResult.inputProvenance.validDays84d}/84) ·{' '}
                       {assessResult.inputProvenance.cacheHit ? 'cache hit' : 'live ERDDAP'}
-                    </span>
+                    </dd>
                   </div>
-                </div>
+                  <div>
+                    <dt className="inline font-medium text-[#172D3B]">Assessment Date:</dt>{' '}
+                    <dd className="inline font-mono">
+                      {assessResult.inputProvenance.assessmentDate}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt className="inline font-medium text-[#172D3B]">Fetched At (UTC):</dt>{' '}
+                    <dd className="inline font-mono">
+                      {assessResult.inputProvenance.fetchedAt}
+                    </dd>
+                  </div>
+                  <div className="sm:col-span-2">
+                    <dt className="inline font-medium text-[#172D3B]">Model Version / SHA-256:</dt>{' '}
+                    <dd className="inline font-mono" title={assessResult.modelSha256}>
+                      {`${assessResult.modelId} (${assessResult.modelSha256.slice(0, 12)}…)`}
+                    </dd>
+                  </div>
+                </dl>
               </div>
 
               {assessResult.warnings.length > 0 && (
@@ -553,8 +576,18 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                 ['holdout', 'Site Holdout 80/20'],
                 ['cv5', '5-Fold Site CV'],
                 ['chrono', 'Chronological ≥2016'],
-                ['indian_holdout', 'Indian Unseen Holdout (n=30)'],
-                ['indian_cv', 'Indian 5-Fold CV (n=188)'],
+                [
+                  'indian_holdout',
+                  indianHoldoutCount !== undefined
+                    ? `Indian Unseen Holdout (n=${indianHoldoutCount})`
+                    : 'Indian Unseen Holdout',
+                ],
+                [
+                  'indian_cv',
+                  indianCvCount !== undefined
+                    ? `Indian 5-Fold CV (n=${indianCvCount})`
+                    : 'Indian 5-Fold CV',
+                ],
               ] as const
             ).map(([tabId, label]) => (
               <button
@@ -706,24 +739,34 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
             <ShieldAlert className="h-4 w-4 shrink-0 text-[#A65B13]" aria-hidden="true" />
             Future Bleaching Forecast Investigation (LSTM Gate)
           </h3>
-          <span className="rounded-full border border-amber-300 bg-[#FDF6EC] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#A65B13]">
-            {lstmDecision}
-          </span>
+          {lstmDecision && (
+            <span className="rounded-full border border-amber-300 bg-[#FDF6EC] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#A65B13]">
+              {lstmDecision}
+            </span>
+          )}
         </div>
 
         {densityAudit && (
           <p className="text-xs text-[#526879]">
             Longitudinal survey audit across{' '}
             <strong className="text-[#172D3B]">
-              {densityAudit.global_unique_sites?.toLocaleString() ?? '11,068'}
+              {densityAudit.global_unique_sites !== undefined
+                ? densityAudit.global_unique_sites.toLocaleString()
+                : '—'}
             </strong>{' '}
             unique BCO-DMO sites:{' '}
             <strong className="text-[#172D3B]">
-              {densityAudit.single_visit_sites_pct?.toFixed(2) ?? '81.72'}%
+              {densityAudit.single_visit_sites_pct !== undefined
+                ? densityAudit.single_visit_sites_pct.toFixed(2)
+                : '—'}
+              %
             </strong>{' '}
             have only a single recorded survey and repeat sites have a median inter-visit gap of{' '}
             <strong className="text-[#172D3B]">
-              {densityAudit.repeat_gap_days_median?.toFixed(0) ?? '350'} days
+              {densityAudit.repeat_gap_days_median !== undefined
+                ? densityAudit.repeat_gap_days_median.toFixed(0)
+                : '—'}{' '}
+              days
             </strong>
             . Existing <code>SstForecastService</code> remains strictly scoped to NOAA SST
             trajectory forecasting (7/14/30d).

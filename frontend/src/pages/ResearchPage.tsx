@@ -11,6 +11,7 @@ export function ResearchPage() {
   const copCap = capabilities.copernicus_marine;
   const noaaXgbEnabled = noaaXgbCap?.status === 'ready';
   const xgbEnabled = xgbCap?.status === 'experimental';
+  const detLive = Boolean(detCap?.liveIntegrated);
 
   return (
     <div className="space-y-6">
@@ -75,8 +76,14 @@ export function ResearchPage() {
               <ShieldAlert className="h-4 w-4 shrink-0 text-[#A65B13]" aria-hidden="true" />
               YOLO11 Coral Region Detection
             </h2>
-            <span className="rounded-full border border-amber-300 bg-[#FDF6EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#A65B13]">
-              {detCap?.status ?? 'disabled'} · Not Live Integrated
+            <span
+              className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold ${
+                detLive
+                  ? 'border-teal-200 bg-teal-50 text-[#087F83]'
+                  : 'border-amber-300 bg-[#FDF6EC] text-[#A65B13]'
+              }`}
+            >
+              {detCap?.status ?? 'disabled'} · {detLive ? 'Live Integrated' : 'Not Live Integrated'}
             </span>
           </div>
           <p className="break-words text-xs leading-relaxed text-[#526879]">
@@ -89,10 +96,30 @@ export function ResearchPage() {
             (below the 0.45 mAP50 / 0.45 recall gate).
           </p>
           <p className="break-words text-xs leading-relaxed text-[#526879]">
-            Per the engineering gate policy, <code className="break-all">enable_coral_detection</code> remains{' '}
-            <code>false</code> (<code>503 DETECTION_UNAVAILABLE</code>), zero dead detection
-            buttons appear in the live survey editor, and generic COCO YOLO weights are strictly
-            prohibited.
+            {detLive ? (
+              <>
+                <code className="break-all">enable_coral_detection</code> is enabled and passed the
+                held-out gate ({detCap?.disclaimer ?? 'Custom-trained hard_coral ONNX detector ready.'}){' '}
+                Generic COCO YOLO weights remain strictly prohibited.
+              </>
+            ) : detCap?.enabled ? (
+              <>
+                <code className="break-all">enable_coral_detection</code> is enabled in configuration
+                (status: <code>{detCap.status}</code>
+                {detCap.errorCode ? `, ${detCap.errorCode}` : ''}), but{' '}
+                <code>liveIntegrated</code> remains <code>false</code> until a gate-passed{' '}
+                <code>hard_coral</code> ONNX model is ready. Generic COCO YOLO weights are strictly
+                prohibited.
+              </>
+            ) : (
+              <>
+                Per the engineering gate policy,{' '}
+                <code className="break-all">enable_coral_detection</code> remains{' '}
+                <code>false</code> (<code>503 DETECTION_UNAVAILABLE</code>), zero dead detection
+                buttons appear in the live survey editor, and generic COCO YOLO weights are strictly
+                prohibited.
+              </>
+            )}
           </p>
         </section>
 

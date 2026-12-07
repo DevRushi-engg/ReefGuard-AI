@@ -82,6 +82,7 @@ class CoralDetectorService:
         self._revision: str = "unconfigured"
         self._license: str = "AGPL-3.0"
         self._sha256: str | None = None
+        self._gate_passed: bool = False
 
     @property
     def status(self) -> str:
@@ -104,6 +105,10 @@ class CoralDetectorService:
         return self._license
 
     @property
+    def gate_passed(self) -> bool:
+        return self._gate_passed
+
+    @property
     def is_ready(self) -> bool:
         return (
             self._settings.enable_coral_detection
@@ -113,6 +118,7 @@ class CoralDetectorService:
         )
 
     def load(self) -> None:
+        self._gate_passed = False
         if not self._settings.enable_coral_detection:
             self._status = "disabled"
             self._error_code = "DETECTION_UNAVAILABLE"
@@ -217,12 +223,14 @@ class CoralDetectorService:
             self._revision = str(meta.get("revision", actual_sha[:12]))
             self._license = str(meta.get("license", "AGPL-3.0"))
             self._sha256 = actual_sha
+            self._gate_passed = bool(meta.get("gatePassed", False))
             self._status = "ready"
             self._error_code = None
             logger.info("Loaded ONNX coral detector %s (%s)", self._model_id, actual_sha[:12])
         except Exception:
             self._session = None
             self._input_name = None
+            self._gate_passed = False
             self._status = "failed"
             self._error_code = "DETECTION_LOAD_FAILED"
             logger.exception("Non-fatal coral detector load failure")

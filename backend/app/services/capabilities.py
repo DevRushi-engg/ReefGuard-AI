@@ -127,12 +127,13 @@ def build_capabilities_map(
             noaa_xgb_status = "unavailable"
             noaa_xgb_error = err_code or "BLEACHING_RISK_NOAA_UNAVAILABLE"
 
-    # 4. YOLO11 Coral Detection (failed held-out gate -> disabled)
+    # 4. YOLO11 Coral Detection (failed held-out gate -> disabled unless gatePassed=True)
     det_status: CapabilityStatus = "disabled"
     det_error: str | None = "CORAL_DETECTION_DISABLED"
     det_model_id: str | None = None
     det_revision: str | None = None
     det_license: str | None = None
+    det_gate_passed = False
     if settings.enable_coral_detection:
         if coral_detector is not None:
             det_status = _map_runtime_status(getattr(coral_detector, "status", "unavailable"))
@@ -141,9 +142,28 @@ def build_capabilities_map(
                 det_model_id = getattr(coral_detector, "model_id", None)
                 det_revision = getattr(coral_detector, "revision", None)
                 det_license = getattr(coral_detector, "license", None)
+                det_gate_passed = bool(getattr(coral_detector, "gate_passed", False))
         else:
             det_status = "unavailable"
             det_error = "DETECTION_UNAVAILABLE"
+
+    det_live = bool(
+        settings.enable_coral_detection
+        and coral_detector is not None
+        and getattr(coral_detector, "is_ready", False)
+        and det_gate_passed
+    )
+    det_category = (
+        "Integrated — Custom Trained & Validated"
+        if det_live
+        else "Experimental / Research-Only (Gated — Not Live Integrated)"
+    )
+    det_disclaimer = (
+        "Custom-trained YOLO11 hard-coral detector passed held-out evaluation gate; "
+        "bounding boxes are localization candidates only and manual hard-coral ROI confirmation remains mandatory before M1 classification."
+        if det_live
+        else "Gated out of live UI after sequence-grouped evaluation (mAP50=0.3914, recall=0.3879 below 0.45 gate); generic COCO models are never exposed."
+    )
 
     # 5. EfficientNetV2-S Morphology Taxonomy (passed dive-site-disjoint gate -> live integrated)
     tax_status: CapabilityStatus = "disabled"
@@ -321,16 +341,14 @@ def build_capabilities_map(
         "coral_detection": CapabilityInfo(
             id="coral_detection",
             label="YOLO11 Coral Region Detection",
-            category="Experimental / Research-Only (Gated — Not Live Integrated)",
+            category=det_category,
             status=det_status,
             enabled=settings.enable_coral_detection,
-            live_integrated=False,
+            live_integrated=det_live,
             model_id=det_model_id,
             revision=det_revision,
             license=det_license,
-            disclaimer=(
-                "Gated out of live UI after sequence-grouped evaluation (mAP50=0.3914, recall=0.3879 below 0.45 gate); generic COCO models are never exposed."
-            ),
+            disclaimer=det_disclaimer,
             error_code=det_error,
         ),
         "species_taxonomy": CapabilityInfo(

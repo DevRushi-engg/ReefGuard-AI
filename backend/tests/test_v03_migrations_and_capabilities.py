@@ -142,6 +142,56 @@ def test_capabilities_matrix_with_real_v03_artifacts_and_mounted_routes(tmp_path
         get_engine().dispose()
 
 
+def test_coral_detection_capability_gate_passed_and_live_integrated(tmp_path: Path) -> None:
+    class _MockCoralDetector:
+        def __init__(self, *, is_ready: bool, gate_passed: bool) -> None:
+            self.status = "ready" if is_ready else "unavailable"
+            self.error_code = None if is_ready else "DETECTION_UNAVAILABLE"
+            self.is_ready = is_ready
+            self.gate_passed = gate_passed
+            self.model_id = "yolo11n-coral-test"
+            self.revision = "rev-test"
+            self.license = "AGPL-3.0"
+
+    db_url = f"sqlite+pysqlite:///{tmp_path / 'caps_det_gate.sqlite3'}"
+    settings = Settings(
+        app_env="test",
+        database_url=db_url,
+        data_dir=tmp_path / "artifacts",
+        hf_home=tmp_path / "missing_hf",
+        enable_coral_detection=True,
+        model_offline=True,
+        skip_model_load=True,
+        jwt_secret=SecretStr(TEST_JWT_SECRET),
+    )
+    configure_db(db_url)
+    Base.metadata.create_all(bind=get_engine())
+    try:
+        app = create_app(settings_override=settings, load_model_on_startup=False)
+        with TestClient(app) as client:
+            authenticate_client(client)
+
+            app.state.coral_detector = _MockCoralDetector(is_ready=True, gate_passed=True)
+            caps_passed = client.get("/api/v1/capabilities").json()["capabilities"]
+            assert caps_passed["coral_detection"]["status"] == "ready"
+            assert caps_passed["coral_detection"]["liveIntegrated"] is True
+            assert (
+                caps_passed["coral_detection"]["category"]
+                == "Integrated — Custom Trained & Validated"
+            )
+
+            app.state.coral_detector = _MockCoralDetector(is_ready=True, gate_passed=False)
+            caps_blocked = client.get("/api/v1/capabilities").json()["capabilities"]
+            assert caps_blocked["coral_detection"]["status"] == "ready"
+            assert caps_blocked["coral_detection"]["liveIntegrated"] is False
+            assert (
+                caps_blocked["coral_detection"]["category"]
+                == "Experimental / Research-Only (Gated — Not Live Integrated)"
+            )
+    finally:
+        get_engine().dispose()
+
+
 def test_postgres16_0002_schema_and_existing_v02_surveys_readable() -> None:
     pg_url = "postgresql://reefguard:change-me@127.0.0.1:5432/reefguard"
     try:

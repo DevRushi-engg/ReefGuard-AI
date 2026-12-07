@@ -436,6 +436,17 @@ describe('NoaaBleachingRiskPanel', () => {
     ).toBeInTheDocument();
     expect(screen.getByText('dhw_5km')).toBeInTheDocument();
     expect(screen.getByText(/90\/90d \(84d: 84\/84\) · live ERDDAP/i)).toBeInTheDocument();
+    expect(screen.getByText('Assessment Date:')).toBeInTheDocument();
+    expect(screen.getByText('2026-12-03')).toBeInTheDocument();
+    expect(screen.getByText('Fetched At (UTC):')).toBeInTheDocument();
+    expect(screen.getByText('2026-12-07T04:00:00Z')).toBeInTheDocument();
+    expect(screen.getByText('Model Version / SHA-256:')).toBeInTheDocument();
+    const modelShaNode = screen.getByText('reefguard-xgb-noaa-crw-v31 (86b41010c65b…)');
+    expect(modelShaNode).toBeInTheDocument();
+    expect(modelShaNode).toHaveAttribute(
+      'title',
+      '86b41010c65bf0b02b7c38b349273b6104fe448d45de09a562e0d5ada3c238ac',
+    );
 
     // Limitations & disclaimer
     expect(screen.getByText(/not an in-situ colony logger/i)).toBeInTheDocument();
