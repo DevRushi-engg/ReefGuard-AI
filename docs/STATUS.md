@@ -233,3 +233,13 @@ Updated 2026-12-05 (Phase 5 Release verification & final Gate 1/Gate 2 acceptanc
   - `handover/` (`START-HERE.md`, `DEMO-GUIDE.md`, `PROJECT-EXPLANATION.md`, `SEMESTER-1-VS-SEMESTER-2.md`, `VIVA-QUESTIONS.md`, `TROUBLESHOOTING.md`, `RELEASE-NOTES.md`, `CONTRIBUTIONS.md`)
 - **Final Regression Verification:**
   - `.venv/bin/python -m pip check` (`0` broken), `.venv/bin/python -m unittest discover -s tests -v` (`8/8` pass), `(cd backend && ../.venv/bin/pytest -v)` (`31/31` pass), `(cd frontend && npx tsc --noEmit && npm test && npm run build)` (`0` TS errors, `20/20` Vitest pass, `dist/` built), OpenAPI parity (`MATCH: True`, `12` paths), isolated DB backup/restore (`11` surveys, `45,936` climate rows).
+
+## Impeccable Frontend Audit & Refinement (2026-12-07 on `github-main`)
+- **Baseline Impeccable Audit Health Score:** **`10/20`** (`2/4` across Accessibility, Performance, Theming, Responsive Design, Implementation Integrity; `1,016.42 kB` single JS chunk with Vite size warning).
+- **Post-Fix Impeccable Audit Health Score:** **`17/20`** (**Good**):
+  - **Accessibility (`4/4`):** Added `Escape`-key mobile drawer close, `>= 44×44` mobile header touch targets, `24×24` ROI resize handle, keyboard arrow-key ROI nudging (`tabIndex={0}` + `Shift+Arrow`), accessible slider label, and non-destructive `prefers-reduced-motion` (`transition-duration: 120ms`).
+  - **Performance (`4/4`):** Implemented route-level `React.lazy` + `Suspense` code splitting in `frontend/src/App.tsx`, cutting the main entry JS chunk from **`1,016.42 kB`** down to **`226.02 kB`** (`70.58 kB` gzipped) with **zero Vite chunk-size warnings**.
+  - **Theming (`3/4`):** Centralized CSS custom properties (`--rg-bg`, `--rg-surface`, `--rg-ink`, `--rg-muted`, `--rg-border`, `--rg-accent`, `--rg-accent-hover`, `--rg-sidebar`, `--rg-sidebar-ink`) and browser-surface styling (`::selection`, `caret-color`, `scrollbar-color`, `text-underline-offset`) in `frontend/src/index.css`.
+  - **Responsive Design (`3/4`):** Added `touch-action: none` (`touch-none`), `onLostPointerCapture`, and window `blur` drag cleanup in `RoiCropEditor.tsx`, responsive header wrapping in `Layout.tsx`, and `min-h-[44px]` auth form controls in `LoginPage.tsx` and `RegisterPage.tsx`.
+  - **Implementation Integrity (`3/4`):** Removed duplicate border+shadow elevation on `DetectionOverlayPanel.tsx`, `Sam2PromptPanel.tsx`, `LoginPage.tsx`, and `RegisterPage.tsx` while preserving all `evidence-v2`, `hardCoralConfirmed`, and gated-model disclosures.
+- **Verification:** `tsc --noEmit` (`0` errors), `vitest` (`43/43` pass), `vite build` (`2.62s`, `0` warnings), `impeccable detect --json --changed` (`[]`), and `backend/tests/test_spa_serving.py` (`1/1` pass).

@@ -52,19 +52,21 @@ export function LoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#F4F7FA] px-4 py-12 text-[#172D3B]">
+    <div className="flex min-h-screen flex-col justify-center bg-[var(--rg-bg)] px-4 py-12 text-[var(--rg-ink)]">
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#087F83] text-white shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--rg-accent)] text-white">
             <Waves className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="mt-3 text-2xl font-semibold text-[#172D3B]">Sign in to ReefGuard AI</h1>
-          <p className="mt-1 text-sm text-[#526879]">
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--rg-ink)]">
+            Sign in to ReefGuard AI
+          </h1>
+          <p className="mt-1 text-sm text-[var(--rg-muted)]">
             Experimental marine decision-support console
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#DCE5EB] bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-6">
           {error && (
             <div className="mb-4">
               <ErrorAlert title="Authentication failed" error={error} />
@@ -81,7 +83,7 @@ export function LoginPage() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="researcher@example.org"
-                className="mt-1 block w-full rounded-md border border-[#DCE5EB] bg-white px-3 py-2 text-sm text-[#172D3B] focus:border-[#087F83] focus:outline-none"
+                className="mt-1 block min-h-[44px] w-full rounded-md border border-[var(--rg-border)] bg-[var(--rg-surface)] px-3 py-2 text-sm text-[var(--rg-ink)] focus:border-[var(--rg-accent)] focus:outline-none"
               />
             </label>
 
@@ -94,14 +96,14 @@ export function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="mt-1 block w-full rounded-md border border-[#DCE5EB] bg-white px-3 py-2 text-sm text-[#172D3B] focus:border-[#087F83] focus:outline-none"
+                className="mt-1 block min-h-[44px] w-full rounded-md border border-[var(--rg-border)] bg-[var(--rg-surface)] px-3 py-2 text-sm text-[var(--rg-ink)] focus:border-[var(--rg-accent)] focus:outline-none"
               />
             </label>
 
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#087F83] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#05686D] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[var(--rg-accent)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--rg-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <>

@@ -54,21 +54,21 @@ export function RegisterPage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#F4F7FA] px-4 py-12 text-[#172D3B]">
+    <div className="flex min-h-screen flex-col justify-center bg-[var(--rg-bg)] px-4 py-12 text-[var(--rg-ink)]">
       <div className="mx-auto w-full max-w-md space-y-6">
         <div className="flex flex-col items-center text-center">
-          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#087F83] text-white shadow-sm">
+          <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[var(--rg-accent)] text-white">
             <Waves className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h1 className="mt-3 text-2xl font-semibold text-[#172D3B]">
+          <h1 className="mt-3 text-2xl font-semibold tracking-tight text-[var(--rg-ink)]">
             Create a Researcher Account
           </h1>
-          <p className="mt-1 text-sm text-[#526879]">
+          <p className="mt-1 text-sm text-[var(--rg-muted)]">
             Register for ReefGuard AI survey isolation and NOAA analysis
           </p>
         </div>
 
-        <div className="rounded-xl border border-[#DCE5EB] bg-white p-6 shadow-sm">
+        <div className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-6">
           <div className="mb-4 flex items-start gap-2 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3 text-xs text-[#526879]">
             <Info className="mt-0.5 h-4 w-4 shrink-0 text-[#087F83]" aria-hidden="true" />
             <span>
@@ -144,7 +144,7 @@ export function RegisterPage() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#087F83] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#05686D] disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-[var(--rg-accent)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[var(--rg-accent-hover)] disabled:cursor-not-allowed disabled:opacity-60"
             >
               {submitting ? (
                 <>

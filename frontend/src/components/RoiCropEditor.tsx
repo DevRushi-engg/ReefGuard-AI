@@ -139,6 +139,26 @@ export function RoiCropEditor({
     dragStartRef.current = null;
   };
 
+  useEffect(() => {
+    if (!dragMode) return;
+    window.addEventListener('blur', endDrag);
+    return () => window.removeEventListener('blur', endDrag);
+  }, [dragMode]);
+
+  const handleRoiKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const step = e.shiftKey ? 0.1 : 0.02;
+    let nextX = roi.x;
+    let nextY = roi.y;
+    if (e.key === 'ArrowLeft') nextX = Math.max(0, roi.x - step);
+    else if (e.key === 'ArrowRight') nextX = Math.min(1 - roi.w, roi.x + step);
+    else if (e.key === 'ArrowUp') nextY = Math.max(0, roi.y - step);
+    else if (e.key === 'ArrowDown') nextY = Math.min(1 - roi.h, roi.y + step);
+    else return;
+    e.preventDefault();
+    setEditingField(null);
+    onChange(clampRoiBox({ ...roi, x: nextX, y: nextY }));
+  };
+
   const commitFieldValue = (key: keyof RoiBox, raw: string) => {
     const trimmed = raw.trim();
     if (trimmed === '') return;
@@ -210,7 +230,8 @@ export function RoiCropEditor({
             onPointerMove={handlePointerMove}
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
-            className="relative inline-block max-w-full select-none overflow-hidden rounded-lg border border-[#DCE5EB] bg-slate-900/5"
+            onLostPointerCapture={endDrag}
+            className="relative inline-block max-w-full touch-none select-none overflow-hidden rounded-lg border border-[var(--rg-border)] bg-slate-900/5"
           >
             <AuthorizedImage
               ref={(el) => {
@@ -235,7 +256,9 @@ export function RoiCropEditor({
             {/* Dimmed outside mask via box-shadow */}
             <div
               role="region"
-              aria-label="Selected crop rectangle"
+              tabIndex={0}
+              aria-label="Selected crop rectangle. Use arrow keys to nudge position, or drag to move."
+              onKeyDown={handleRoiKeyDown}
               onPointerDown={(e) => startDrag('move', e)}
               style={{
                 left: `${roi.x * 100}%`,
@@ -244,7 +267,7 @@ export function RoiCropEditor({
                 height: `${roi.h * 100}%`,
                 boxShadow: '0 0 0 9999px rgba(16, 45, 67, 0.48)',
               }}
-              className="absolute cursor-move border-2 border-[#087F83] bg-transparent"
+              className="absolute touch-none cursor-move border-2 border-[var(--rg-accent)] bg-transparent focus-visible:ring-2 focus-visible:ring-white"
             >
               <span className="pointer-events-none absolute left-1 top-1 rounded bg-[#102D43]/85 px-1.5 py-0.5 font-mono text-[10px] text-white tabular-nums">
                 {pixelBox.cropWidth}×{pixelBox.cropHeight} px
@@ -253,7 +276,7 @@ export function RoiCropEditor({
                 type="button"
                 aria-label="Resize crop region"
                 onPointerDown={(e) => startDrag('resize', e)}
-                className="absolute -bottom-2 -right-2 h-4 w-4 cursor-nwse-resize rounded-sm border border-white bg-[#087F83] shadow"
+                className="absolute -bottom-3 -right-3 h-6 w-6 touch-none cursor-nwse-resize rounded-md border-2 border-white bg-[var(--rg-accent)] shadow"
               />
             </div>
           </div>

@@ -78,7 +78,7 @@ export function DetectionOverlayPanel({
   return (
     <section
       aria-label="YOLO11 coral colony region detection"
-      className="rounded-xl border border-[#DCE5EB] bg-white p-4 shadow-sm"
+      className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -89,23 +89,24 @@ export function DetectionOverlayPanel({
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-[#526879]">
+          <label className="flex items-center gap-2 text-xs text-[var(--rg-muted)] tabular-nums">
             <span>Min confidence: {minConfidence.toFixed(2)}</span>
             <input
               type="range"
+              aria-label="Minimum detection confidence threshold"
               min={0.1}
               max={0.9}
               step={0.05}
               value={minConfidence}
               onChange={(e) => setMinConfidence(Number(e.target.value))}
-              className="accent-[#087F83]"
+              className="accent-[var(--rg-accent)]"
             />
           </label>
           <button
             type="button"
             disabled={busy}
             onClick={handleRunDetect}
-            className="rounded-md bg-[#102D43] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
+            className="min-h-[36px] rounded-md bg-[#102D43] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
           >
             {busy ? 'Detecting…' : 'Detect Coral Regions'}
           </button>

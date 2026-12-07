@@ -99,7 +99,7 @@ export function Sam2PromptPanel({
   return (
     <section
       aria-label="SAM2.1 promptable coral segmentation"
-      className="rounded-xl border border-[#DCE5EB] bg-white p-4 shadow-sm"
+      className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-4"
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
@@ -113,10 +113,10 @@ export function Sam2PromptPanel({
           <button
             type="button"
             onClick={() => setActiveLabel(1)}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+            className={`min-h-[36px] rounded-md px-2.5 py-1 text-xs font-medium ${
               activeLabel === 1
-                ? 'bg-[#087F83] text-white'
-                : 'border border-[#DCE5EB] bg-white text-[#526879]'
+                ? 'bg-[var(--rg-accent)] text-white'
+                : 'border border-[var(--rg-border)] bg-[var(--rg-surface)] text-[var(--rg-muted)]'
             }`}
           >
             + Foreground Point

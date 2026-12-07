@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -35,6 +35,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [mobileMenuOpen]);
+
   const navItems = isAdmin
     ? [...BASE_NAV_ITEMS, { to: '/admin/users', label: 'Admin Users', icon: Users, end: false }]
     : BASE_NAV_ITEMS;
@@ -59,7 +68,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         </div>
         <button
           type="button"
-          className="rounded-md p-1.5 text-[#E0ECF2] hover:bg-white/10 lg:hidden"
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 text-[var(--rg-sidebar-ink)] hover:bg-white/10 lg:hidden"
           onClick={() => setMobileMenuOpen(false)}
           aria-label="Close navigation menu"
         >
@@ -135,7 +144,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="inline-flex items-center justify-center rounded-md border border-[#DCE5EB] bg-white p-2 text-[#172D3B] hover:bg-[#F4F7FA] lg:hidden"
+                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--rg-border)] bg-[var(--rg-surface)] p-2 text-[var(--rg-ink)] hover:bg-[var(--rg-bg)] lg:hidden"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
@@ -185,16 +194,16 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </div>
 
               {user && (
-                <div className="flex flex-wrap items-center gap-2 border-l border-[#DCE5EB] pl-3">
+                <div className="flex flex-wrap items-center gap-2 sm:border-l sm:border-[var(--rg-border)] sm:pl-3">
                   <div className="flex items-center gap-1.5 text-xs">
-                    <span className="max-w-[150px] truncate font-medium text-[#172D3B]" title={user.email}>
+                    <span className="max-w-[150px] truncate font-medium text-[var(--rg-ink)]" title={user.email}>
                       {user.fullName || user.email}
                     </span>
                     <span
                       className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${
                         isAdmin
                           ? 'border-[#087F83]/30 bg-teal-50 text-[#087F83]'
-                          : 'border-[#DCE5EB] bg-[#F4F7FA] text-[#526879]'
+                          : 'border-[var(--rg-border)] bg-[var(--rg-bg)] text-[var(--rg-muted)]'
                       }`}
                     >
                       {isAdmin && <Shield className="h-3 w-3" aria-hidden="true" />}
@@ -204,7 +213,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={() => void handleLogout()}
-                    className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+                    className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[var(--rg-border)] bg-[var(--rg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--rg-ink)] hover:bg-[var(--rg-bg)]"
                   >
                     <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                     Logout

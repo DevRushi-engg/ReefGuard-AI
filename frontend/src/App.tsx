@@ -1,34 +1,80 @@
+import React, { Suspense, lazy } from 'react';
 import { BrowserRouter, Link, Route, Routes } from 'react-router-dom';
 import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppProvider } from './context/AppContext';
 import { AuthProvider } from './context/AuthContext';
-import { AboutPage } from './pages/AboutPage';
-import { AdminUsersPage } from './pages/AdminUsersPage';
-import { ClimatePage } from './pages/ClimatePage';
-import { HistoryPage } from './pages/HistoryPage';
 import { LoginPage } from './pages/LoginPage';
-import { MapPage } from './pages/MapPage';
-import { NewSurveyPage } from './pages/NewSurveyPage';
-import { OverviewPage } from './pages/OverviewPage';
 import { RegisterPage } from './pages/RegisterPage';
-import { ResearchPage } from './pages/ResearchPage';
-import { SurveyDetailPage } from './pages/SurveyDetailPage';
+
+const OverviewPage = lazy(() =>
+  import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage })),
+);
+const NewSurveyPage = lazy(() =>
+  import('./pages/NewSurveyPage').then((m) => ({ default: m.NewSurveyPage })),
+);
+const MapPage = lazy(() => import('./pages/MapPage').then((m) => ({ default: m.MapPage })));
+const ClimatePage = lazy(() =>
+  import('./pages/ClimatePage').then((m) => ({ default: m.ClimatePage })),
+);
+const HistoryPage = lazy(() =>
+  import('./pages/HistoryPage').then((m) => ({ default: m.HistoryPage })),
+);
+const SurveyDetailPage = lazy(() =>
+  import('./pages/SurveyDetailPage').then((m) => ({ default: m.SurveyDetailPage })),
+);
+const ResearchPage = lazy(() =>
+  import('./pages/ResearchPage').then((m) => ({ default: m.ResearchPage })),
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage })),
+);
+const AdminUsersPage = lazy(() =>
+  import('./pages/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })),
+);
+
+function RouteLoadingFallback() {
+  return (
+    <div
+      role="status"
+      aria-live="polite"
+      className="flex min-h-[240px] items-center justify-center rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-8 text-sm text-[var(--rg-muted)]"
+    >
+      Loading view…
+    </div>
+  );
+}
 
 function NotFoundPage() {
   return (
-    <div className="rounded-xl border border-[#DCE5EB] bg-white p-8 text-center">
-      <h1 className="text-xl font-semibold text-[#172D3B]">Page not found</h1>
-      <p className="mt-2 text-sm text-[#526879]">
-        The requested route does not exist in this Semester I ReefGuard AI console.
+    <div className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-8 text-center">
+      <h1 className="text-xl font-semibold text-[var(--rg-ink)]">Page not found</h1>
+      <p className="mt-2 text-sm text-[var(--rg-muted)]">
+        The requested route does not exist in this ReefGuard AI console.
       </p>
       <Link
         to="/"
-        className="mt-4 inline-block rounded-md bg-[#087F83] px-4 py-2 text-sm font-medium text-white hover:bg-[#05686D]"
+        className="mt-4 inline-flex min-h-[44px] items-center rounded-md bg-[var(--rg-accent)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--rg-accent-hover)]"
       >
         Return to Overview
       </Link>
     </div>
+  );
+}
+
+function ProtectedShell({
+  children,
+  requireAdmin = false,
+}: {
+  children: React.ReactNode;
+  requireAdmin?: boolean;
+}) {
+  return (
+    <ProtectedRoute requireAdmin={requireAdmin}>
+      <Layout>
+        <Suspense fallback={<RouteLoadingFallback />}>{children}</Suspense>
+      </Layout>
+    </ProtectedRoute>
   );
 }
 
@@ -42,101 +88,81 @@ export function AppRoutes() {
           <Route
             path="/"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <OverviewPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <OverviewPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/analysis/new"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <NewSurveyPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <NewSurveyPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/map"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <MapPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <MapPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/climate"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <ClimatePage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <ClimatePage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/history"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <HistoryPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <HistoryPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/history/:id"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <SurveyDetailPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <SurveyDetailPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/research"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <ResearchPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <ResearchPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/about"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <AboutPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <AboutPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="/admin/users"
             element={
-              <ProtectedRoute requireAdmin>
-                <Layout>
-                  <AdminUsersPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell requireAdmin>
+                <AdminUsersPage />
+              </ProtectedShell>
             }
           />
           <Route
             path="*"
             element={
-              <ProtectedRoute>
-                <Layout>
-                  <NotFoundPage />
-                </Layout>
-              </ProtectedRoute>
+              <ProtectedShell>
+                <NotFoundPage />
+              </ProtectedShell>
             }
           />
         </Routes>
