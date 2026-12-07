@@ -6,6 +6,10 @@ from typing import Any
 
 from app.config import Settings
 from app.schemas.capabilities import CapabilityInfo, CapabilityStatus
+from app.services.bleaching_risk_operational import (
+    OPERATIONAL_DISCLAIMER,
+    OperationalBleachingRiskService,
+)
 from app.services.copernicus import (
     COPERNICUS_DISCLAIMER,
     COPERNICUS_LICENSE,
@@ -97,6 +101,31 @@ def build_capabilities_map(
         else:
             xgb_status = "unavailable"
             xgb_error = "BLEACHING_RISK_UNAVAILABLE"
+
+    # 3b. Operational NOAA CRW v3.1 XGBoost + TreeExplainer SHAP
+    noaa_xgb_status: CapabilityStatus = "disabled"
+    noaa_xgb_error: str | None = "BLEACHING_RISK_NOAA_DISABLED"
+    noaa_xgb_ready = False
+    noaa_xgb_model_id = "reefguard-xgb-noaa-crw-v31"
+    if settings.enable_noaa_bleaching_risk:
+        noaa_svc = OperationalBleachingRiskService(settings)
+        ok, err_code = noaa_svc.verify_artifacts_on_disk()
+        if ok:
+            noaa_xgb_status = "ready"
+            noaa_xgb_error = None
+            noaa_xgb_ready = True
+            try:
+                manifest_data = json.loads(
+                    (settings.xgboost_noaa_model_dir.resolve() / "manifest.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+                noaa_xgb_model_id = str(manifest_data.get("model_id", noaa_xgb_model_id))
+            except Exception:
+                pass
+        else:
+            noaa_xgb_status = "unavailable"
+            noaa_xgb_error = err_code or "BLEACHING_RISK_NOAA_UNAVAILABLE"
 
     # 4. YOLO11 Coral Detection (failed held-out gate -> disabled)
     det_status: CapabilityStatus = "disabled"
@@ -275,6 +304,19 @@ def build_capabilities_map(
                 "Research evaluation module trained on BCO-DMO 773466; not connected to live NOAA Virtual Station rows due to missing benthic site predictors."
             ),
             error_code=xgb_error,
+        ),
+        "bleaching_risk_noaa": CapabilityInfo(
+            id="bleaching_risk_noaa",
+            label="Operational NOAA CRW v3.1 XGBoost + TreeExplainer SHAP",
+            category="Integrated — Custom Trained & Validated",
+            status=noaa_xgb_status,
+            enabled=settings.enable_noaa_bleaching_risk,
+            live_integrated=settings.enable_noaa_bleaching_risk and noaa_xgb_ready,
+            model_id=noaa_xgb_model_id,
+            revision=None,
+            license="agpl-3.0",
+            disclaimer=OPERATIONAL_DISCLAIMER,
+            error_code=noaa_xgb_error,
         ),
         "coral_detection": CapabilityInfo(
             id="coral_detection",

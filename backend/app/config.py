@@ -86,6 +86,13 @@ class Settings(BaseSettings):
     enable_bleaching_risk_model: bool = Field(default=True)
     xgboost_model_dir: Path = Field(default=Path("./models/v03/xgboost"))
     xgboost_artifact_dir: Path = Field(default=Path("./artifacts/v03/xgboost"))
+    enable_noaa_bleaching_risk: bool = Field(default=True)
+    xgboost_noaa_model_dir: Path = Field(default=Path("./models/v03/xgboost_noaa_crw"))
+    xgboost_noaa_artifact_dir: Path = Field(
+        default=Path("./artifacts/v03/xgboost_noaa_crw")
+    )
+    noaa_erddap_timeout_seconds: int = Field(default=20, ge=5, le=120)
+    noaa_erddap_cache_dir: Path = Field(default=Path("./artifacts/noaa_crw_cache"))
     enable_coral_detection: bool = Field(default=False)
     detector_weights_path: Path | None = Field(default=None)
     enable_species_taxonomy: bool = Field(default=True)
@@ -118,6 +125,9 @@ class Settings(BaseSettings):
         "lstm_artifact_dir",
         "xgboost_model_dir",
         "xgboost_artifact_dir",
+        "xgboost_noaa_model_dir",
+        "xgboost_noaa_artifact_dir",
+        "noaa_erddap_cache_dir",
         mode="before",
     )
     @classmethod

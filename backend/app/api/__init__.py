@@ -3,6 +3,7 @@ from fastapi import APIRouter
 
 from app.api.artifacts import router as artifacts_router
 from app.api.bleaching_risk import router as bleaching_risk_router
+from app.api.bleaching_risk_noaa import router as bleaching_risk_noaa_router
 from app.api.capabilities import router as capabilities_router
 from app.api.copernicus import router as copernicus_router
 from app.api.detection import router as detection_router
@@ -24,6 +25,7 @@ api_router.include_router(copernicus_router)
 api_router.include_router(forecast_router)
 api_router.include_router(outlook_router)
 api_router.include_router(bleaching_risk_router)
+api_router.include_router(bleaching_risk_noaa_router)
 api_router.include_router(uploads_router)
 api_router.include_router(preprocessing_router)
 api_router.include_router(sam2_router)

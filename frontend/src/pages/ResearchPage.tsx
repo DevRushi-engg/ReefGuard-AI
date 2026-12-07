@@ -1,12 +1,15 @@
 import { AlertTriangle, FlaskConical, Lock, ShieldAlert } from 'lucide-react';
 import { BleachingRiskShapPanel } from '../components/BleachingRiskShapPanel';
+import { NoaaBleachingRiskPanel } from '../components/NoaaBleachingRiskPanel';
 import { useAppContext } from '../context/AppContext';
 
 export function ResearchPage() {
   const { capabilities } = useAppContext();
+  const noaaXgbCap = capabilities.bleaching_risk_noaa;
   const xgbCap = capabilities.bleaching_risk_xgboost;
   const detCap = capabilities.coral_detection;
   const copCap = capabilities.copernicus_marine;
+  const noaaXgbEnabled = noaaXgbCap?.status === 'ready';
   const xgbEnabled = xgbCap?.status === 'experimental';
 
   return (
@@ -19,12 +22,32 @@ export function ResearchPage() {
           </h1>
         </div>
         <p className="mt-1 text-sm text-[#526879]">
-          Reproducible v0.3 experimental evaluations, feasibility gate disclosures, and blocked
-          external integrations kept separate from live Indian survey and station workflows.
+          Operational NOAA CRW v3.1 gridded bleaching risk assessment alongside reproducible v0.3
+          experimental evaluations, feasibility gate disclosures, and blocked external integrations.
         </p>
       </div>
 
-      {/* Research-Only XGBoost + TreeExplainer SHAP */}
+      {/* Operational NOAA CRW v3.1 XGBoost + TreeExplainer SHAP */}
+      {noaaXgbEnabled ? (
+        <NoaaBleachingRiskPanel enabled={true} />
+      ) : (
+        <section className="rounded-xl border border-[#DCE5EB] bg-white p-5">
+          <div className="flex items-start gap-2.5 text-sm text-[#526879]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#A65B13]" aria-hidden="true" />
+            <div>
+              <h2 className="font-semibold text-[#172D3B]">
+                Operational NOAA CRW v3.1 Bleaching Risk ({noaaXgbCap?.status ?? 'unavailable'})
+              </h2>
+              <p className="mt-1 text-xs">
+                {noaaXgbCap?.disclaimer ??
+                  'Operational NOAA CRW v3.1 XGBoost + SHAP artifacts are currently disabled or unavailable.'}
+              </p>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* Preserved Research-Only CoRTAD XGBoost + TreeExplainer SHAP */}
       {xgbEnabled ? (
         <BleachingRiskShapPanel enabled={true} />
       ) : (

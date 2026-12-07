@@ -1499,6 +1499,218 @@
         }
       }
     },
+    "/api/v1/bleaching-risk/noaa/model-info": {
+      "get": {
+        "tags": [
+          "bleaching-risk-noaa"
+        ],
+        "summary": "Get Noaa Bleaching Model Info",
+        "operationId": "get_noaa_bleaching_model_info_api_v1_bleaching_risk_noaa_model_info_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoaaBleachingModelInfoResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/bleaching-risk/noaa/assess": {
+      "post": {
+        "tags": [
+          "bleaching-risk-noaa"
+        ],
+        "summary": "Assess Noaa Bleaching Risk",
+        "operationId": "assess_noaa_bleaching_risk_api_v1_bleaching_risk_noaa_assess_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/NoaaBleachingAssessRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NoaaBleachingAssessResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Not Found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Conflict",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Request Entity Too Large",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "415": {
+            "description": "Unsupported Media Type",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too Many Requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Service Unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorEnvelope"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/uploads": {
       "post": {
         "tags": [
@@ -4390,6 +4602,275 @@
         ],
         "title": "ModelHealth"
       },
+      "NoaaBleachingAssessRequest": {
+        "properties": {
+          "latitudeDeg": {
+            "type": "number",
+            "title": "Latitudedeg"
+          },
+          "longitudeDeg": {
+            "type": "number",
+            "title": "Longitudedeg"
+          },
+          "assessmentDate": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assessmentdate"
+          },
+          "useCache": {
+            "type": "boolean",
+            "title": "Usecache",
+            "default": true
+          }
+        },
+        "type": "object",
+        "required": [
+          "latitudeDeg",
+          "longitudeDeg"
+        ],
+        "title": "NoaaBleachingAssessRequest"
+      },
+      "NoaaBleachingAssessResponse": {
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "modelFormat": {
+            "type": "string",
+            "title": "Modelformat"
+          },
+          "modelSha256": {
+            "type": "string",
+            "title": "Modelsha256"
+          },
+          "taskName": {
+            "type": "string",
+            "title": "Taskname"
+          },
+          "predictedProbability": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Predictedprobability"
+          },
+          "predictedLabel": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Predictedlabel"
+          },
+          "decisionThreshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Decisionthreshold"
+          },
+          "riskCategory": {
+            "type": "string",
+            "enum": [
+              "low",
+              "moderate",
+              "high"
+            ],
+            "title": "Riskcategory"
+          },
+          "rawMargin": {
+            "type": "number",
+            "title": "Rawmargin"
+          },
+          "shapBaseValue": {
+            "type": "number",
+            "title": "Shapbasevalue"
+          },
+          "shapSum": {
+            "type": "number",
+            "title": "Shapsum"
+          },
+          "additivityError": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Additivityerror"
+          },
+          "contributions": {
+            "items": {
+              "$ref": "#/components/schemas/NoaaShapContribution"
+            },
+            "type": "array",
+            "title": "Contributions"
+          },
+          "computedFeatures": {
+            "additionalProperties": {
+              "type": "number"
+            },
+            "type": "object",
+            "title": "Computedfeatures"
+          },
+          "inputProvenance": {
+            "$ref": "#/components/schemas/NoaaCrwInputProvenance"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "modelId",
+          "modelFormat",
+          "modelSha256",
+          "taskName",
+          "predictedProbability",
+          "predictedLabel",
+          "decisionThreshold",
+          "riskCategory",
+          "rawMargin",
+          "shapBaseValue",
+          "shapSum",
+          "additivityError",
+          "contributions",
+          "computedFeatures",
+          "inputProvenance",
+          "warnings",
+          "limitations",
+          "disclaimer"
+        ],
+        "title": "NoaaBleachingAssessResponse"
+      },
+      "NoaaBleachingModelInfoResponse": {
+        "properties": {
+          "modelId": {
+            "type": "string",
+            "title": "Modelid"
+          },
+          "modelFormat": {
+            "type": "string",
+            "title": "Modelformat"
+          },
+          "modelSha256": {
+            "type": "string",
+            "title": "Modelsha256"
+          },
+          "taskName": {
+            "type": "string",
+            "title": "Taskname"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "unavailable",
+              "disabled"
+            ],
+            "title": "Status"
+          },
+          "decisionThreshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Decisionthreshold"
+          },
+          "datasetProvenance": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Datasetprovenance"
+          },
+          "featureSchema": {
+            "items": {
+              "$ref": "#/components/schemas/NoaaFeatureMetadataItem"
+            },
+            "type": "array",
+            "title": "Featureschema"
+          },
+          "siteGroupedEvaluation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Sitegroupedevaluation"
+          },
+          "chronologicalEvaluation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Chronologicalevaluation"
+          },
+          "indianRegionEvaluation": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Indianregionevaluation"
+          },
+          "matchingAuditSummary": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Matchingauditsummary"
+          },
+          "lstmFeasibilityVerdict": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Lstmfeasibilityverdict"
+          },
+          "presetLocations": {
+            "items": {
+              "$ref": "#/components/schemas/NoaaPresetLocation"
+            },
+            "type": "array",
+            "title": "Presetlocations"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "disclaimer": {
+            "type": "string",
+            "title": "Disclaimer"
+          }
+        },
+        "type": "object",
+        "required": [
+          "modelId",
+          "modelFormat",
+          "modelSha256",
+          "taskName",
+          "status",
+          "decisionThreshold",
+          "datasetProvenance",
+          "featureSchema",
+          "siteGroupedEvaluation",
+          "chronologicalEvaluation",
+          "indianRegionEvaluation",
+          "matchingAuditSummary",
+          "lstmFeasibilityVerdict",
+          "presetLocations",
+          "limitations",
+          "disclaimer"
+        ],
+        "title": "NoaaBleachingModelInfoResponse"
+      },
       "NoaaCacheHealth": {
         "properties": {
           "regionsCached": {
@@ -4426,6 +4907,179 @@
           "regionsCached"
         ],
         "title": "NoaaCacheHealth"
+      },
+      "NoaaCrwInputProvenance": {
+        "properties": {
+          "erddapDatasetIds": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Erddapdatasetids"
+          },
+          "erddapServer": {
+            "type": "string",
+            "title": "Erddapserver"
+          },
+          "matchedGridLat": {
+            "type": "number",
+            "title": "Matchedgridlat"
+          },
+          "matchedGridLon": {
+            "type": "number",
+            "title": "Matchedgridlon"
+          },
+          "gridDistanceKm": {
+            "type": "number",
+            "title": "Griddistancekm"
+          },
+          "assessmentDate": {
+            "type": "string",
+            "title": "Assessmentdate"
+          },
+          "fetchedAt": {
+            "type": "string",
+            "title": "Fetchedat"
+          },
+          "cacheHit": {
+            "type": "boolean",
+            "title": "Cachehit"
+          },
+          "historyDaysUsed": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Historydaysused"
+          },
+          "validDays84D": {
+            "type": "integer",
+            "minimum": 0.0,
+            "title": "Validdays84D"
+          }
+        },
+        "type": "object",
+        "required": [
+          "erddapDatasetIds",
+          "erddapServer",
+          "matchedGridLat",
+          "matchedGridLon",
+          "gridDistanceKm",
+          "assessmentDate",
+          "fetchedAt",
+          "cacheHit",
+          "historyDaysUsed",
+          "validDays84D"
+        ],
+        "title": "NoaaCrwInputProvenance"
+      },
+      "NoaaFeatureMetadataItem": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "unit",
+          "description"
+        ],
+        "title": "NoaaFeatureMetadataItem"
+      },
+      "NoaaPresetLocation": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "latitudeDeg": {
+            "type": "number",
+            "title": "Latitudedeg"
+          },
+          "longitudeDeg": {
+            "type": "number",
+            "title": "Longitudedeg"
+          },
+          "regionNote": {
+            "type": "string",
+            "title": "Regionnote"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "label",
+          "latitudeDeg",
+          "longitudeDeg",
+          "regionNote"
+        ],
+        "title": "NoaaPresetLocation"
+      },
+      "NoaaShapContribution": {
+        "properties": {
+          "feature": {
+            "type": "string",
+            "title": "Feature"
+          },
+          "value": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Value"
+          },
+          "shapValue": {
+            "type": "number",
+            "title": "Shapvalue"
+          },
+          "absShapValue": {
+            "type": "number",
+            "title": "Absshapvalue"
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "increases_risk",
+              "decreases_risk",
+              "neutral"
+            ],
+            "title": "Direction"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "description": {
+            "type": "string",
+            "title": "Description"
+          }
+        },
+        "type": "object",
+        "required": [
+          "feature",
+          "shapValue",
+          "absShapValue",
+          "direction",
+          "unit",
+          "description"
+        ],
+        "title": "NoaaShapContribution"
       },
       "OutlookResponse": {
         "properties": {

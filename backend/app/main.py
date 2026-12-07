@@ -22,6 +22,7 @@ from app.exceptions import AppError
 from app.models import Region, Survey
 from app.schemas.common import ErrorDetail, ErrorEnvelope
 from app.services.bleaching_risk import BleachingRiskService
+from app.services.bleaching_risk_operational import OperationalBleachingRiskService
 from app.services.climate import ALLOWLISTED_STATIONS
 from app.services.copernicus import CopernicusService
 from app.services.coral_detection import CoralDetectorService
@@ -141,6 +142,7 @@ def create_app(
         settings.lstm_model_dir, settings.lstm_artifact_dir
     )
     app.state.bleaching_risk = BleachingRiskService(settings)
+    app.state.bleaching_risk_noaa = OperationalBleachingRiskService(settings)
     app.state.coral_detector = CoralDetectorService(settings, app.state.vision)
     app.state.taxonomy = TaxonomyService(settings, app.state.vision)
     app.state.vit_xai = VitXaiService(settings, app.state.vision)
