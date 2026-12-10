@@ -19,7 +19,7 @@ export function ClimateStatusBadge({
 }) {
   if (status === 'live') {
     return (
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-[#16734B]">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-[var(--rg-healthy-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--rg-healthy)]">
         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
         Live NOAA fetch{delayed ? ' (delayed obs)' : ''}
       </span>
@@ -27,7 +27,7 @@ export function ClimateStatusBadge({
   }
   if (status === 'cached') {
     return (
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-[#087F83]">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-medium text-[var(--rg-primary-ink)]">
         <Clock className="h-3.5 w-3.5" aria-hidden="true" />
         Cached snapshot{delayed ? ' (delayed obs)' : ''}
       </span>
@@ -35,14 +35,14 @@ export function ClimateStatusBadge({
   }
   if (status === 'cached_stale') {
     return (
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-200 bg-[#FDF6EC] px-2.5 py-0.5 text-xs font-medium text-[#A65B13]">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-amber-200 bg-[var(--rg-attention-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--rg-attention)]">
         <AlertTriangle className="h-3.5 w-3.5" aria-hidden="true" />
         Cached stale (&gt;6h){delayed ? ' · delayed' : ''}
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-[#526879]">
+    <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-[var(--rg-secondary)]">
       <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
       Unavailable
     </span>
@@ -59,8 +59,8 @@ export function AlertCodeBadge({
   const meta = getAlertLevelMeta(code);
   if (!meta) {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-slate-300 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-[#526879]">
-        <HelpCircle className="h-3.5 w-3.5 text-[#64748B]" aria-hidden="true" />
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-dashed border-slate-300 bg-slate-50 px-2.5 py-0.5 text-xs font-medium text-[var(--rg-secondary)]">
+        <HelpCircle className="h-3.5 w-3.5 text-[var(--rg-unknown)]" aria-hidden="true" />
         {label ?? 'No alert data'}
       </span>
     );
@@ -83,7 +83,7 @@ export function AlertCodeBadge({
 export function SurveyStatusBadge({ status }: { status: SurveyRecord['status'] }) {
   if (status === 'complete') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-emerald-50 px-2 py-0.5 text-xs font-medium text-[#16734B]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200 bg-[var(--rg-healthy-bg)] px-2 py-0.5 text-xs font-medium text-[var(--rg-healthy)]">
         <CheckCircle2 className="h-3 w-3" aria-hidden="true" />
         Complete
       </span>
@@ -91,7 +91,7 @@ export function SurveyStatusBadge({ status }: { status: SurveyRecord['status'] }
   }
   if (status === 'partial') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-[#FDF6EC] px-2 py-0.5 text-xs font-medium text-[#A65B13]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-[var(--rg-attention-bg)] px-2 py-0.5 text-xs font-medium text-[var(--rg-attention)]">
         <AlertTriangle className="h-3 w-3" aria-hidden="true" />
         Partial (no climate)
       </span>
@@ -99,14 +99,14 @@ export function SurveyStatusBadge({ status }: { status: SurveyRecord['status'] }
   }
   if (status === 'running') {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-xs font-medium text-[#087F83]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2 py-0.5 text-xs font-medium text-[var(--rg-primary-ink)]">
         <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />
         Running
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-[#FDF2F2] px-2 py-0.5 text-xs font-medium text-[#AD3737]">
+    <span className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-[var(--rg-alert-bg)] px-2 py-0.5 text-xs font-medium text-[var(--rg-alert)]">
       <ShieldAlert className="h-3 w-3" aria-hidden="true" />
       Failed
     </span>
@@ -116,7 +116,7 @@ export function SurveyStatusBadge({ status }: { status: SurveyRecord['status'] }
 export function ModelStatusBadge({ status }: { status: ModelHealth['status'] }) {
   if (status === 'ready') {
     return (
-      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-[#16734B]">
+      <span className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200 bg-[var(--rg-healthy-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--rg-healthy)]">
         <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
         Model ready
       </span>
@@ -124,14 +124,14 @@ export function ModelStatusBadge({ status }: { status: ModelHealth['status'] }) 
   }
   if (status === 'loading') {
     return (
-      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-[#FDF6EC] px-2.5 py-0.5 text-xs font-medium text-[#A65B13]">
+      <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-200 bg-[var(--rg-attention-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--rg-attention)]">
         <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
         Loading local model
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-[#FDF2F2] px-2.5 py-0.5 text-xs font-medium text-[#AD3737]">
+    <span className="inline-flex items-center gap-1.5 rounded-full border border-red-200 bg-[var(--rg-alert-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--rg-alert)]">
       <ShieldAlert className="h-3.5 w-3.5" aria-hidden="true" />
       Model {status}
     </span>
@@ -149,7 +149,7 @@ export function ClassificationBadge({
 }) {
   if (!rawLabel || !displayLabel) {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-[#526879]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-slate-300 bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-[var(--rg-secondary)]">
         Unavailable
       </span>
     );
@@ -160,8 +160,8 @@ export function ClassificationBadge({
       <span
         className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-0.5 text-xs font-semibold ${
           isBleached
-            ? 'border-amber-300 bg-[#FDF6EC] text-[#A65B13]'
-            : 'border-emerald-200 bg-emerald-50 text-[#16734B]'
+            ? 'border-amber-300 bg-[var(--rg-attention-bg)] text-[var(--rg-attention)]'
+            : 'border-emerald-200 bg-[var(--rg-healthy-bg)] text-[var(--rg-healthy)]'
         }`}
       >
         {isBleached ? (
@@ -172,7 +172,7 @@ export function ClassificationBadge({
         {displayLabel}
       </span>
       {reviewRequired && (
-        <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-[#FDF6EC] px-2 py-0.5 text-xs font-medium text-[#A65B13]">
+        <span className="inline-flex items-center gap-1 rounded-full border border-amber-300 bg-[var(--rg-attention-bg)] px-2 py-0.5 text-xs font-medium text-[var(--rg-attention)]">
           <AlertTriangle className="h-3 w-3" aria-hidden="true" />
           Review required
         </span>

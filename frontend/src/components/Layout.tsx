@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import {
   Activity,
@@ -31,18 +31,31 @@ const BASE_NAV_ITEMS = [
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuTriggerRef = useRef<HTMLButtonElement | null>(null);
   const { health, regions, selectedRegionId, setSelectedRegionId } = useAppContext();
   const { user, isAdmin, logout } = useAuth();
   const navigate = useNavigate();
 
+  const closeMobileMenu = useCallback((restoreFocus = false) => {
+    setMobileMenuOpen(false);
+    if (restoreFocus) {
+      requestAnimationFrame(() => {
+        menuTriggerRef.current?.focus();
+      });
+    }
+  }, []);
+
   useEffect(() => {
     if (!mobileMenuOpen) return;
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMobileMenuOpen(false);
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeMobileMenu(true);
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [mobileMenuOpen]);
+  }, [mobileMenuOpen, closeMobileMenu]);
 
   const navItems = isAdmin
     ? [...BASE_NAV_ITEMS, { to: '/admin/users', label: 'Admin Users', icon: Users, end: false }]
@@ -55,21 +68,21 @@ export function Layout({ children }: { children: React.ReactNode }) {
   };
 
   const sidebarContent = (
-    <div className="flex h-full flex-col bg-[#102D43] text-[#E0ECF2]">
+    <div className="flex h-full flex-col bg-[var(--rg-sidebar)] text-[var(--rg-sidebar-text)]">
       <div className="flex h-16 items-center justify-between border-b border-white/10 px-4">
         <div className="flex items-center gap-2.5">
-          <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#087F83] text-white">
+          <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--rg-primary)] text-white">
             <Waves className="h-5 w-5" aria-hidden="true" />
           </div>
           <div>
             <div className="text-sm font-semibold tracking-tight text-white">ReefGuard AI</div>
-            <div className="text-[11px] text-[#E0ECF2]/75">Marine Ops Console</div>
+            <div className="text-xs text-[var(--rg-sidebar-text)]/80">Marine Ops Console</div>
           </div>
         </div>
         <button
           type="button"
-          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 text-[var(--rg-sidebar-ink)] hover:bg-white/10 lg:hidden"
-          onClick={() => setMobileMenuOpen(false)}
+          className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md p-2 text-[var(--rg-sidebar-text)] hover:bg-white/10 lg:hidden"
+          onClick={() => closeMobileMenu(true)}
           aria-label="Close navigation menu"
         >
           <X className="h-5 w-5" />
@@ -84,12 +97,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
               key={item.to}
               to={item.to}
               end={item.end}
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={() => closeMobileMenu(false)}
               className={({ isActive }) =>
-                `flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
+                `flex min-h-[40px] items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
                   isActive
-                    ? 'bg-[#087F83] text-white'
-                    : 'text-[#E0ECF2] hover:bg-white/10 hover:text-white'
+                    ? 'bg-[var(--rg-primary-ink)] text-white'
+                    : 'text-[var(--rg-sidebar-text)] hover:bg-white/10 hover:text-white'
                 }`
               }
             >
@@ -100,7 +113,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         })}
       </nav>
 
-      <div className="border-t border-white/10 p-4 text-xs text-[#E0ECF2]/80">
+      <div className="border-t border-white/10 p-4 text-xs text-[var(--rg-sidebar-text)]/85">
         <p className="font-medium text-white">Experimental Prototype</p>
         <p className="mt-1 leading-relaxed">
           Hard-coral patch classifier (AGPL-3.0) + NOAA CRW 5 km virtual stations. Not an official
@@ -111,25 +124,30 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#F4F7FA] text-[#172D3B]">
+    <div className="min-h-screen bg-[var(--rg-bg)] text-[var(--rg-text)]">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-md focus:bg-[#087F83] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        className="no-print sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:inline-flex focus:min-h-[44px] focus:items-center focus:rounded-md focus:bg-[var(--rg-primary-ink)] focus:px-3 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
       >
         Skip to main content
       </a>
 
       {/* Desktop 224px Sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-56 lg:block">
+      <aside className="no-print fixed inset-y-0 left-0 z-30 hidden w-56 lg:block">
         {sidebarContent}
       </aside>
 
       {/* Mobile Drawer */}
       {mobileMenuOpen && (
-        <div className="fixed inset-0 z-40 flex lg:hidden" role="dialog" aria-modal="true" aria-label="Navigation menu">
+        <div
+          className="no-print fixed inset-0 z-40 flex lg:hidden"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Navigation menu"
+        >
           <div
             className="fixed inset-0 bg-slate-900/50"
-            onClick={() => setMobileMenuOpen(false)}
+            onClick={() => closeMobileMenu(true)}
             aria-hidden="true"
           />
           <div className="relative z-50 w-64 max-w-[80vw]">{sidebarContent}</div>
@@ -137,40 +155,41 @@ export function Layout({ children }: { children: React.ReactNode }) {
       )}
 
       {/* Main Column */}
-      <div className="flex min-h-screen min-w-0 flex-col lg:pl-56">
-        <header className="sticky top-0 z-20 border-b border-[#DCE5EB] bg-white">
-          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-            <div className="flex items-center gap-3">
+      <div className="rg-app-main-shell flex min-h-screen min-w-0 flex-col lg:pl-56">
+        <header className="no-print sticky top-0 z-20 border-b border-[var(--rg-border)] bg-[var(--rg-panel)]">
+          <div className="mx-auto flex max-w-[1400px] flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:gap-3 sm:px-6 sm:py-3">
+            <div className="flex min-w-0 flex-wrap items-center gap-2 sm:gap-3">
               <button
+                ref={menuTriggerRef}
                 type="button"
                 onClick={() => setMobileMenuOpen(true)}
-                className="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-md border border-[var(--rg-border)] bg-[var(--rg-surface)] p-2 text-[var(--rg-ink)] hover:bg-[var(--rg-bg)] lg:hidden"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 items-center justify-center rounded-md border border-[var(--rg-border)] bg-[var(--rg-panel)] p-2 text-[var(--rg-text)] hover:bg-[var(--rg-bg)] lg:hidden"
                 aria-label="Open navigation menu"
                 aria-expanded={mobileMenuOpen}
               >
                 <Menu className="h-5 w-5" />
               </button>
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-base font-semibold text-[#172D3B] lg:hidden">
+              <div className="flex min-w-0 flex-wrap items-center gap-1.5 sm:gap-2">
+                <span className="text-base font-semibold text-[var(--rg-text)] lg:hidden">
                   ReefGuard AI
                 </span>
-                <span className="inline-flex items-center rounded-full border border-[#DCE5EB] bg-[#F4F7FA] px-2.5 py-0.5 text-xs font-medium text-[#526879]">
+                <span className="inline-flex items-center rounded-full border border-[var(--rg-border)] bg-[var(--rg-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--rg-secondary)]">
                   Local prototype
                 </span>
                 {health && <ModelStatusBadge status={health.model.status} />}
                 {health?.db.status === 'unavailable' && (
-                  <span className="inline-flex items-center rounded-full border border-red-200 bg-[#FDF2F2] px-2.5 py-0.5 text-xs font-medium text-[#AD3737]">
+                  <span className="inline-flex items-center rounded-full border border-red-200 bg-[var(--rg-alert-bg)] px-2.5 py-0.5 text-xs font-medium text-[var(--rg-alert)]">
                     DB unavailable
                   </span>
                 )}
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2">
+            <div className="flex min-w-0 flex-wrap items-center gap-2.5 sm:gap-3">
+              <div className="flex min-w-0 items-center gap-2">
                 <label
                   htmlFor="global-region-switcher"
-                  className="text-xs font-medium text-[#526879]"
+                  className="shrink-0 text-xs font-medium text-[var(--rg-secondary)]"
                 >
                   Monitoring region
                 </label>
@@ -179,7 +198,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   value={selectedRegionId}
                   onChange={(e) => setSelectedRegionId(e.target.value)}
                   disabled={regions.length === 0}
-                  className="max-w-[200px] rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 text-sm text-[#172D3B] focus:border-[#087F83] disabled:opacity-60"
+                  className="min-h-[36px] max-w-[190px] rounded-md border border-[var(--rg-border)] bg-[var(--rg-panel)] px-2.5 py-1.5 text-sm text-[var(--rg-text)] focus:border-[var(--rg-primary-ink)] disabled:opacity-60 sm:max-w-[200px]"
                 >
                   {regions.length === 0 ? (
                     <option value="">Loading regions…</option>
@@ -194,16 +213,19 @@ export function Layout({ children }: { children: React.ReactNode }) {
               </div>
 
               {user && (
-                <div className="flex flex-wrap items-center gap-2 sm:border-l sm:border-[var(--rg-border)] sm:pl-3">
+                <div className="flex flex-wrap items-center gap-2 lg:border-l lg:border-[var(--rg-border)] lg:pl-3">
                   <div className="flex items-center gap-1.5 text-xs">
-                    <span className="max-w-[150px] truncate font-medium text-[var(--rg-ink)]" title={user.email}>
+                    <span
+                      className="max-w-[150px] truncate font-medium text-[var(--rg-text)]"
+                      title={user.email}
+                    >
                       {user.fullName || user.email}
                     </span>
                     <span
-                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-[11px] font-semibold ${
+                      className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 font-mono text-xs font-semibold ${
                         isAdmin
-                          ? 'border-[#087F83]/30 bg-teal-50 text-[#087F83]'
-                          : 'border-[var(--rg-border)] bg-[var(--rg-bg)] text-[var(--rg-muted)]'
+                          ? 'border-[var(--rg-primary)]/30 bg-teal-50 text-[var(--rg-primary-ink)]'
+                          : 'border-[var(--rg-border)] bg-[var(--rg-bg)] text-[var(--rg-secondary)]'
                       }`}
                     >
                       {isAdmin && <Shield className="h-3 w-3" aria-hidden="true" />}
@@ -213,7 +235,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
                   <button
                     type="button"
                     onClick={() => void handleLogout()}
-                    className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[var(--rg-border)] bg-[var(--rg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--rg-ink)] hover:bg-[var(--rg-bg)]"
+                    className="inline-flex min-h-[44px] items-center gap-1 rounded-md border border-[var(--rg-border)] bg-[var(--rg-panel)] px-2.5 py-1 text-xs font-medium text-[var(--rg-text)] hover:bg-[var(--rg-bg)] sm:min-h-[36px]"
                   >
                     <LogOut className="h-3.5 w-3.5" aria-hidden="true" />
                     Logout
@@ -224,7 +246,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <main id="main-content" className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-4 py-6 sm:px-6">
+        <main
+          id="main-content"
+          className="mx-auto w-full min-w-0 max-w-[1400px] flex-1 px-4 py-6 sm:px-6"
+        >
           {children}
         </main>
       </div>

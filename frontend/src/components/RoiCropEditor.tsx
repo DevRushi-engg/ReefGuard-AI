@@ -41,6 +41,7 @@ export function RoiCropEditor({
     clientY: number;
     startRoi: RoiBox;
   } | null>(null);
+  const activeCaptureRef = useRef<{ el: HTMLElement; pointerId: number } | null>(null);
 
   const pixelBox = useMemo(
     () => roiToPixelBox(roi, imageWidth, imageHeight),
@@ -89,7 +90,15 @@ export function RoiCropEditor({
     e.preventDefault();
     e.stopPropagation();
     setEditingField(null);
-    (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
+    const el = e.currentTarget as HTMLElement;
+    if (typeof el.setPointerCapture === 'function') {
+      try {
+        el.setPointerCapture(e.pointerId);
+        activeCaptureRef.current = { el, pointerId: e.pointerId };
+      } catch {
+        activeCaptureRef.current = null;
+      }
+    }
     setDragMode(mode);
     dragStartRef.current = {
       clientX: e.clientX,
@@ -135,6 +144,17 @@ export function RoiCropEditor({
   };
 
   const endDrag = () => {
+    const cap = activeCaptureRef.current;
+    if (cap && typeof cap.el.releasePointerCapture === 'function') {
+      try {
+        if (typeof cap.el.hasPointerCapture !== 'function' || cap.el.hasPointerCapture(cap.pointerId)) {
+          cap.el.releasePointerCapture(cap.pointerId);
+        }
+      } catch {
+        // Ignore if capture already released
+      }
+    }
+    activeCaptureRef.current = null;
     setDragMode(null);
     dragStartRef.current = null;
   };
@@ -145,7 +165,7 @@ export function RoiCropEditor({
     return () => window.removeEventListener('blur', endDrag);
   }, [dragMode]);
 
-  const handleRoiKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+  const handleMoveKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
     const step = e.shiftKey ? 0.1 : 0.02;
     let nextX = roi.x;
     let nextY = roi.y;
@@ -157,6 +177,23 @@ export function RoiCropEditor({
     e.preventDefault();
     setEditingField(null);
     onChange(clampRoiBox({ ...roi, x: nextX, y: nextY }));
+  };
+
+  const handleResizeKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>) => {
+    const step = e.shiftKey ? 0.1 : 0.02;
+    const minW = Math.min(1, 64 / Math.max(1, imageWidth));
+    const minH = Math.min(1, 64 / Math.max(1, imageHeight));
+    let nextW = roi.w;
+    let nextH = roi.h;
+    if (e.key === 'ArrowLeft') nextW = Math.max(minW, roi.w - step);
+    else if (e.key === 'ArrowRight') nextW = Math.min(1 - roi.x, Math.max(minW, roi.w + step));
+    else if (e.key === 'ArrowUp') nextH = Math.max(minH, roi.h - step);
+    else if (e.key === 'ArrowDown') nextH = Math.min(1 - roi.y, Math.max(minH, roi.h + step));
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+    setEditingField(null);
+    onChange(clampRoiBox({ ...roi, w: nextW, h: nextH }));
   };
 
   const commitFieldValue = (key: keyof RoiBox, raw: string) => {
@@ -193,7 +230,7 @@ export function RoiCropEditor({
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs text-[#526879]">
+        <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
           Drag the teal region or resize handle to select a hard-coral patch (minimum 64×64 px).
         </p>
         <div className="flex items-center gap-2">
@@ -203,7 +240,7 @@ export function RoiCropEditor({
               setEditingField(null);
               onChange({ x: 0.15, y: 0.15, w: 0.7, h: 0.7 });
             }}
-            className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)]"
           >
             <Crop className="h-3.5 w-3.5" aria-hidden="true" />
             Center 70%
@@ -214,7 +251,7 @@ export function RoiCropEditor({
               setEditingField(null);
               onChange({ x: 0, y: 0, w: 1, h: 1 });
             }}
-            className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)]"
           >
             <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
             Full image
@@ -231,7 +268,7 @@ export function RoiCropEditor({
             onPointerUp={endDrag}
             onPointerCancel={endDrag}
             onLostPointerCapture={endDrag}
-            className="relative inline-block max-w-full touch-none select-none overflow-hidden rounded-lg border border-[var(--rg-border)] bg-slate-900/5"
+            className="relative inline-block max-w-full touch-none select-none overflow-hidden rounded-lg bg-slate-900/5"
           >
             <AuthorizedImage
               ref={(el) => {
@@ -253,13 +290,11 @@ export function RoiCropEditor({
               />
             )}
 
-            {/* Dimmed outside mask via box-shadow */}
+            {/* Non-focusable ROI group with sibling keyboard-accessible Move and Resize controls */}
             <div
-              role="region"
-              tabIndex={0}
-              aria-label="Selected crop rectangle. Use arrow keys to nudge position, or drag to move."
-              onKeyDown={handleRoiKeyDown}
-              onPointerDown={(e) => startDrag('move', e)}
+              role="group"
+              aria-roledescription="ROI selection"
+              aria-label="Selected crop rectangle"
               style={{
                 left: `${roi.x * 100}%`,
                 top: `${roi.y * 100}%`,
@@ -267,28 +302,42 @@ export function RoiCropEditor({
                 height: `${roi.h * 100}%`,
                 boxShadow: '0 0 0 9999px rgba(16, 45, 67, 0.48)',
               }}
-              className="absolute touch-none cursor-move border-2 border-[var(--rg-accent)] bg-transparent focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute touch-none border-2 border-[var(--rg-primary,#087F83)] bg-transparent"
             >
-              <span className="pointer-events-none absolute left-1 top-1 rounded bg-[#102D43]/85 px-1.5 py-0.5 font-mono text-[10px] text-white tabular-nums">
+              <button
+                type="button"
+                aria-label="Move crop region. Use arrow keys to nudge position, or drag."
+                onKeyDown={handleMoveKeyDown}
+                onPointerDown={(e) => startDrag('move', e)}
+                onPointerCancel={endDrag}
+                onLostPointerCapture={endDrag}
+                className="absolute inset-0 touch-none cursor-move bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white"
+              />
+              <span className="pointer-events-none absolute left-1 top-1 rounded bg-[var(--rg-sidebar,#102D43)]/90 px-1.5 py-0.5 font-mono text-xs text-white tabular-nums">
                 {pixelBox.cropWidth}×{pixelBox.cropHeight} px
               </span>
               <button
                 type="button"
                 aria-label="Resize crop region"
+                onKeyDown={handleResizeKeyDown}
                 onPointerDown={(e) => startDrag('resize', e)}
-                className="absolute -bottom-3 -right-3 h-6 w-6 touch-none cursor-nwse-resize rounded-md border-2 border-white bg-[var(--rg-accent)] shadow"
-              />
+                onPointerCancel={endDrag}
+                onLostPointerCapture={endDrag}
+                className="absolute bottom-0.5 right-0.5 z-10 flex h-7 w-7 touch-none cursor-nwse-resize items-center justify-center rounded-md border-2 border-white bg-[var(--rg-primary,#087F83)] shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <span aria-hidden="true" className="h-2.5 w-2.5 border-b-2 border-r-2 border-white" />
+              </button>
             </div>
           </div>
         </div>
 
         {/* Exact pixel preview + numeric controls */}
         <div className="min-w-0 space-y-4 lg:col-span-4">
-          <div className="rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3">
-            <div className="mb-2 text-xs font-semibold text-[#172D3B]">
+          <div className="rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-3.5">
+            <div className="mb-2 text-xs font-semibold text-[var(--rg-text,#172D3B)]">
               Server-aligned crop preview
             </div>
-            <div className="flex justify-center rounded border border-[#DCE5EB] bg-white p-2">
+            <div className="flex justify-center rounded-md bg-[var(--rg-panel,#FFFFFF)] p-2">
               <canvas
                 ref={canvasRef}
                 width={224}
@@ -297,10 +346,10 @@ export function RoiCropEditor({
                 className="h-40 w-40 rounded object-contain"
               />
             </div>
-            <div className="mt-2 space-y-1 text-xs text-[#526879] tabular-nums">
+            <div className="mt-2.5 space-y-1 text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
               <p>
                 Pixel box:{' '}
-                <span className="font-mono text-[#172D3B]">
+                <span className="font-mono text-[var(--rg-text,#172D3B)]">
                   ({pixelBox.x0}, {pixelBox.y0}) → ({pixelBox.x1}, {pixelBox.y1})
                 </span>
               </p>
@@ -308,7 +357,9 @@ export function RoiCropEditor({
                 Crop dimensions:{' '}
                 <span
                   className={`font-mono font-semibold ${
-                    pixelBox.valid ? 'text-[#16734B]' : 'text-[#AD3737]'
+                    pixelBox.valid
+                      ? 'text-[var(--rg-healthy,#16734B)]'
+                      : 'text-[var(--rg-alert,#AD3737)]'
                   }`}
                 >
                   {pixelBox.cropWidth} × {pixelBox.cropHeight} px
@@ -316,7 +367,7 @@ export function RoiCropEditor({
               </p>
             </div>
             {!pixelBox.valid && pixelBox.error && (
-              <p role="alert" className="mt-2 text-xs font-medium text-[#AD3737]">
+              <p role="alert" className="mt-2 text-xs font-medium text-[var(--rg-alert,#AD3737)]">
                 {pixelBox.error}
               </p>
             )}
@@ -331,7 +382,10 @@ export function RoiCropEditor({
                 ['h', 'Height (0..1)'],
               ] as const
             ).map(([key, label]) => (
-              <label key={key} className="block text-xs font-medium text-[#526879]">
+              <label
+                key={key}
+                className="block text-xs font-medium text-[var(--rg-secondary,#526879)]"
+              >
                 <span>{label}</span>
                 <input
                   type="number"
@@ -342,7 +396,7 @@ export function RoiCropEditor({
                   onFocus={() => handleFieldFocus(key)}
                   onChange={(e) => handleFieldChange(key, e.target.value)}
                   onBlur={() => handleFieldBlur(key)}
-                  className="mt-1 w-full rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 font-mono text-xs text-[#172D3B] tabular-nums"
+                  className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 font-mono text-xs text-[var(--rg-text,#172D3B)] tabular-nums"
                 />
               </label>
             ))}

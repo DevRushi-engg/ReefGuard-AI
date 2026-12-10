@@ -45,11 +45,11 @@ function CopernicusMetricChart({
   const hasAnyNonNull = rows.some((r) => r[dataKey] !== null && r[dataKey] !== undefined);
 
   return (
-    <div className="rounded-xl border border-[#DCE5EB] bg-white p-4">
+    <div className="rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-4">
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-[#172D3B]">{title}</h3>
-          <p className="text-xs text-[#526879]">
+          <h3 className="text-balance text-sm font-semibold text-[var(--rg-text,#172D3B)]">{title}</h3>
+          <p className="text-xs text-[var(--rg-secondary,#526879)]">
             Unit: {unit} · Land-masked / missing days rendered as gaps (never zero-filled)
           </p>
         </div>
@@ -57,7 +57,7 @@ function CopernicusMetricChart({
           <button
             type="button"
             onClick={() => setShowTable((prev) => !prev)}
-            className="rounded-md border border-[#DCE5EB] bg-[#F4F7FA] px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:bg-slate-200/70"
+            className="inline-flex min-h-[32px] items-center rounded-md border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-surface-muted,#EDF2F6)]"
             aria-expanded={showTable}
           >
             {showTable ? 'Hide data table' : 'View data table'}
@@ -66,7 +66,7 @@ function CopernicusMetricChart({
       </div>
 
       {rows.length === 0 || !hasAnyNonNull ? (
-        <div className="flex h-48 items-center justify-center rounded-lg border border-dashed border-[#DCE5EB] bg-[#F4F7FA] px-4 text-center text-sm text-[#526879]">
+        <div className="flex h-48 items-center justify-center rounded-lg bg-[var(--rg-panel,#FFFFFF)] px-4 text-center text-sm text-[var(--rg-secondary,#526879)]">
           {emptyMessage}
         </div>
       ) : (
@@ -74,8 +74,8 @@ function CopernicusMetricChart({
           <ResponsiveContainer width="100%" height="100%">
             <LineChart data={rows} margin={{ top: 8, right: 12, left: 0, bottom: 4 }}>
               <CartesianGrid stroke="#DCE5EB" strokeDasharray="3 3" />
-              <XAxis dataKey="date" tick={{ fontSize: 11, fill: '#526879' }} minTickGap={24} />
-              <YAxis tick={{ fontSize: 11, fill: '#526879' }} width={50} domain={['auto', 'auto']} />
+              <XAxis dataKey="date" tick={{ fontSize: 12, fill: '#526879' }} minTickGap={24} />
+              <YAxis tick={{ fontSize: 12, fill: '#526879' }} width={50} domain={['auto', 'auto']} />
               <Tooltip
                 contentStyle={{
                   backgroundColor: '#FFFFFF',
@@ -105,9 +105,9 @@ function CopernicusMetricChart({
       )}
 
       {showTable && rows.length > 0 && (
-        <div className="mt-3 max-h-52 overflow-auto rounded-lg border border-[#DCE5EB]">
-          <table className="min-w-full divide-y divide-[#DCE5EB] text-left text-xs tabular-nums">
-            <thead className="sticky top-0 bg-[#F4F7FA] text-[#526879]">
+        <div className="mt-3 max-h-52 overflow-auto border-t border-[var(--rg-border,#DCE5EB)] pt-2">
+          <table className="min-w-full divide-y divide-[var(--rg-border,#DCE5EB)] text-left text-xs tabular-nums">
+            <thead className="sticky top-0 bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-secondary,#526879)]">
               <tr>
                 <th scope="col" className="px-3 py-1.5 font-semibold">
                   Date (UTC)
@@ -127,18 +127,18 @@ function CopernicusMetricChart({
                 )}
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DCE5EB]">
+            <tbody className="divide-y divide-[var(--rg-border,#DCE5EB)]">
               {[...rows].reverse().map((row) => (
                 <tr key={row.date}>
-                  <td className="px-3 py-1.5 text-[#172D3B]">{row.date}</td>
-                  <td className="px-3 py-1.5 text-[#172D3B]">
+                  <td className="px-3 py-1.5 text-[var(--rg-text,#172D3B)]">{row.date}</td>
+                  <td className="px-3 py-1.5 text-[var(--rg-text,#172D3B)]">
                     {row[dataKey] === null || row[dataKey] === undefined
                       ? 'null (missing)'
                       : formatNumber(row[dataKey], decimals)}
                   </td>
                   {dataKey === 'currentSpeedMs' && (
                     <>
-                      <td className="px-3 py-1.5 text-[#526879]">
+                      <td className="px-3 py-1.5 text-[var(--rg-secondary,#526879)]">
                         {row.uoMs !== null && row.uoMs !== undefined
                           ? formatNumber(row.uoMs, 3)
                           : '—'}{' '}
@@ -147,7 +147,7 @@ function CopernicusMetricChart({
                           ? formatNumber(row.voMs, 3)
                           : '—'}
                       </td>
-                      <td className="px-3 py-1.5 text-[#526879]">
+                      <td className="px-3 py-1.5 text-[var(--rg-secondary,#526879)]">
                         {row.currentDirDeg !== null && row.currentDirDeg !== undefined
                           ? `${formatNumber(row.currentDirDeg, 1)}°`
                           : '—'}
@@ -236,21 +236,23 @@ export function CopernicusPanel({
     return (
       <section
         aria-label="Copernicus Marine Physical Analysis"
-        className="rounded-xl border border-[#DCE5EB] bg-white p-4 sm:p-5"
+        className="rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4 sm:p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex items-center gap-2">
-            <Lock className="h-4 w-4 text-[#A65B13]" aria-hidden="true" />
-            <h2 className="text-base font-semibold text-[#172D3B]">
+            <Lock className="h-4 w-4 text-[var(--rg-attention,#A65B13)]" aria-hidden="true" />
+            <h2 className="text-balance text-base font-semibold text-[var(--rg-text,#172D3B)]">
               Copernicus Marine Ocean Currents, Temperature &amp; Salinity
             </h2>
           </div>
-          <span className="rounded-full border border-amber-300 bg-[#FDF6EC] px-2.5 py-0.5 text-[11px] font-semibold text-[#A65B13]">
+          <span className="rounded-full bg-[var(--rg-attention-bg,#FDF6EC)] px-2.5 py-0.5 text-xs font-semibold text-[var(--rg-attention,#A65B13)]">
             {capability.status} ({capability.errorCode ?? 'UNAVAILABLE'})
           </span>
         </div>
-        <p className="mt-2 text-xs leading-relaxed text-[#526879]">{capability.disclaimer}</p>
-        <p className="mt-2 font-mono text-[11px] text-[#526879]">
+        <p className="mt-2 max-w-[72ch] text-xs leading-relaxed text-[var(--rg-secondary,#526879)]">
+          {capability.disclaimer}
+        </p>
+        <p className="mt-2 max-w-[72ch] font-mono text-xs text-[var(--rg-secondary,#526879)]">
           Product: GLOBAL_ANALYSISFORECAST_PHY_001_024 · Datasets: uo/vo, thetao, so · Configure{' '}
           <code>ENABLE_COPERNICUS=true</code> and{' '}
           <code>COPERNICUSMARINE_SERVICE_USERNAME</code> / <code>PASSWORD</code> to enable.
@@ -285,23 +287,23 @@ export function CopernicusPanel({
   return (
     <section
       aria-label="Copernicus Marine Physical Analysis"
-      className="space-y-4 rounded-xl border border-[#DCE5EB] bg-white p-4 sm:p-5"
+      className="space-y-4 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4 sm:p-5"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-2">
-            <Waves className="h-4 w-4 text-[#087F83]" aria-hidden="true" />
-            <h2 className="text-base font-semibold text-[#172D3B]">
+            <Waves className="h-4 w-4 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
+            <h2 className="text-balance text-base font-semibold text-[var(--rg-text,#172D3B)]">
               Copernicus Marine Ocean Currents, Temperature &amp; Salinity
             </h2>
             {data && <ClimateStatusBadge status={data.status} />}
-            <span className="rounded-full border border-[#DCE5EB] bg-[#F4F7FA] px-2.5 py-0.5 font-mono text-[11px] text-[#526879]">
+            <span className="rounded-full bg-[var(--rg-surface-muted,#EDF2F6)] px-2.5 py-0.5 font-mono text-xs text-[var(--rg-secondary,#526879)]">
               {boundedDays}d window · 1/12° (~9 km)
             </span>
           </div>
-          <p className="mt-1 text-xs text-[#526879]">
+          <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
             Independent surface slice (
-            <strong className="text-[#172D3B]">
+            <strong className="text-[var(--rg-text,#172D3B)]">
               {data?.depthM !== null && data?.depthM !== undefined
                 ? `${data.depthM.toFixed(2)} m`
                 : '~0.49 m'}
@@ -310,21 +312,21 @@ export function CopernicusPanel({
             virtual station thermal stress series.
           </p>
           {data && (
-            <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[#526879] tabular-nums">
+            <div className="mt-1.5 flex flex-wrap gap-x-4 gap-y-1 text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
               <span>
                 Latest observation:{' '}
-                <strong className="text-[#172D3B]">{data.observationDate ?? '—'}</strong>
+                <strong className="text-[var(--rg-text,#172D3B)]">{data.observationDate ?? '—'}</strong>
               </span>
               <span>
                 Cache retrieved:{' '}
-                <strong className="text-[#172D3B]">
+                <strong className="text-[var(--rg-text,#172D3B)]">
                   {formatUtcTimestamp(data.fetchedAt)}
                 </strong>
               </span>
               {data.bbox && (
                 <span>
                   BBox:{' '}
-                  <strong className="font-mono text-[#172D3B]">
+                  <strong className="font-mono text-[var(--rg-text,#172D3B)]">
                     [{data.bbox.minLat.toFixed(2)}..{data.bbox.maxLat.toFixed(2)},{' '}
                     {data.bbox.minLon.toFixed(2)}..{data.bbox.maxLon.toFixed(2)}]
                   </strong>
@@ -338,7 +340,7 @@ export function CopernicusPanel({
           type="button"
           disabled={!regionId || refreshing}
           onClick={() => void handleRefresh()}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#087F83] bg-white px-3 py-1.5 text-xs font-medium text-[#087F83] hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[32px] items-center gap-1.5 rounded-md border border-[var(--rg-primary-ink,#066D70)] bg-[var(--rg-panel,#FFFFFF)] px-3 py-1.5 text-xs font-medium text-[var(--rg-primary-ink,#066D70)] hover:bg-[var(--rg-surface-muted,#EDF2F6)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           {refreshing ? (
             <>
@@ -363,10 +365,10 @@ export function CopernicusPanel({
       )}
 
       {data && data.warnings.length > 0 && (
-        <ul className="space-y-1 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3 text-xs text-[#526879]">
+        <ul className="space-y-1 rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-3 text-xs text-[var(--rg-secondary,#526879)]">
           {data.warnings.map((w, i) => (
             <li key={i} className="flex items-start gap-1.5">
-              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#64748B]" aria-hidden="true" />
+              <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--rg-unknown,#64748B)]" aria-hidden="true" />
               <span>{w}</span>
             </li>
           ))}
@@ -374,22 +376,22 @@ export function CopernicusPanel({
       )}
 
       {loading && !data ? (
-        <div className="h-44 animate-pulse rounded-lg bg-[#F4F7FA]" />
+        <div className="h-44 animate-pulse rounded-lg bg-[var(--rg-bg,#F4F7FA)]" />
       ) : (
         <>
           {data && (
             <div className="grid gap-3 sm:grid-cols-3">
-              <div className="rounded-lg border border-[#DCE5EB] p-3">
-                <div className="flex items-center gap-1.5 text-xs text-[#526879]">
-                  <Compass className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
+              <div className="rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-3">
+                <div className="flex items-center gap-1.5 text-xs text-[var(--rg-secondary,#526879)]">
+                  <Compass className="h-3.5 w-3.5 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
                   Surface Current Speed
                 </div>
-                <div className="mt-1 text-xl font-semibold text-[#172D3B] tabular-nums">
+                <div className="mt-1 text-xl font-semibold text-[var(--rg-text,#172D3B)] tabular-nums">
                   {data.latest?.currentSpeedMs !== null && data.latest?.currentSpeedMs !== undefined
                     ? `${formatNumber(data.latest.currentSpeedMs, 3)} m/s`
                     : '—'}
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#526879] tabular-nums">
+                <div className="mt-0.5 text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
                   Dir:{' '}
                   {data.latest?.currentDirDeg !== null && data.latest?.currentDirDeg !== undefined
                     ? `${formatNumber(data.latest.currentDirDeg, 1)}° (toward)`
@@ -405,26 +407,26 @@ export function CopernicusPanel({
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#DCE5EB] p-3">
-                <div className="text-xs text-[#526879]">Sea Water Potential Temp (thetao)</div>
-                <div className="mt-1 text-xl font-semibold text-[#172D3B] tabular-nums">
+              <div className="rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-3">
+                <div className="text-xs text-[var(--rg-secondary,#526879)]">Sea Water Potential Temp (thetao)</div>
+                <div className="mt-1 text-xl font-semibold text-[var(--rg-text,#172D3B)] tabular-nums">
                   {data.latest?.thetaoC !== null && data.latest?.thetaoC !== undefined
                     ? `${formatNumber(data.latest.thetaoC, 2)} °C`
                     : '—'}
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#526879]">
+                <div className="mt-0.5 text-xs text-[var(--rg-secondary,#526879)]">
                   Surface model layer (~0.49 m)
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[#DCE5EB] p-3">
-                <div className="text-xs text-[#526879]">Sea Water Salinity (so)</div>
-                <div className="mt-1 text-xl font-semibold text-[#172D3B] tabular-nums">
+              <div className="rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-3">
+                <div className="text-xs text-[var(--rg-secondary,#526879)]">Sea Water Salinity (so)</div>
+                <div className="mt-1 text-xl font-semibold text-[var(--rg-text,#172D3B)] tabular-nums">
                   {data.latest?.soPsu !== null && data.latest?.soPsu !== undefined
                     ? `${formatNumber(data.latest.soPsu, 2)} PSU`
                     : '—'}
                 </div>
-                <div className="mt-0.5 text-[11px] text-[#526879]">
+                <div className="mt-0.5 text-xs text-[var(--rg-secondary,#526879)]">
                   Practical salinity (1e-3)
                 </div>
               </div>

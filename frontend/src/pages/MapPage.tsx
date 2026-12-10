@@ -57,15 +57,17 @@ export function MapPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-[#172D3B]">Reef Virtual Station Map</h1>
-          <p className="mt-1 text-sm text-[#526879]">
+          <h1 className="text-balance text-2xl font-semibold text-[var(--rg-text,#172D3B)]">
+            Reef Virtual Station Map
+          </h1>
+          <p className="mt-1 max-w-[72ch] text-sm text-[var(--rg-secondary,#526879)]">
             Allowlisted NOAA Coral Reef Watch 5 km virtual stations. Coordinates are parsed directly
             from upstream station headers.
           </p>
         </div>
         <Link
           to="/climate"
-          className="rounded-md bg-[#087F83] px-3.5 py-2 text-sm font-medium text-white hover:bg-[#05686D]"
+          className="inline-flex min-h-[36px] items-center rounded-md bg-[var(--rg-primary-ink,#066D70)] px-3.5 py-2 text-sm font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)]"
         >
           Open Climate Monitor
         </Link>
@@ -83,7 +85,7 @@ export function MapPage() {
       )}
 
       <div className="grid gap-6 lg:grid-cols-12">
-        <section className="min-w-0 rounded-xl border border-[#DCE5EB] bg-white p-4 sm:p-5 lg:col-span-8">
+        <section className="min-w-0 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4 sm:p-5 lg:col-span-8">
           <LeafletStationMap
             regions={regions}
             climateByRegion={climateByRegion}
@@ -97,16 +99,22 @@ export function MapPage() {
           />
         </section>
 
-        <aside className="min-w-0 space-y-4 rounded-xl border border-[#DCE5EB] bg-white p-4 sm:p-5 lg:col-span-4">
-          <h2 className="text-base font-semibold text-[#172D3B]">Selected Station Detail</h2>
+        <aside className="min-w-0 space-y-4 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4 sm:p-5 lg:col-span-4">
+          <h2 className="text-balance text-base font-semibold text-[var(--rg-text,#172D3B)]">
+            Selected Station Detail
+          </h2>
 
           {!selectedRegion ? (
-            <p className="text-sm text-[#526879]">Select a station marker or table row.</p>
+            <p className="max-w-[72ch] text-sm text-[var(--rg-secondary,#526879)]">
+              Select a station marker or table row.
+            </p>
           ) : (
             <div className="space-y-4">
               <div>
-                <div className="text-lg font-semibold text-[#172D3B]">{selectedRegion.name}</div>
-                <p className="font-mono text-xs text-[#526879] tabular-nums">
+                <div className="text-lg font-semibold text-[var(--rg-text,#172D3B)]">
+                  {selectedRegion.name}
+                </div>
+                <p className="font-mono text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
                   ID: {selectedRegion.id} · Coords:{' '}
                   {selectedRegion.marker
                     ? `${selectedRegion.marker.lat.toFixed(3)}, ${selectedRegion.marker.lon.toFixed(3)}`
@@ -125,28 +133,28 @@ export function MapPage() {
                 />
               </div>
 
-              <dl className="grid grid-cols-2 gap-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3 text-xs tabular-nums">
+              <dl className="grid grid-cols-2 gap-3 rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-3 text-xs tabular-nums">
                 <div>
-                  <dt className="text-[#526879]">Observation Date</dt>
-                  <dd className="mt-0.5 font-semibold text-[#172D3B]">
+                  <dt className="text-[var(--rg-secondary,#526879)]">Observation Date</dt>
+                  <dd className="mt-0.5 font-semibold text-[var(--rg-text,#172D3B)]">
                     {activeClimate?.observationDate ?? selectedRegion.latestObservationDate ?? '—'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#526879]">Fetched At</dt>
-                  <dd className="mt-0.5 text-[#172D3B]">
+                  <dt className="text-[var(--rg-secondary,#526879)]">Fetched At</dt>
+                  <dd className="mt-0.5 text-[var(--rg-text,#172D3B)]">
                     {formatUtcTimestamp(activeClimate?.fetchedAt ?? selectedRegion.fetchedAt)}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#526879]">SST (90th HS)</dt>
-                  <dd className="mt-0.5 font-semibold text-[#172D3B]">
+                  <dt className="text-[var(--rg-secondary,#526879)]">SST (90th HS)</dt>
+                  <dd className="mt-0.5 font-semibold text-[var(--rg-text,#172D3B)]">
                     {activeClimate?.latest ? `${formatNumber(activeClimate.latest.sst_c, 2)} °C` : '—'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#526879]">SST Anomaly</dt>
-                  <dd className="mt-0.5 font-semibold text-[#172D3B]">
+                  <dt className="text-[var(--rg-secondary,#526879)]">SST Anomaly</dt>
+                  <dd className="mt-0.5 font-semibold text-[var(--rg-text,#172D3B)]">
                     {activeClimate?.latest?.anomaly_c !== null &&
                     activeClimate?.latest?.anomaly_c !== undefined
                       ? `${activeClimate.latest.anomaly_c >= 0 ? '+' : ''}${formatNumber(
@@ -157,16 +165,16 @@ export function MapPage() {
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#526879]">HotSpot (&gt;0)</dt>
-                  <dd className="mt-0.5 font-semibold text-[#172D3B]">
+                  <dt className="text-[var(--rg-secondary,#526879)]">HotSpot (&gt;0)</dt>
+                  <dd className="mt-0.5 font-semibold text-[var(--rg-text,#172D3B)]">
                     {activeClimate?.latest
                       ? `${formatNumber(activeClimate.latest.hotspot_c, 2)} °C`
                       : '—'}
                   </dd>
                 </div>
                 <div>
-                  <dt className="text-[#526879]">DHW</dt>
-                  <dd className="mt-0.5 font-semibold text-[#172D3B]">
+                  <dt className="text-[var(--rg-secondary,#526879)]">DHW</dt>
+                  <dd className="mt-0.5 font-semibold text-[var(--rg-text,#172D3B)]">
                     {activeClimate?.latest
                       ? `${formatNumber(activeClimate.latest.dhw_c_weeks, 2)} °C-weeks`
                       : '—'}
@@ -174,7 +182,7 @@ export function MapPage() {
                 </div>
               </dl>
 
-              <p className="text-xs leading-relaxed text-[#526879]">
+              <p className="max-w-[72ch] text-xs leading-relaxed text-[var(--rg-secondary,#526879)]">
                 Note: Virtual station markers represent 5 km satellite monitoring grid cells, not
                 direct reef colony boundaries or inferred upload locations.
               </p>
@@ -182,7 +190,7 @@ export function MapPage() {
               <div className="flex flex-wrap gap-2">
                 <Link
                   to={`/climate?region=${encodeURIComponent(selectedRegion.id)}`}
-                  className="rounded-md bg-[#087F83] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#05686D]"
+                  className="inline-flex min-h-[32px] items-center rounded-md bg-[var(--rg-primary-ink,#066D70)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)]"
                 >
                   Inspect time series
                 </Link>
@@ -190,7 +198,7 @@ export function MapPage() {
                   href={selectedRegion.sourceUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="rounded-md border border-[#DCE5EB] bg-white px-3 py-1.5 text-xs font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+                  className="inline-flex min-h-[32px] items-center rounded-md border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] px-3 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)]"
                 >
                   NOAA station .txt
                 </a>

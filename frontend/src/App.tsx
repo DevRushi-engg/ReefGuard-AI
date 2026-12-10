@@ -4,9 +4,13 @@ import { Layout } from './components/Layout';
 import { ProtectedRoute } from './components/ProtectedRoute';
 import { AppProvider } from './context/AppContext';
 import { AuthProvider } from './context/AuthContext';
-import { LoginPage } from './pages/LoginPage';
-import { RegisterPage } from './pages/RegisterPage';
 
+const LoginPage = lazy(() =>
+  import('./pages/LoginPage').then((m) => ({ default: m.LoginPage })),
+);
+const RegisterPage = lazy(() =>
+  import('./pages/RegisterPage').then((m) => ({ default: m.RegisterPage })),
+);
 const OverviewPage = lazy(() =>
   import('./pages/OverviewPage').then((m) => ({ default: m.OverviewPage })),
 );
@@ -33,12 +37,16 @@ const AdminUsersPage = lazy(() =>
   import('./pages/AdminUsersPage').then((m) => ({ default: m.AdminUsersPage })),
 );
 
-function RouteLoadingFallback() {
+function RouteLoadingFallback({ fullScreen = false }: { fullScreen?: boolean }) {
   return (
     <div
       role="status"
       aria-live="polite"
-      className="flex min-h-[240px] items-center justify-center rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-8 text-sm text-[var(--rg-muted)]"
+      className={
+        fullScreen
+          ? 'flex min-h-screen items-center justify-center bg-[var(--rg-bg)] p-8 text-sm text-[var(--rg-secondary)]'
+          : 'flex min-h-[240px] items-center justify-center rounded-xl border border-[var(--rg-border)] bg-[var(--rg-panel)] p-8 text-sm text-[var(--rg-secondary)]'
+      }
     >
       Loading view…
     </div>
@@ -47,14 +55,14 @@ function RouteLoadingFallback() {
 
 function NotFoundPage() {
   return (
-    <div className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-8 text-center">
-      <h1 className="text-xl font-semibold text-[var(--rg-ink)]">Page not found</h1>
-      <p className="mt-2 text-sm text-[var(--rg-muted)]">
+    <div className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-panel)] p-8 text-center">
+      <h1 className="text-xl font-semibold text-[var(--rg-text)]">Page not found</h1>
+      <p className="mx-auto mt-2 max-w-[72ch] text-sm text-[var(--rg-secondary)]">
         The requested route does not exist in this ReefGuard AI console.
       </p>
       <Link
         to="/"
-        className="mt-4 inline-flex min-h-[44px] items-center rounded-md bg-[var(--rg-accent)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--rg-accent-hover)]"
+        className="mt-4 inline-flex min-h-[44px] items-center rounded-md bg-[var(--rg-primary-ink)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--rg-primary-hover)]"
       >
         Return to Overview
       </Link>
@@ -83,8 +91,22 @@ export function AppRoutes() {
     <AuthProvider>
       <AppProvider>
         <Routes>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
+          <Route
+            path="/login"
+            element={
+              <Suspense fallback={<RouteLoadingFallback fullScreen />}>
+                <LoginPage />
+              </Suspense>
+            }
+          />
+          <Route
+            path="/register"
+            element={
+              <Suspense fallback={<RouteLoadingFallback fullScreen />}>
+                <RegisterPage />
+              </Suspense>
+            }
+          />
           <Route
             path="/"
             element={

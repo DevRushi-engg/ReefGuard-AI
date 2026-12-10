@@ -87,7 +87,7 @@ export const AuthorizedImage = React.forwardRef<HTMLImageElement, AuthorizedImag
         <div
           role="img"
           aria-label={alt}
-          className={`flex items-center justify-center bg-[#F4F7FA] text-center text-[11px] text-[#526879] ${
+          className={`flex items-center justify-center bg-[var(--rg-bg)] text-center text-xs text-[var(--rg-secondary)] ${
             className ?? ''
           }`}
         >
@@ -102,7 +102,7 @@ export const AuthorizedImage = React.forwardRef<HTMLImageElement, AuthorizedImag
           role="img"
           aria-label={alt}
           aria-busy="true"
-          className={`animate-pulse bg-[#F4F7FA] ${className ?? ''}`}
+          className={`animate-pulse bg-[var(--rg-bg)] ${className ?? ''}`}
         />
       );
     }

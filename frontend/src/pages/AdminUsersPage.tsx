@@ -58,10 +58,12 @@ export function AdminUsersPage() {
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
           <div className="flex items-center gap-2">
-            <Users className="h-6 w-6 text-[#087F83]" aria-hidden="true" />
-            <h1 className="text-2xl font-semibold text-[#172D3B]">User &amp; Role Management</h1>
+            <Users className="h-6 w-6 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
+            <h1 className="text-2xl font-semibold text-[var(--rg-text,#172D3B)]">
+              User &amp; Role Management
+            </h1>
           </div>
-          <p className="mt-1 text-sm text-[#526879]">
+          <p className="mt-1 max-w-[72ch] text-sm text-[var(--rg-secondary,#526879)]">
             Administrator directory for promoting researchers or managing access roles. Self-demotion
             is disabled to prevent locking out administration.
           </p>
@@ -71,7 +73,7 @@ export function AdminUsersPage() {
           type="button"
           onClick={() => setReloadTick((t) => t + 1)}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE5EB] bg-white px-3 py-2 text-sm font-medium text-[#172D3B] hover:bg-[#F4F7FA] disabled:opacity-60"
+          className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-3 py-2 text-sm font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)] disabled:opacity-60"
         >
           <RefreshCw className="h-4 w-4" aria-hidden="true" />
           Refresh users
@@ -88,23 +90,25 @@ export function AdminUsersPage() {
 
       {actionError && <ErrorAlert title="Role update failed" error={actionError} />}
 
-      <section className="min-w-0 rounded-xl border border-[#DCE5EB] bg-white p-4 sm:p-5">
-        <div className="mb-3 flex items-center justify-between text-xs text-[#526879] tabular-nums">
+      <section className="min-w-0 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4 sm:p-5">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
           <span>Total accounts: {total}</span>
-          <span>Signed in as {currentUser?.email}</span>
+          <span className="truncate">Signed in as {currentUser?.email}</span>
         </div>
 
         {loading ? (
           <div className="space-y-2 py-4">
-            <div className="h-10 animate-pulse rounded bg-[#F4F7FA]" />
-            <div className="h-10 animate-pulse rounded bg-[#F4F7FA]" />
+            <div className="h-10 animate-pulse rounded bg-[var(--rg-bg,#F4F7FA)]" />
+            <div className="h-10 animate-pulse rounded bg-[var(--rg-bg,#F4F7FA)]" />
           </div>
         ) : users.length === 0 ? (
-          <p className="py-6 text-center text-sm text-[#526879]">No user accounts found.</p>
+          <p className="py-6 text-center text-sm text-[var(--rg-secondary,#526879)]">
+            No user accounts found.
+          </p>
         ) : (
-          <div className="overflow-x-auto">
-            <table className="min-w-full divide-y divide-[#DCE5EB] text-left text-xs">
-              <thead className="bg-[#F4F7FA] text-[#526879]">
+          <div className="md:overflow-x-auto">
+            <table className="w-full text-left text-xs md:min-w-full md:divide-y md:divide-[var(--rg-border,#DCE5EB)]">
+              <thead className="hidden bg-[var(--rg-bg,#F4F7FA)] text-[var(--rg-secondary,#526879)] md:table-header-group">
                 <tr>
                   <th scope="col" className="px-3 py-2.5 font-semibold">
                     Name
@@ -126,49 +130,72 @@ export function AdminUsersPage() {
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#DCE5EB]">
+              <tbody className="block divide-y divide-[var(--rg-border,#DCE5EB)] md:table-row-group">
                 {users.map((u) => {
                   const isSelf = currentUser?.id === u.id;
                   const isAdminRole = u.role === 'administrator';
                   const isBusy = updatingUserId === u.id;
                   return (
-                    <tr key={u.id} className="hover:bg-[#F4F7FA]">
-                      <td className="px-3 py-2.5 font-medium text-[#172D3B]">
-                        {u.fullName}
-                        {isSelf && (
-                          <span className="ml-1.5 rounded bg-[#F4F7FA] px-1.5 py-0.5 text-[10px] font-medium text-[#526879]">
-                            You
-                          </span>
-                        )}
+                    <tr
+                      key={u.id}
+                      className="block space-y-2.5 py-4 first:pt-2 last:pb-2 md:table-row md:space-y-0 md:py-0 md:hover:bg-[var(--rg-bg,#F4F7FA)]"
+                    >
+                      <td className="block font-medium text-[var(--rg-text,#172D3B)] md:table-cell md:px-3 md:py-2.5">
+                        <span className="inline-flex flex-wrap items-center gap-1.5">
+                          <span>{u.fullName}</span>
+                          {isSelf && (
+                            <span className="rounded bg-[var(--rg-surface-muted,#EDF2F6)] px-1.5 py-0.5 text-xs font-medium text-[var(--rg-secondary,#526879)]">
+                              You
+                            </span>
+                          )}
+                        </span>
                       </td>
-                      <td className="px-3 py-2.5 font-mono text-[#526879]">{u.email}</td>
-                      <td className="px-3 py-2.5">
+                      <td className="flex items-center justify-between gap-3 md:table-cell md:px-3 md:py-2.5">
+                        <span className="shrink-0 font-medium text-[var(--rg-secondary,#526879)] md:hidden">
+                          Email
+                        </span>
+                        <span className="min-w-0 truncate font-mono text-[var(--rg-secondary,#526879)]">
+                          {u.email}
+                        </span>
+                      </td>
+                      <td className="flex items-center justify-between gap-3 md:table-cell md:px-3 md:py-2.5">
+                        <span className="shrink-0 font-medium text-[var(--rg-secondary,#526879)] md:hidden">
+                          Role
+                        </span>
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-[11px] font-semibold ${
+                          className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 font-mono text-xs font-semibold ${
                             isAdminRole
-                              ? 'border-[#087F83]/30 bg-teal-50 text-[#087F83]'
-                              : 'border-[#DCE5EB] bg-[#F4F7FA] text-[#526879]'
+                              ? 'border-[var(--rg-primary,#087F83)]/30 bg-teal-50 text-[var(--rg-primary-ink,#066D70)]'
+                              : 'border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-bg,#F4F7FA)] text-[var(--rg-secondary,#526879)]'
                           }`}
                         >
                           {isAdminRole && <Shield className="h-3 w-3" aria-hidden="true" />}
                           {u.role}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5">
+                      <td className="flex items-center justify-between gap-3 md:table-cell md:px-3 md:py-2.5">
+                        <span className="shrink-0 font-medium text-[var(--rg-secondary,#526879)] md:hidden">
+                          Status
+                        </span>
                         <span
-                          className={`inline-flex rounded-full border px-2 py-0.5 text-[11px] font-medium ${
+                          className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${
                             u.isActive
-                              ? 'border-emerald-200 bg-emerald-50 text-[#16734B]'
-                              : 'border-red-200 bg-[#FDF2F2] text-[#AD3737]'
+                              ? 'border-emerald-200 bg-[var(--rg-healthy-bg,#ECFDF5)] text-[var(--rg-healthy,#16734B)]'
+                              : 'border-red-200 bg-[var(--rg-alert-bg,#FDF2F2)] text-[var(--rg-alert,#AD3737)]'
                           }`}
                         >
                           {u.isActive ? 'Active' : 'Inactive'}
                         </span>
                       </td>
-                      <td className="px-3 py-2.5 text-[#526879] tabular-nums">
-                        {formatUtcTimestamp(u.createdAt)}
+                      <td className="flex items-center justify-between gap-3 md:table-cell md:px-3 md:py-2.5">
+                        <span className="shrink-0 font-medium text-[var(--rg-secondary,#526879)] md:hidden">
+                          Created (UTC)
+                        </span>
+                        <span className="text-[var(--rg-secondary,#526879)] tabular-nums">
+                          {formatUtcTimestamp(u.createdAt)}
+                        </span>
                       </td>
-                      <td className="px-3 py-2.5 text-right">
+                      <td className="block pt-1 md:table-cell md:px-3 md:py-2.5 md:pt-2.5 md:text-right">
                         <button
                           type="button"
                           disabled={isBusy || (isSelf && isAdminRole)}
@@ -178,10 +205,10 @@ export function AdminUsersPage() {
                               : undefined
                           }
                           onClick={() => void handleToggleRole(u)}
-                          className={`inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 ${
+                          className={`inline-flex min-h-[36px] w-full items-center justify-center gap-1.5 rounded-md border px-2.5 py-1.5 text-xs font-medium disabled:cursor-not-allowed disabled:opacity-50 md:w-auto ${
                             isAdminRole
-                              ? 'border-amber-300 bg-[#FDF6EC] text-[#A65B13] hover:bg-amber-100/70'
-                              : 'border-[#087F83] bg-white text-[#087F83] hover:bg-teal-50'
+                              ? 'border-amber-300 bg-[var(--rg-attention-bg,#FDF6EC)] text-[var(--rg-attention,#A65B13)] hover:bg-amber-100/70'
+                              : 'border-[var(--rg-primary,#087F83)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-primary-ink,#066D70)] hover:bg-teal-50'
                           }`}
                         >
                           {isBusy && <Loader2 className="h-3 w-3 animate-spin" aria-hidden="true" />}

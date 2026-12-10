@@ -12,6 +12,7 @@ interface Sam2PromptPanelProps {
   uploadId: string;
   previewUrl: string;
   enabled: boolean;
+  embedded?: boolean;
   currentRoi: RoiBox;
   preprocessId?: string | null;
   selectedDetectionBoxId?: string | null;
@@ -27,6 +28,7 @@ export function Sam2PromptPanel({
   uploadId,
   previewUrl,
   enabled,
+  embedded = false,
   currentRoi,
   preprocessId = null,
   selectedDetectionBoxId = null,
@@ -99,24 +101,33 @@ export function Sam2PromptPanel({
   return (
     <section
       aria-label="SAM2.1 promptable coral segmentation"
-      className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-4"
+      className={
+        embedded
+          ? 'space-y-3 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-4'
+          : 'space-y-3 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <div className="flex items-center gap-2">
-          <Crosshair className="h-4 w-4 text-[#087F83]" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-[#172D3B]">
-            SAM2.1 Promptable Foreground Mask (Experimental)
-          </h3>
+        <div>
+          <div className="flex items-center gap-2">
+            <Crosshair className="h-4 w-4 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
+            <h3 className="text-sm font-semibold text-[var(--rg-text,#172D3B)]">
+              SAM2.1 Promptable Foreground Mask (Experimental)
+            </h3>
+          </div>
+          <p className="mt-0.5 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
+            Workflow: optional YOLO11 box or click prompt points → Run SAM2.1 mask → apply to confirmed ROI.
+          </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={() => setActiveLabel(1)}
-            className={`min-h-[36px] rounded-md px-2.5 py-1 text-xs font-medium ${
+            className={`min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-medium ${
               activeLabel === 1
-                ? 'bg-[var(--rg-accent)] text-white'
-                : 'border border-[var(--rg-border)] bg-[var(--rg-surface)] text-[var(--rg-muted)]'
+                ? 'bg-[var(--rg-primary-ink,#066D70)] text-white'
+                : 'border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-secondary,#526879)] hover:text-[var(--rg-text,#172D3B)]'
             }`}
           >
             + Foreground Point
@@ -124,10 +135,10 @@ export function Sam2PromptPanel({
           <button
             type="button"
             onClick={() => setActiveLabel(0)}
-            className={`rounded-md px-2.5 py-1 text-xs font-medium ${
+            className={`min-h-[36px] rounded-md px-2.5 py-1.5 text-xs font-medium ${
               activeLabel === 0
-                ? 'bg-[#AD3737] text-white'
-                : 'border border-[#DCE5EB] bg-white text-[#526879]'
+                ? 'bg-[var(--rg-alert,#AD3737)] text-white'
+                : 'border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-secondary,#526879)] hover:text-[var(--rg-text,#172D3B)]'
             }`}
           >
             − Background Point
@@ -136,7 +147,7 @@ export function Sam2PromptPanel({
             type="button"
             disabled={points.length === 0}
             onClick={() => setPoints((prev) => prev.slice(0, -1))}
-            className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2 py-1 text-xs text-[#172D3B] disabled:opacity-50"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)] disabled:opacity-50"
           >
             <Undo2 className="h-3.5 w-3.5" aria-hidden="true" />
             Undo
@@ -148,7 +159,7 @@ export function Sam2PromptPanel({
               setPoints([]);
               onResultChange(null);
             }}
-            className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2 py-1 text-xs text-[#172D3B] disabled:opacity-50"
+            className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)] disabled:opacity-50"
           >
             <Trash2 className="h-3.5 w-3.5" aria-hidden="true" />
             Clear
@@ -156,29 +167,30 @@ export function Sam2PromptPanel({
         </div>
       </div>
 
-      <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-[#526879]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--rg-secondary,#526879)]">
         <div className="flex flex-wrap items-center gap-2">
-          <label className="inline-flex items-center gap-1.5">
+          <label className="inline-flex min-h-[36px] items-center gap-2">
             <input
               type="checkbox"
               checked={includeBox}
               onChange={(e) => setIncludeBox(e.target.checked)}
+              className="h-4 w-4 accent-[var(--rg-primary,#087F83)]"
             />
-            Include current ROI box as SAM2 bounding-box prompt
+            <span>Include current ROI box as SAM2 bounding-box prompt</span>
           </label>
           {includeBox && selectedDetectionBoxId && (
-            <span className="rounded border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[11px] text-[#A65B13]">
+            <span className="rounded bg-[var(--rg-attention-bg,#FDF6EC)] px-2.5 py-1 font-mono text-xs font-medium text-[var(--rg-attention,#A65B13)]">
               YOLO11 box: {selectedDetectionBoxId}
             </span>
           )}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {result && (
             <button
               type="button"
               onClick={() => setShowOverlay((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B]"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)]"
             >
               {showOverlay ? (
                 <>
@@ -197,7 +209,7 @@ export function Sam2PromptPanel({
             type="button"
             disabled={isBusy || (points.length === 0 && !includeBox)}
             onClick={handleRunSam2}
-            className="rounded-md bg-[#102D43] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
+            className="min-h-[36px] rounded-md bg-[var(--rg-sidebar,#102D43)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
           >
             {isBusy
               ? 'Running SAM2…'
@@ -206,7 +218,7 @@ export function Sam2PromptPanel({
         </div>
       </div>
 
-      <div className="mt-3">
+      <div>
         <div
           role="button"
           tabIndex={0}
@@ -220,7 +232,7 @@ export function Sam2PromptPanel({
               );
             }
           }}
-          className="relative inline-block max-w-full cursor-crosshair overflow-hidden rounded-lg border border-[#DCE5EB] bg-slate-900/5"
+          className="relative inline-block max-w-full touch-manipulation cursor-crosshair overflow-hidden rounded-lg bg-slate-900/5"
         >
           <AuthorizedImage
             ref={imgRef}
@@ -253,7 +265,7 @@ export function Sam2PromptPanel({
               key={`${idx}-${pt.x}-${pt.y}`}
               style={{ left: `${pt.x * 100}%`, top: `${pt.y * 100}%` }}
               className={`pointer-events-none absolute h-3 w-3 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow ${
-                pt.label === 1 ? 'bg-[#087F83]' : 'bg-[#AD3737]'
+                pt.label === 1 ? 'bg-[var(--rg-primary,#087F83)]' : 'bg-[var(--rg-alert,#AD3737)]'
               }`}
             />
           ))}
@@ -261,17 +273,21 @@ export function Sam2PromptPanel({
       </div>
 
       {displayedError && (
-        <p role="alert" className="mt-2 text-xs font-medium text-[#AD3737]">
+        <p role="alert" className="text-xs font-medium text-[var(--rg-alert,#AD3737)]">
           {displayedError}
         </p>
       )}
 
       {result && (
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2.5 text-xs text-[#172D3B]">
+        <div
+          className={`flex flex-wrap items-center justify-between gap-2 rounded-lg p-3 text-xs text-[var(--rg-text,#172D3B)] ${
+            embedded ? 'bg-[var(--rg-panel,#FFFFFF)]' : 'bg-[var(--rg-surface-muted,#EDF2F6)]'
+          }`}
+        >
           <div className="space-y-0.5 tabular-nums">
             <p>
               Selected foreground:{' '}
-              <span className="font-mono font-semibold">
+              <span className="font-mono font-semibold text-[var(--rg-primary-ink,#066D70)]">
                 {(result.visibleSelectedFraction * 100).toFixed(1)}%
               </span>{' '}
               ({result.hardCoralPixelCount.toLocaleString()} px)
@@ -280,7 +296,7 @@ export function Sam2PromptPanel({
               )}{' '}
               · {result.elapsedMs.toFixed(0)} ms
             </p>
-            <p className="text-[11px] text-[#526879]">
+            <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
               Class-agnostic prompt mask only — verify hard coral manually before submitting.
             </p>
           </div>
@@ -288,7 +304,7 @@ export function Sam2PromptPanel({
             <button
               type="button"
               onClick={() => onApplyRoi(result.roiCandidate!)}
-              className="rounded-md border border-[#087F83] bg-white px-2.5 py-1 text-xs font-medium text-[#087F83] hover:bg-[#087F83]/5"
+              className="min-h-[36px] rounded-md border border-[var(--rg-primary-ink,#066D70)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-primary-ink,#066D70)] hover:bg-[var(--rg-bg,#F4F7FA)]"
             >
               Use SAM2 ROI Box
             </button>

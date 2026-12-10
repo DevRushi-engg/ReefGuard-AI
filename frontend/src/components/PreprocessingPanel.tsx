@@ -12,6 +12,7 @@ interface PreprocessingPanelProps {
   uploadId: string;
   originalPreviewUrl: string;
   enabled: boolean;
+  embedded?: boolean;
   result: PreprocessResponse | null;
   onResultChange: (next: PreprocessResponse | null) => void;
 }
@@ -20,6 +21,7 @@ export function PreprocessingPanel({
   uploadId,
   originalPreviewUrl,
   enabled,
+  embedded = false,
   result,
   onResultChange,
 }: PreprocessingPanelProps) {
@@ -56,21 +58,28 @@ export function PreprocessingPanel({
   return (
     <section
       aria-label="OpenCV underwater visual preprocessing"
-      className="rounded-xl border border-[#DCE5EB] bg-white p-4 shadow-sm"
+      className={
+        embedded
+          ? 'border-t border-[var(--rg-border,#DCE5EB)] pt-4'
+          : 'rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <SlidersHorizontal className="h-4 w-4 text-[#087F83]" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-[#172D3B]">
+          <SlidersHorizontal
+            className="h-4 w-4 text-[var(--rg-primary,#087F83)]"
+            aria-hidden="true"
+          />
+          <h3 className="text-sm font-semibold text-[var(--rg-text,#172D3B)]">
             Underwater Visual Preprocessing (OpenCV)
           </h3>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {result && (
             <button
               type="button"
               onClick={handleReset}
-              className="inline-flex items-center gap-1 rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+              className="inline-flex min-h-[36px] items-center gap-1 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)]"
             >
               <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
               Reset to Original
@@ -80,7 +89,7 @@ export function PreprocessingPanel({
             type="button"
             disabled={busy}
             onClick={handleRun}
-            className="inline-flex items-center gap-1.5 rounded-md bg-[#087F83] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#06696D] disabled:opacity-60"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md bg-[var(--rg-primary-ink,#066D70)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)] disabled:opacity-60"
           >
             <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
             {busy ? 'Enhancing…' : result ? 'Re-run Enhancement' : 'Enhance for Inspection'}
@@ -88,13 +97,13 @@ export function PreprocessingPanel({
         </div>
       </div>
 
-      <p className="mt-1.5 text-xs text-[#526879]">
+      <p className="mt-1.5 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
         Visual aid only: original EXIF-stripped RGB is preserved untouched and passed to the M1
         ViT classifier (<code className="font-mono">appliedToClassifier=false</code>).
       </p>
 
       <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-        <label className="block text-xs font-medium text-[#526879]">
+        <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
           <span>White Balance</span>
           <select
             value={config.whiteBalance}
@@ -104,7 +113,7 @@ export function PreprocessingPanel({
                 whiteBalance: e.target.value as PreprocessConfig['whiteBalance'],
               }))
             }
-            className="mt-1 w-full rounded-md border border-[#DCE5EB] bg-white px-2 py-1.5 text-xs text-[#172D3B]"
+            className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2 py-1.5 text-xs text-[var(--rg-text,#172D3B)]"
           >
             <option value="gray_world">Gray World (clamped)</option>
             <option value="shades_of_gray">Shades of Gray (p=6)</option>
@@ -112,9 +121,9 @@ export function PreprocessingPanel({
           </select>
         </label>
 
-        <label className="block text-xs font-medium text-[#526879]">
+        <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
           <span>LAB-L CLAHE Clip ({config.claheClipLimit.toFixed(1)})</span>
-          <div className="mt-1 flex items-center gap-2">
+          <div className="mt-1 flex min-h-[36px] items-center gap-2">
             <input
               type="checkbox"
               checked={config.claheEnabled}
@@ -122,6 +131,7 @@ export function PreprocessingPanel({
                 setConfig((prev) => ({ ...prev, claheEnabled: e.target.checked }))
               }
               aria-label="Enable LAB CLAHE"
+              className="h-4 w-4 accent-[var(--rg-primary,#087F83)]"
             />
             <input
               type="range"
@@ -133,27 +143,29 @@ export function PreprocessingPanel({
               onChange={(e) =>
                 setConfig((prev) => ({ ...prev, claheClipLimit: Number(e.target.value) }))
               }
-              className="w-full"
+              className="w-full accent-[var(--rg-primary,#087F83)]"
             />
           </div>
         </label>
 
-        <label className="block text-xs font-medium text-[#526879]">
+        <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
           <span>Contrast Alpha ({config.contrastAlpha.toFixed(2)})</span>
-          <input
-            type="range"
-            min={0.8}
-            max={1.4}
-            step={0.05}
-            value={config.contrastAlpha}
-            onChange={(e) =>
-              setConfig((prev) => ({ ...prev, contrastAlpha: Number(e.target.value) }))
-            }
-            className="mt-2 w-full"
-          />
+          <div className="mt-1 flex min-h-[36px] items-center">
+            <input
+              type="range"
+              min={0.8}
+              max={1.4}
+              step={0.05}
+              value={config.contrastAlpha}
+              onChange={(e) =>
+                setConfig((prev) => ({ ...prev, contrastAlpha: Number(e.target.value) }))
+              }
+              className="w-full accent-[var(--rg-primary,#087F83)]"
+            />
+          </div>
         </label>
 
-        <label className="block text-xs font-medium text-[#526879]">
+        <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
           <span>Denoise ({config.denoiseMethod})</span>
           <select
             value={config.denoiseMethod}
@@ -163,7 +175,7 @@ export function PreprocessingPanel({
                 denoiseMethod: e.target.value as PreprocessConfig['denoiseMethod'],
               }))
             }
-            className="mt-1 w-full rounded-md border border-[#DCE5EB] bg-white px-2 py-1.5 text-xs text-[#172D3B]"
+            className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2 py-1.5 text-xs text-[var(--rg-text,#172D3B)]"
           >
             <option value="bilateral">Bilateral Filter</option>
             <option value="gaussian">Gaussian Blur</option>
@@ -173,13 +185,13 @@ export function PreprocessingPanel({
       </div>
 
       {errorMsg && (
-        <p role="alert" className="mt-3 text-xs font-medium text-[#AD3737]">
+        <p role="alert" className="mt-3 text-xs font-medium text-[var(--rg-alert,#AD3737)]">
           {errorMsg}
         </p>
       )}
 
       {result && (
-        <div className="mt-4 space-y-2 border-t border-[#DCE5EB] pt-3">
+        <div className="mt-4 space-y-2 border-t border-[var(--rg-border,#DCE5EB)] pt-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-1.5 text-xs">
               {(
@@ -193,17 +205,17 @@ export function PreprocessingPanel({
                   key={mode}
                   type="button"
                   onClick={() => setCompareMode(mode)}
-                  className={`rounded px-2 py-1 text-xs font-medium ${
+                  className={`min-h-[36px] rounded px-2.5 py-1 text-xs font-medium ${
                     compareMode === mode
-                      ? 'bg-[#102D43] text-white'
-                      : 'border border-[#DCE5EB] bg-white text-[#526879]'
+                      ? 'bg-[var(--rg-sidebar,#102D43)] text-white'
+                      : 'border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-secondary,#526879)] hover:text-[var(--rg-text,#172D3B)]'
                   }`}
                 >
                   {label}
                 </button>
               ))}
             </div>
-            <span className="font-mono text-[11px] text-[#526879]">
+            <span className="font-mono text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
               {result.elapsedMs.toFixed(1)} ms · ID {result.preprocessId.slice(0, 8)}
             </span>
           </div>
@@ -214,26 +226,26 @@ export function PreprocessingPanel({
             }`}
           >
             {(compareMode === 'side_by_side' || compareMode === 'original') && (
-              <figure className="rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2">
-                <figcaption className="mb-1 text-[11px] font-semibold text-[#526879]">
+              <figure className="rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-2">
+                <figcaption className="mb-1 text-xs font-semibold text-[var(--rg-secondary,#526879)]">
                   Original EXIF-stripped RGB
                 </figcaption>
                 <AuthorizedImage
                   src={originalPreviewUrl}
                   alt="Original coral reef upload"
-                  className="max-h-64 w-full rounded object-contain"
+                  className="max-h-64 w-full rounded bg-[var(--rg-panel,#FFFFFF)] object-contain"
                 />
               </figure>
             )}
             {(compareMode === 'side_by_side' || compareMode === 'enhanced') && (
-              <figure className="rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2">
-                <figcaption className="mb-1 text-[11px] font-semibold text-[#087F83]">
+              <figure className="rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-2">
+                <figcaption className="mb-1 text-xs font-semibold text-[var(--rg-primary-ink,#066D70)]">
                   OpenCV Enhanced Preview (visual only)
                 </figcaption>
                 <AuthorizedImage
                   src={result.previewUrl}
                   alt="OpenCV underwater enhanced coral preview"
-                  className="max-h-64 w-full rounded object-contain"
+                  className="max-h-64 w-full rounded bg-[var(--rg-panel,#FFFFFF)] object-contain"
                 />
               </figure>
             )}

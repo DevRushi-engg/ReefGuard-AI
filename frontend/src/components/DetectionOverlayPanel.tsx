@@ -12,6 +12,7 @@ interface DetectionOverlayPanelProps {
   uploadId: string;
   previewUrl: string;
   enabled: boolean;
+  embedded?: boolean;
   preprocessId?: string | null;
   result: DetectionResponse | null;
   selectedBoxId?: string | null;
@@ -26,6 +27,7 @@ export function DetectionOverlayPanel({
   uploadId,
   previewUrl,
   enabled,
+  embedded = false,
   preprocessId = null,
   result,
   selectedBoxId = null,
@@ -78,18 +80,22 @@ export function DetectionOverlayPanel({
   return (
     <section
       aria-label="YOLO11 coral colony region detection"
-      className="rounded-xl border border-[var(--rg-border)] bg-[var(--rg-surface)] p-4"
+      className={
+        embedded
+          ? 'space-y-3 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-4'
+          : 'space-y-3 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <ScanSearch className="h-4 w-4 text-[#087F83]" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-[#172D3B]">
+          <ScanSearch className="h-4 w-4 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[var(--rg-text,#172D3B)]">
             Coral Region Detection (Experimental Localization)
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-3">
-          <label className="flex items-center gap-2 text-xs text-[var(--rg-muted)] tabular-nums">
+          <label className="flex min-h-[36px] items-center gap-2 text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
             <span>Min confidence: {minConfidence.toFixed(2)}</span>
             <input
               type="range"
@@ -99,14 +105,14 @@ export function DetectionOverlayPanel({
               step={0.05}
               value={minConfidence}
               onChange={(e) => setMinConfidence(Number(e.target.value))}
-              className="accent-[var(--rg-accent)]"
+              className="accent-[var(--rg-primary,#087F83)]"
             />
           </label>
           <button
             type="button"
             disabled={busy}
             onClick={handleRunDetect}
-            className="min-h-[36px] rounded-md bg-[#102D43] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
+            className="min-h-[36px] rounded-md bg-[var(--rg-sidebar,#102D43)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-60"
           >
             {busy ? 'Detecting…' : 'Detect Coral Regions'}
           </button>
@@ -114,14 +120,14 @@ export function DetectionOverlayPanel({
       </div>
 
       {errorMsg && (
-        <p role="alert" className="mt-2 text-xs font-medium text-[#AD3737]">
+        <p role="alert" className="text-xs font-medium text-[var(--rg-alert,#AD3737)]">
           {errorMsg}
         </p>
       )}
 
       {result && (
-        <div className="mt-3 space-y-3">
-          <div className="relative inline-block max-w-full overflow-hidden rounded-lg border border-[#DCE5EB] bg-slate-900/5">
+        <div className="space-y-3">
+          <div className="relative inline-block max-w-full overflow-hidden rounded-lg bg-slate-900/5">
             <AuthorizedImage
               src={previewUrl}
               alt="Coral detection base preview"
@@ -146,12 +152,12 @@ export function DetectionOverlayPanel({
                   className={`absolute border-2 text-left transition-colors ${
                     isSelected
                       ? 'border-amber-400 bg-amber-400/25 ring-2 ring-amber-300'
-                      : 'border-[#087F83] bg-[#087F83]/10 hover:bg-[#087F83]/20'
+                      : 'border-[var(--rg-primary,#087F83)] bg-[var(--rg-primary,#087F83)]/10 hover:bg-[var(--rg-primary,#087F83)]/20'
                   }`}
                 >
                   <span
-                    className={`inline-block px-1 text-[10px] font-mono text-white ${
-                      isSelected ? 'bg-amber-600/95' : 'bg-[#102D43]/85'
+                    className={`inline-block px-1.5 py-0.5 font-mono text-xs leading-tight text-white ${
+                      isSelected ? 'bg-amber-700/95' : 'bg-[var(--rg-sidebar,#102D43)]/90'
                     }`}
                   >
                     {box.id} {box.label} {(box.confidence * 100).toFixed(0)}%
@@ -171,10 +177,10 @@ export function DetectionOverlayPanel({
                     type="button"
                     aria-pressed={isSelected}
                     onClick={() => handleSelectBox(box)}
-                    className={`rounded-md border px-2.5 py-1 text-xs font-medium tabular-nums transition-colors ${
+                    className={`min-h-[36px] rounded-md border px-2.5 py-1.5 text-xs font-medium tabular-nums transition-colors ${
                       isSelected
-                        ? 'border-amber-500 bg-amber-50 text-[#102D43]'
-                        : 'border-[#DCE5EB] bg-white text-[#526879] hover:border-[#087F83]'
+                        ? 'border-amber-500 bg-[var(--rg-attention-bg,#FDF6EC)] text-[var(--rg-text,#172D3B)]'
+                        : 'border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-secondary,#526879)] hover:border-[var(--rg-primary,#087F83)] hover:text-[var(--rg-text,#172D3B)]'
                     }`}
                   >
                     <span className="font-mono">{box.id}</span> · {box.label} (
@@ -186,12 +192,12 @@ export function DetectionOverlayPanel({
           )}
 
           {activeBox && (
-            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50/70 p-2.5 text-xs text-[#172D3B]">
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg bg-[var(--rg-attention-bg,#FDF6EC)] p-3 text-xs text-[var(--rg-text,#172D3B)]">
               <div className="tabular-nums">
                 <span className="font-semibold">Selected Box:</span>{' '}
                 <span className="font-mono font-semibold">{activeBox.id}</span> ({activeBox.label} ·{' '}
                 {(activeBox.confidence * 100).toFixed(1)}%) ·{' '}
-                <span className="font-mono text-[11px] text-[#526879]">
+                <span className="font-mono text-xs text-[var(--rg-secondary,#526879)]">
                   ({activeBox.x.toFixed(3)}, {activeBox.y.toFixed(3)}, {activeBox.w.toFixed(3)},{' '}
                   {activeBox.h.toFixed(3)})
                 </span>
@@ -200,7 +206,7 @@ export function DetectionOverlayPanel({
                 <button
                   type="button"
                   onClick={() => handleSelectBox(activeBox)}
-                  className="rounded-md border border-[#087F83] bg-white px-2.5 py-1 text-xs font-medium text-[#087F83] hover:bg-[#087F83]/5"
+                  className="min-h-[36px] rounded-md border border-[var(--rg-primary-ink,#066D70)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-xs font-medium text-[var(--rg-primary-ink,#066D70)] hover:bg-[var(--rg-bg,#F4F7FA)]"
                 >
                   Use Box as ROI
                 </button>
@@ -215,7 +221,7 @@ export function DetectionOverlayPanel({
                         activeBox,
                       );
                     }}
-                    className="rounded-md bg-[#087F83] px-2.5 py-1 text-xs font-medium text-white hover:bg-[#05686D] disabled:opacity-60"
+                    className="min-h-[36px] rounded-md bg-[var(--rg-primary-ink,#066D70)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)] disabled:opacity-60"
                   >
                     {sam2Busy ? 'Prompting SAM2.1…' : 'Prompt SAM2.1 from Selected Box'}
                   </button>
@@ -224,13 +230,17 @@ export function DetectionOverlayPanel({
             </div>
           )}
 
-          <div className="rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2.5 text-xs text-[#172D3B]">
+          <div
+            className={`rounded-lg p-3 text-xs text-[var(--rg-text,#172D3B)] ${
+              embedded ? 'bg-[var(--rg-panel,#FFFFFF)]' : 'bg-[var(--rg-surface-muted,#EDF2F6)]'
+            }`}
+          >
             <p className="tabular-nums">
               {filteredBoxes.length} region{filteredBoxes.length === 1 ? '' : 's'} shown
               (model <span className="font-mono">{result.modelId}</span> ·{' '}
               {result.elapsedMs.toFixed(0)} ms)
             </p>
-            <p className="mt-0.5 text-[11px] text-[#526879]">
+            <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
               Click any detected box to use it as the ROI or prompt SAM2.1 refinement, then adjust in the ROI editor if needed. Manual hard-coral confirmation remains mandatory.
             </p>
           </div>

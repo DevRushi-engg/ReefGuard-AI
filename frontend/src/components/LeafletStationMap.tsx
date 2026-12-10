@@ -173,14 +173,14 @@ export function LeafletStationMap({
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <span className="text-xs text-[#526879]">
-          Showing <strong className="text-[#172D3B]">{regionsWithCoords.length}</strong> NOAA Coral Reef Watch virtual stations
+        <span className="text-xs text-[var(--rg-secondary,#526879)]">
+          Showing <strong className="text-[var(--rg-text,#172D3B)]">{regionsWithCoords.length}</strong> NOAA Coral Reef Watch virtual stations
         </span>
         <div className="flex items-center gap-2">
           <button
             type="button"
             onClick={fitAllStations}
-            className="inline-flex items-center gap-1.5 rounded border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:border-[#087F83] hover:text-[#087F83] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F83]"
+            className="inline-flex min-h-[32px] items-center gap-1.5 rounded border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:border-[var(--rg-primary-ink,#066D70)] hover:text-[var(--rg-primary-ink,#066D70)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rg-ring,#066D70)]"
           >
             <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
             Fit All Stations
@@ -188,14 +188,14 @@ export function LeafletStationMap({
           <button
             type="button"
             onClick={resetView}
-            className="inline-flex items-center gap-1.5 rounded border border-[#DCE5EB] bg-white px-2.5 py-1 text-xs font-medium text-[#172D3B] hover:border-[#087F83] hover:text-[#087F83] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#087F83]"
+            className="inline-flex min-h-[32px] items-center gap-1.5 rounded border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:border-[var(--rg-primary-ink,#066D70)] hover:text-[var(--rg-primary-ink,#066D70)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--rg-ring,#066D70)]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Reset View
           </button>
         </div>
       </div>
-      <div className="relative overflow-hidden rounded-lg border border-[#DCE5EB] bg-[#F4F7FA]">
+      <div className="relative overflow-hidden rounded-lg bg-[var(--rg-bg,#F4F7FA)]">
         <div
           ref={mapContainerRef}
           className={`w-full ${heightClass}`}
@@ -204,7 +204,7 @@ export function LeafletStationMap({
         {tilesFailed && (
           <div
             role="status"
-            className="border-t border-amber-200 bg-[#FDF6EC] px-3 py-2 text-xs text-[#A65B13]"
+            className="border-t border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-attention-bg,#FDF6EC)] px-3 py-2 text-xs text-[var(--rg-attention,#A65B13)]"
           >
             <span className="inline-flex items-center gap-1.5 font-medium">
               <WifiOff className="h-3.5 w-3.5" aria-hidden="true" />
@@ -216,34 +216,34 @@ export function LeafletStationMap({
       </div>
 
       {/* Explicit legend */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#526879]">
-        <p className="font-medium text-[#172D3B]">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--rg-secondary,#526879)]">
+        <p className="font-medium text-[var(--rg-text,#172D3B)]">
           Regional virtual station markers, not reef health polygons.
         </p>
         <div className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#16734B]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--rg-healthy,#16734B)]" aria-hidden="true" />
             Code 0 (No Stress)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#A65B13]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--rg-attention,#A65B13)]" aria-hidden="true" />
             Code 1–2 (Watch/Warning)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#AD3737]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--rg-alert,#AD3737)]" aria-hidden="true" />
             Code 3–7 (Alert 1–5)
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-[#64748B]" aria-hidden="true" />
+            <span className="h-2.5 w-2.5 rounded-full bg-[var(--rg-unknown,#64748B)]" aria-hidden="true" />
             Unverified / unavailable
           </span>
         </div>
       </div>
 
       {/* Accessible station table synced with map selection */}
-      <div className="overflow-x-auto rounded-lg border border-[#DCE5EB] bg-white">
-        <table className="min-w-full divide-y divide-[#DCE5EB] text-left text-xs">
-          <thead className="bg-[#F4F7FA] text-[#526879]">
+      <div className="overflow-x-auto border-t border-[var(--rg-border,#DCE5EB)] pt-1">
+        <table className="min-w-full divide-y divide-[var(--rg-border,#DCE5EB)] text-left text-xs">
+          <thead className="bg-[var(--rg-bg,#F4F7FA)] text-[var(--rg-secondary,#526879)]">
             <tr>
               <th scope="col" className="px-3 py-2 font-semibold">
                 Station
@@ -262,10 +262,10 @@ export function LeafletStationMap({
               </th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DCE5EB]">
+          <tbody className="divide-y divide-[var(--rg-border,#DCE5EB)]">
             {regions.length === 0 ? (
               <tr>
-                <td colSpan={5} className="px-3 py-4 text-center text-[#526879]">
+                <td colSpan={5} className="px-3 py-4 text-center text-[var(--rg-secondary,#526879)]">
                   {regionsWithCoords.length === 0 ? 'No allowlisted regions loaded.' : 'Loading…'}
                 </td>
               </tr>
@@ -276,28 +276,32 @@ export function LeafletStationMap({
                 return (
                   <tr
                     key={region.id}
-                    className={isSelected ? 'bg-teal-50/60' : 'hover:bg-[#F4F7FA]'}
+                    className={
+                      isSelected
+                        ? 'bg-[var(--rg-surface-muted,#EDF2F6)]'
+                        : 'hover:bg-[var(--rg-bg,#F4F7FA)]'
+                    }
                   >
-                    <td className="px-3 py-2 font-medium text-[#172D3B]">
+                    <td className="px-3 py-2 font-medium text-[var(--rg-text,#172D3B)]">
                       <button
                         type="button"
                         onClick={() => onSelectRegion(region.id)}
-                        className="inline-flex items-center gap-1.5 text-left font-medium text-[#087F83] hover:text-[#05686D] hover:underline"
+                        className="inline-flex min-h-[24px] items-center gap-1.5 text-left font-medium text-[var(--rg-primary-ink,#066D70)] hover:text-[var(--rg-primary-hover,#05585B)] hover:underline"
                         aria-pressed={isSelected}
                       >
                         <MapPin className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                         <span>{region.name}</span>
                       </button>
                     </td>
-                    <td className="px-3 py-2 font-mono text-[#526879] tabular-nums">
+                    <td className="px-3 py-2 font-mono text-[var(--rg-secondary,#526879)] tabular-nums">
                       {region.marker
                         ? `${region.marker.lat.toFixed(3)}, ${region.marker.lon.toFixed(3)}`
                         : '—'}
                     </td>
-                    <td className="px-3 py-2 text-[#172D3B] tabular-nums">
+                    <td className="px-3 py-2 text-[var(--rg-text,#172D3B)] tabular-nums">
                       {climate?.observationDate ?? region.latestObservationDate ?? '—'}
                     </td>
-                    <td className="px-3 py-2 text-[#172D3B] tabular-nums">
+                    <td className="px-3 py-2 text-[var(--rg-text,#172D3B)] tabular-nums">
                       {climate?.latest
                         ? `${formatNumber(climate.latest.sst_c, 2)} °C · ${formatNumber(
                             climate.latest.dhw_c_weeks,

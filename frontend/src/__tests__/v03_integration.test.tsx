@@ -284,7 +284,7 @@ describe('v0.3 Phase 8 Frontend Integration Suite', () => {
 
     // Advance to Step 2 -> SAM2, XAI, Morphology appear; disabled YOLO detector does NOT appear
     await user.click(screen.getByRole('button', { name: /Continue to ROI selection/i }));
-    expect(screen.getByText(/SAM2\.1/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/SAM2\.1/i).length).toBeGreaterThan(0);
     expect(screen.getByText(/Generate ViT Visual Explainability \(XAI\)/i)).toBeInTheDocument();
     expect(screen.getByText(/Include 4-Class Coral Morphology \(EfficientNetV2-S\)/i)).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /Detect Coral/i })).not.toBeInTheDocument();

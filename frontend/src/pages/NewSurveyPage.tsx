@@ -445,8 +445,10 @@ export function NewSurveyPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-semibold text-[#172D3B]">New Reef Patch Survey</h1>
-          <p className="mt-1 text-sm text-[#526879]">
+          <h1 className="text-2xl font-semibold text-[var(--rg-text,#172D3B)]">
+            New Reef Patch Survey
+          </h1>
+          <p className="mt-1 max-w-[72ch] text-sm text-[var(--rg-secondary,#526879)]">
             Upload a hard-coral photo, confirm the crop ROI, and combine local M1 ViT scoring with
             cached NOAA regional context.
           </p>
@@ -455,7 +457,7 @@ export function NewSurveyPage() {
           <button
             type="button"
             onClick={resetWorkflow}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE5EB] bg-white px-3 py-1.5 text-xs font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-3 py-1.5 text-xs font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)]"
           >
             <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
             Start new survey
@@ -483,10 +485,10 @@ export function NewSurveyPage() {
       {((health && !modelReady) || (!health && healthLoading && !healthError)) && (
         <div
           role="status"
-          className={`flex items-start gap-2.5 rounded-lg border p-3 text-sm ${
+          className={`flex items-start gap-2.5 rounded-xl border p-3.5 text-sm ${
             modelStatus === 'loading'
-              ? 'border-amber-200 bg-[#FDF6EC] text-[#A65B13]'
-              : 'border-red-200 bg-[#FDF2F2] text-[#AD3737]'
+              ? 'border-amber-200 bg-[var(--rg-attention-bg,#FDF6EC)] text-[var(--rg-attention,#A65B13)]'
+              : 'border-red-200 bg-[var(--rg-alert-bg,#FDF2F2)] text-[var(--rg-alert,#AD3737)]'
           }`}
         >
           {modelStatus === 'loading' ? (
@@ -500,7 +502,7 @@ export function NewSurveyPage() {
                 ? 'Loading local model…'
                 : `Local vision classifier is ${modelStatus}`}
             </p>
-            <p className="mt-0.5 text-xs text-[#172D3B]">
+            <p className="mt-0.5 max-w-[72ch] text-xs text-[var(--rg-text,#172D3B)]">
               {modelStatus === 'loading'
                 ? 'Inference submission is disabled until the local ViT model finishes loading.'
                 : `Survey analysis requires the local M1 classifier (${health?.model.errorCode ?? 'unavailable'}). You can inspect existing history or climate data in the meantime.`}
@@ -510,7 +512,10 @@ export function NewSurveyPage() {
       )}
 
       {/* Stepper */}
-      <nav aria-label="Survey workflow steps" className="rounded-xl border border-[#DCE5EB] bg-white p-3">
+      <nav
+        aria-label="Survey workflow steps"
+        className="rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-3"
+      >
         <ol className="grid grid-cols-2 gap-2 sm:grid-cols-4">
           {steps.map((s) => {
             const isCurrent = step === s.num;
@@ -529,12 +534,12 @@ export function NewSurveyPage() {
                     (s.num === 4 && !surveyResult)
                   }
                   onClick={() => setStep(s.num)}
-                  className={`flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                  className={`flex min-h-[40px] w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                     isCurrent
-                      ? 'bg-[#087F83] text-white'
+                      ? 'bg-[var(--rg-primary-ink,#066D70)] text-white'
                       : isDone
-                      ? 'bg-emerald-50 text-[#16734B] hover:bg-emerald-100/70'
-                      : 'bg-[#F4F7FA] text-[#526879]'
+                      ? 'bg-[var(--rg-healthy-bg,#ECFDF5)] text-[var(--rg-healthy,#16734B)] hover:opacity-90'
+                      : 'bg-[var(--rg-surface-muted,#EDF2F6)] text-[var(--rg-secondary,#526879)] hover:text-[var(--rg-text,#172D3B)]'
                   }`}
                 >
                   {isDone && !isCurrent ? (
@@ -553,14 +558,16 @@ export function NewSurveyPage() {
       {/* STEP 1: Upload & Provenance Context */}
       {step === 1 && (
         <div className="grid gap-6 lg:grid-cols-12">
-          <section className="min-w-0 rounded-xl border border-[#DCE5EB] bg-white p-5 lg:col-span-6">
-            <h2 className="text-base font-semibold text-[#172D3B]">
-              Step 1A: Upload Coral Image (JPEG / PNG, ≤ 10 MiB)
-            </h2>
-            <p className="mt-1 text-xs text-[#526879]">
-              Images are oriented using EXIF tags, converted to RGB, and stripped of all EXIF/GPS
-              metadata before storage.
-            </p>
+          <section className="min-w-0 space-y-5 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-5 lg:col-span-6">
+            <div>
+              <h2 className="text-base font-semibold text-[var(--rg-text,#172D3B)]">
+                Step 1A: Upload Coral Image (JPEG / PNG, ≤ 10 MiB)
+              </h2>
+              <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
+                Images are oriented using EXIF tags, converted to RGB, and stripped of all EXIF/GPS
+                metadata before storage.
+              </p>
+            </div>
 
             <div
               onDragOver={(e) => {
@@ -569,17 +576,17 @@ export function NewSurveyPage() {
               }}
               onDragLeave={() => setDragOver(false)}
               onDrop={handleDrop}
-              className={`mt-4 flex flex-col items-center justify-center rounded-xl border-2 border-dashed p-6 text-center transition-colors ${
+              className={`flex flex-col items-center justify-center rounded-lg border-2 border-dashed p-6 text-center transition-colors ${
                 dragOver
-                  ? 'border-[#087F83] bg-teal-50/50'
-                  : 'border-[#DCE5EB] bg-[#F4F7FA]'
+                  ? 'border-[var(--rg-primary,#087F83)] bg-teal-50/50'
+                  : 'border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-surface-muted,#EDF2F6)]'
               }`}
             >
-              <UploadCloud className="h-8 w-8 text-[#087F83]" aria-hidden="true" />
-              <p className="mt-2 text-sm font-medium text-[#172D3B]">
+              <UploadCloud className="h-8 w-8 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
+              <p className="mt-2 text-sm font-medium text-[var(--rg-text,#172D3B)]">
                 Drag and drop a reef photo here, or choose a file
               </p>
-              <p className="mt-1 text-xs text-[#526879]">
+              <p className="mt-1 text-xs text-[var(--rg-secondary,#526879)]">
                 Single-frame JPEG or PNG · Minimum 64×64 px · Max 16 MP / 10 MiB
               </p>
               <input
@@ -594,7 +601,7 @@ export function NewSurveyPage() {
                 type="button"
                 disabled={uploading}
                 onClick={() => fileInputRef.current?.click()}
-                className="mt-4 inline-flex items-center gap-2 rounded-md bg-[#087F83] px-4 py-2 text-sm font-medium text-white hover:bg-[#05686D] disabled:opacity-60"
+                className="mt-4 inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--rg-primary-ink,#066D70)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)] disabled:opacity-60"
               >
                 {uploading ? (
                   <>
@@ -608,19 +615,17 @@ export function NewSurveyPage() {
             </div>
 
             {uploadError && (
-              <div className="mt-4">
-                <ErrorAlert title="Image upload rejected" error={uploadError} />
-              </div>
+              <ErrorAlert title="Image upload rejected" error={uploadError} />
             )}
 
             {/* Built-in Licensed Sample Gallery (B2) */}
-            <div className="mt-4 space-y-2 border-t border-[#DCE5EB] pt-4">
+            <div className="space-y-2.5 border-t border-[var(--rg-border,#DCE5EB)] pt-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-xs font-semibold text-[#172D3B]">
+                <h3 className="text-xs font-semibold text-[var(--rg-text,#172D3B)]">
                   Or load a licensed reference sample (runs real pipeline)
                 </h3>
               </div>
-              <div className="grid gap-2 sm:grid-cols-3">
+              <div className="grid gap-2.5 sm:grid-cols-3">
                 {BUILTIN_SAMPLE_IMAGES.map((sample: SampleImageItem) => {
                   const isLoadingThis = loadingSampleId === sample.id;
                   return (
@@ -652,30 +657,32 @@ export function NewSurveyPage() {
                           setLoadingSampleId(null);
                         }
                       }}
-                      className="flex flex-col rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-2 text-left transition-colors hover:border-[#087F83] disabled:opacity-50"
+                      className="flex flex-col rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-2.5 text-left transition-colors hover:bg-[var(--rg-bg,#F4F7FA)] focus-visible:ring-2 focus-visible:ring-[var(--rg-primary-ink,#066D70)] disabled:opacity-50"
                     >
                       <img
                         src={sample.url}
                         alt={sample.title}
-                        className="h-16 w-full rounded border border-[#DCE5EB] bg-white object-cover"
+                        className="h-16 w-full rounded bg-[var(--rg-panel,#FFFFFF)] object-cover"
                       />
-                      <span className="mt-1.5 text-xs font-semibold text-[#172D3B]">
+                      <span className="mt-1.5 text-xs font-semibold text-[var(--rg-text,#172D3B)]">
                         {isLoadingThis ? 'Uploading…' : sample.title}
                       </span>
-                      <span className="text-[11px] text-[#526879]">{sample.license}</span>
+                      <span className="text-xs text-[var(--rg-secondary,#526879)]">
+                        {sample.license}
+                      </span>
                     </button>
                   );
                 })}
               </div>
-              <p className="text-[11px] text-[#526879]">
+              <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
                 Reference samples keep <span className="font-medium">unknown</span> capture-date/coordinate
                 provenance so regional NOAA snapshots are never falsely paired.
               </p>
             </div>
 
             {upload && (
-              <div className="mt-4 space-y-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3">
-                <div className="flex items-center justify-between text-xs font-semibold text-[#16734B]">
+              <div className="space-y-3 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-3.5">
+                <div className="flex items-center justify-between text-xs font-semibold text-[var(--rg-healthy,#16734B)]">
                   <span>Oriented preview stored (EXIF stripped)</span>
                   <span className="font-mono tabular-nums">
                     {upload.width} × {upload.height} px
@@ -684,16 +691,21 @@ export function NewSurveyPage() {
                 <AuthorizedImage
                   src={upload.previewUrl}
                   alt="Oriented uploaded reef image preview"
-                  className="max-h-64 w-full rounded border border-[#DCE5EB] bg-white object-contain"
+                  className="max-h-64 w-full rounded bg-[var(--rg-panel,#FFFFFF)] object-contain"
                 />
-                <dl className="grid grid-cols-1 gap-1 text-xs text-[#526879] tabular-nums">
+                <dl className="grid grid-cols-1 gap-1 text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
                   <div className="flex justify-between gap-2">
                     <dt>Upload ID:</dt>
-                    <dd className="truncate font-mono text-[#172D3B]">{upload.uploadId}</dd>
+                    <dd className="truncate font-mono text-[var(--rg-text,#172D3B)]">
+                      {upload.uploadId}
+                    </dd>
                   </div>
                   <div className="flex justify-between gap-2">
                     <dt>Original SHA-256:</dt>
-                    <dd className="truncate font-mono text-[#172D3B]" title={upload.originalSha256}>
+                    <dd
+                      className="truncate font-mono text-[var(--rg-text,#172D3B)]"
+                      title={upload.originalSha256}
+                    >
                       {upload.originalSha256.slice(0, 20)}…
                     </dd>
                   </div>
@@ -702,35 +714,34 @@ export function NewSurveyPage() {
             )}
 
             {upload && prepEnabled && (
-              <div className="mt-4">
-                <PreprocessingPanel
-                  uploadId={upload.uploadId}
-                  originalPreviewUrl={upload.previewUrl}
-                  enabled={prepEnabled}
-                  result={preprocessResult}
-                  onResultChange={setPreprocessResult}
-                />
-              </div>
+              <PreprocessingPanel
+                uploadId={upload.uploadId}
+                originalPreviewUrl={upload.previewUrl}
+                enabled={prepEnabled}
+                embedded
+                result={preprocessResult}
+                onResultChange={setPreprocessResult}
+              />
             )}
           </section>
 
-          <section className="min-w-0 space-y-5 rounded-xl border border-[#DCE5EB] bg-white p-5 lg:col-span-6">
+          <section className="min-w-0 space-y-5 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-5 lg:col-span-6">
             <div>
-              <h2 className="text-base font-semibold text-[#172D3B]">
+              <h2 className="text-base font-semibold text-[var(--rg-text,#172D3B)]">
                 Step 1B: Image Origin &amp; Independent NOAA Context
               </h2>
-              <p className="mt-1 text-xs text-[#526879]">
+              <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
                 Image location provenance and NOAA environmental region are stored separately.
               </p>
             </div>
 
             {/* Image provenance */}
-            <fieldset className="space-y-3 rounded-lg border border-[#DCE5EB] p-3.5">
-              <legend className="px-1 text-xs font-semibold text-[#172D3B]">
+            <fieldset className="space-y-3 border-t border-[var(--rg-border,#DCE5EB)] pt-4">
+              <legend className="text-xs font-semibold text-[var(--rg-text,#172D3B)]">
                 Photo Provenance (Image Origin)
               </legend>
               <div className="flex flex-wrap gap-4 text-sm">
-                <label className="inline-flex items-center gap-2">
+                <label className="inline-flex min-h-[36px] items-center gap-2">
                   <input
                     type="radio"
                     name="origin-provenance"
@@ -739,10 +750,11 @@ export function NewSurveyPage() {
                     onChange={() =>
                       setImageOrigin((prev) => ({ ...prev, provenance: 'unknown' }))
                     }
+                    className="h-4 w-4 accent-[var(--rg-primary,#087F83)]"
                   />
                   <span>Unknown / unverified</span>
                 </label>
-                <label className="inline-flex items-center gap-2">
+                <label className="inline-flex min-h-[36px] items-center gap-2">
                   <input
                     type="radio"
                     name="origin-provenance"
@@ -751,18 +763,19 @@ export function NewSurveyPage() {
                     onChange={() =>
                       setImageOrigin((prev) => ({ ...prev, provenance: 'known' }))
                     }
+                    className="h-4 w-4 accent-[var(--rg-primary,#087F83)]"
                   />
                   <span>Known survey location</span>
                 </label>
               </div>
 
               {imageOrigin.provenance === 'unknown' ? (
-                <p className="rounded bg-[#F4F7FA] p-2.5 text-xs text-[#526879]">
+                <p className="max-w-[72ch] rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-3 text-xs text-[var(--rg-secondary,#526879)]">
                   Image location not verified; region is independent context.
                 </p>
               ) : (
                 <div className="grid gap-3 sm:grid-cols-2">
-                  <label className="block text-xs font-medium text-[#526879] sm:col-span-2">
+                  <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)] sm:col-span-2">
                     Site / Origin Label
                     <input
                       type="text"
@@ -772,10 +785,10 @@ export function NewSurveyPage() {
                       onChange={(e) =>
                         setImageOrigin((prev) => ({ ...prev, label: e.target.value || null }))
                       }
-                      className="mt-1 w-full rounded-md border border-[#DCE5EB] px-2.5 py-1.5 text-sm text-[#172D3B]"
+                      className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-sm text-[var(--rg-text,#172D3B)]"
                     />
                   </label>
-                  <label className="block text-xs font-medium text-[#526879]">
+                  <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
                     Latitude (optional)
                     <input
                       type="number"
@@ -789,10 +802,10 @@ export function NewSurveyPage() {
                           lat: e.target.value === '' ? null : Number(e.target.value),
                         }))
                       }
-                      className="mt-1 w-full rounded-md border border-[#DCE5EB] px-2.5 py-1.5 text-sm text-[#172D3B] tabular-nums"
+                      className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-sm text-[var(--rg-text,#172D3B)] tabular-nums"
                     />
                   </label>
-                  <label className="block text-xs font-medium text-[#526879]">
+                  <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
                     Longitude (optional)
                     <input
                       type="number"
@@ -806,13 +819,13 @@ export function NewSurveyPage() {
                           lon: e.target.value === '' ? null : Number(e.target.value),
                         }))
                       }
-                      className="mt-1 w-full rounded-md border border-[#DCE5EB] px-2.5 py-1.5 text-sm text-[#172D3B] tabular-nums"
+                      className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-sm text-[var(--rg-text,#172D3B)] tabular-nums"
                     />
                   </label>
                 </div>
               )}
 
-              <label className="block text-xs font-medium text-[#526879]">
+              <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
                 Photo Captured Date (optional)
                 <input
                   type="date"
@@ -821,23 +834,23 @@ export function NewSurveyPage() {
                   onChange={(e) =>
                     setImageOrigin((prev) => ({ ...prev, capturedOn: e.target.value || null }))
                   }
-                  className="mt-1 w-full rounded-md border border-[#DCE5EB] px-2.5 py-1.5 text-sm text-[#172D3B] tabular-nums"
+                  className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-sm text-[var(--rg-text,#172D3B)] tabular-nums"
                 />
               </label>
             </fieldset>
 
             {/* Independent environmental region context */}
-            <fieldset className="space-y-3 rounded-lg border border-[#DCE5EB] p-3.5">
-              <legend className="px-1 text-xs font-semibold text-[#172D3B]">
+            <fieldset className="space-y-3 border-t border-[var(--rg-border,#DCE5EB)] pt-4">
+              <legend className="text-xs font-semibold text-[var(--rg-text,#172D3B)]">
                 Regional NOAA Environmental Context (Separate)
               </legend>
 
-              <label className="block text-xs font-medium text-[#526879]">
+              <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
                 Allowlisted Monitoring Region
                 <select
                   value={environmentRegionId}
                   onChange={(e) => setEnvironmentRegionId(e.target.value)}
-                  className="mt-1 w-full rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 text-sm text-[#172D3B]"
+                  className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-sm text-[var(--rg-text,#172D3B)]"
                 >
                   <option value="">None (visual analysis only)</option>
                   {regions.map((r) => (
@@ -849,17 +862,17 @@ export function NewSurveyPage() {
               </label>
 
               {environmentRegionId && (
-                <label className="block text-xs font-medium text-[#526879]">
+                <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
                   Historical Context Date (optional, ≤ {todayIso})
                   <input
                     type="date"
                     max={todayIso}
                     value={environmentAsOf}
                     onChange={(e) => setEnvironmentAsOf(e.target.value)}
-                    className="mt-1 w-full rounded-md border border-[#DCE5EB] px-2.5 py-1.5 text-sm text-[#172D3B] tabular-nums"
+                    className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-sm text-[var(--rg-text,#172D3B)] tabular-nums"
                   />
                   {dateInFuture && (
-                    <span role="alert" className="mt-1 block text-xs text-[#AD3737]">
+                    <span role="alert" className="mt-1 block text-xs text-[var(--rg-alert,#AD3737)]">
                       Historical as-of date cannot be in the future.
                     </span>
                   )}
@@ -867,14 +880,14 @@ export function NewSurveyPage() {
               )}
 
               {imageOrigin.provenance === 'known' && environmentRegionId && (
-                <label className="flex items-start gap-2 text-xs text-[#172D3B]">
+                <label className="flex items-start gap-2 text-xs text-[var(--rg-text,#172D3B)]">
                   <input
                     type="checkbox"
                     checked={pairingConfirmed}
                     onChange={(e) => setPairingConfirmed(e.target.checked)}
-                    className="mt-0.5"
+                    className="mt-0.5 h-4 w-4 accent-[var(--rg-primary,#087F83)]"
                   />
-                  <span>
+                  <span className="max-w-[72ch]">
                     Confirm this photo was captured inside the selected NOAA regional station area
                     and timeframe (still does not establish local causation).
                   </span>
@@ -882,7 +895,7 @@ export function NewSurveyPage() {
               )}
             </fieldset>
 
-            <label className="block text-xs font-medium text-[#526879]">
+            <label className="block border-t border-[var(--rg-border,#DCE5EB)] pt-4 text-xs font-medium text-[var(--rg-secondary,#526879)]">
               Survey Notes (optional)
               <textarea
                 rows={2}
@@ -890,7 +903,7 @@ export function NewSurveyPage() {
                 value={notes}
                 onChange={(e) => setNotes(e.target.value)}
                 placeholder="Depth, transect ID, lighting conditions, or visual remarks…"
-                className="mt-1 w-full rounded-md border border-[#DCE5EB] px-2.5 py-1.5 text-sm text-[#172D3B]"
+                className="mt-1 w-full rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 text-sm text-[var(--rg-text,#172D3B)]"
               />
             </label>
 
@@ -899,7 +912,7 @@ export function NewSurveyPage() {
                 type="button"
                 disabled={!canContinueStep1}
                 onClick={() => setStep(2)}
-                className="inline-flex items-center gap-2 rounded-md bg-[#087F83] px-4 py-2 text-sm font-medium text-white hover:bg-[#05686D] disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--rg-primary-ink,#066D70)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)] disabled:cursor-not-allowed disabled:opacity-50"
               >
                 Continue to ROI selection
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -911,353 +924,372 @@ export function NewSurveyPage() {
 
       {/* STEP 2: Manual ROI, Experimental S11 Segmentation & Hard-Coral Confirmation */}
       {step === 2 && upload && (
-        <section className="space-y-5 rounded-xl border border-[#DCE5EB] bg-white p-5">
-          <div className="flex flex-wrap items-start justify-between gap-3">
-            <div>
-              <h2 className="text-base font-semibold text-[#172D3B]">
-                Step 2: Select Hard-Coral ROI &amp; Confirm Domain Scope
-              </h2>
-              <p className="mt-1 text-xs text-[#526879]">
-                Manual crop uses normalized [0, 1] coordinates matching the backend cropping engine
-                1:1. Optional experimental SegFormer assistance highlights reviewed hard-coral
-                classes.
-              </p>
+        <section className="space-y-6 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-5">
+          {/* 2A: Detection & Semantic Segmentation Assist */}
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div>
+                <h2 className="text-base font-semibold text-[var(--rg-text,#172D3B)]">
+                  Step 2: Select Hard-Coral ROI &amp; Confirm Domain Scope
+                </h2>
+                <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
+                  2A. Optional detection or SegFormer semantic assist → 2B. Adjust ROI &amp; optional
+                  SAM2.1 refinement → 2C. Confirm hard-coral domain scope.
+                </p>
+              </div>
+
+              {segReady ? (
+                <button
+                  type="button"
+                  disabled={segmenting}
+                  onClick={() => void handleRunSegmentation()}
+                  className="inline-flex min-h-[36px] items-center gap-2 rounded-md border border-[var(--rg-primary-ink,#066D70)] bg-[var(--rg-panel,#FFFFFF)] px-3.5 py-1.5 text-xs font-medium text-[var(--rg-primary-ink,#066D70)] hover:bg-[var(--rg-bg,#F4F7FA)] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  {segmenting ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      Running SegFormer semantic mask...
+                    </>
+                  ) : (
+                    <>
+                      <Layers className="h-4 w-4" aria-hidden="true" />
+                      Run experimental segmentation (SegFormer)
+                    </>
+                  )}
+                </button>
+              ) : (
+                <span className="inline-flex min-h-[32px] items-center gap-1.5 rounded-full bg-[var(--rg-surface-muted,#EDF2F6)] px-3 py-1 text-xs font-medium text-[var(--rg-secondary,#526879)]">
+                  Segmentation {segStatus === 'loading' ? 'loading' : 'unavailable'} ({segStatus})
+                </span>
+              )}
             </div>
 
-            {segReady ? (
-              <button
-                type="button"
-                disabled={segmenting}
-                onClick={() => void handleRunSegmentation()}
-                className="inline-flex items-center gap-2 rounded-md border border-[#087F83] bg-white px-3.5 py-2 text-xs font-medium text-[#087F83] hover:bg-teal-50 disabled:cursor-not-allowed disabled:opacity-60"
+            {segmenting && (
+              <div
+                role="status"
+                className="flex items-center gap-2.5 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-3 text-xs text-[var(--rg-primary-ink,#066D70)]"
               >
-                {segmenting ? (
-                  <>
-                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                    Running SegFormer semantic mask...
-                  </>
-                ) : (
-                  <>
-                    <Layers className="h-4 w-4" aria-hidden="true" />
-                    Run experimental segmentation (SegFormer)
-                  </>
+                <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
+                <span>
+                  Running SegFormer semantic mask... (CPU inference capped at{' '}
+                  {health?.segmentation?.maxDim ?? 1024}px longest side)
+                </span>
+              </div>
+            )}
+
+            {segmentationError && (
+              <ErrorAlert
+                title="Experimental segmentation failed"
+                error={segmentationError}
+                onRetry={() => void handleRunSegmentation()}
+                retryLabel="Retry segmentation"
+              />
+            )}
+
+            {detectionEnabled && (
+              <DetectionOverlayPanel
+                uploadId={upload.uploadId}
+                previewUrl={upload.previewUrl}
+                enabled={detectionEnabled}
+                embedded
+                preprocessId={preprocessResult?.preprocessId ?? null}
+                result={detectionResult}
+                selectedBoxId={selectedDetectionBoxId}
+                sam2Enabled={sam2Enabled}
+                sam2Busy={sam2BusyFromBox}
+                onResultChange={(next) => {
+                  setDetectionResult(next);
+                  setSelectedDetectionBoxId(null);
+                }}
+                onSelectBoxAsRoi={handleSelectDetectionBox}
+                onPromptSam2WithBox={(boxRoi, box) => {
+                  void handlePromptSam2WithDetectionBox(boxRoi, box);
+                }}
+              />
+            )}
+
+            {segmentation && (
+              <div className="space-y-3 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="inline-flex rounded-md bg-[var(--rg-panel,#FFFFFF)] p-0.5">
+                      <button
+                        type="button"
+                        onClick={() => setShowOverlay(false)}
+                        aria-pressed={!showOverlay}
+                        className={`inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-medium ${
+                          !showOverlay
+                            ? 'bg-[var(--rg-sidebar,#102D43)] text-white'
+                            : 'text-[var(--rg-secondary,#526879)] hover:text-[var(--rg-text,#172D3B)]'
+                        }`}
+                      >
+                        <Eye className="h-3.5 w-3.5" aria-hidden="true" />
+                        Original preview
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setShowOverlay(true)}
+                        aria-pressed={showOverlay}
+                        className={`inline-flex min-h-[36px] items-center gap-1 rounded px-2.5 py-1 text-xs font-medium ${
+                          showOverlay
+                            ? 'bg-[var(--rg-primary-ink,#066D70)] text-white'
+                            : 'text-[var(--rg-secondary,#526879)] hover:text-[var(--rg-text,#172D3B)]'
+                        }`}
+                      >
+                        <Layers className="h-3.5 w-3.5" aria-hidden="true" />
+                        SegFormer mask overlay
+                      </button>
+                    </div>
+                    <span className="font-mono text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
+                      {segmentation.allowlistVersion} · {segmentation.elapsedMs.toFixed(0)} ms
+                    </span>
+                  </div>
+
+                  <div className="rounded-md bg-[var(--rg-panel,#FFFFFF)] px-3 py-1.5 text-xs">
+                    <span className="text-[var(--rg-secondary,#526879)]">
+                      Visible image pixel fraction (not reef-wide coverage):{' '}
+                    </span>
+                    <strong className="font-mono text-[var(--rg-primary-ink,#066D70)] tabular-nums">
+                      {(segmentation.visibleHardCoralFraction * 100).toFixed(2)}%
+                    </strong>
+                    <span className="ml-1 font-mono text-xs text-[var(--rg-secondary,#526879)] tabular-nums">
+                      ({segmentation.hardCoralPixelCount.toLocaleString()} px)
+                    </span>
+                  </div>
+                </div>
+
+                {segmentation.warnings.length > 0 && (
+                  <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
+                    {segmentation.warnings.join(' ')}
+                  </p>
                 )}
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-1.5 rounded-full border border-slate-300 bg-[#F4F7FA] px-3 py-1 text-xs font-medium text-[#526879]">
-                Segmentation {segStatus === 'loading' ? 'loading' : 'unavailable'} ({segStatus})
-              </span>
+
+                {/* Detected reviewed hard-coral classes legend */}
+                {hardCoralClasses.length > 0 ? (
+                  <div>
+                    <div className="text-xs font-semibold text-[var(--rg-text,#172D3B)]">
+                      Detected Reviewed Hard-Coral Classes (Coralscapes)
+                    </div>
+                    <div className="mt-1.5 flex flex-wrap gap-1.5">
+                      {hardCoralClasses.map((cls) => (
+                        <span
+                          key={cls.classId}
+                          className="inline-flex items-center gap-1.5 rounded bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1 text-xs text-[var(--rg-text,#172D3B)] tabular-nums"
+                        >
+                          <span
+                            className="h-2 w-2 rounded-full bg-[var(--rg-primary,#087F83)]"
+                            aria-hidden="true"
+                          />
+                          <span>
+                            #{cls.classId} {cls.label}
+                          </span>
+                          <span className="font-mono text-[var(--rg-secondary,#526879)]">
+                            {(cls.fraction * 100).toFixed(1)}%
+                          </span>
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                ) : (
+                  <p className="max-w-[72ch] text-xs font-medium text-[var(--rg-attention,#A65B13)]">
+                    No reviewed hard-coral pixels met detection in the semantic mask; adjust crop
+                    manually if a hard-coral patch is present.
+                  </p>
+                )}
+
+                {/* Clickable ROI candidates */}
+                <div>
+                  <div className="text-xs font-semibold text-[var(--rg-text,#172D3B)]">
+                    Suggested Hard-Coral ROI Candidates
+                  </div>
+                  {segmentation.roiCandidates.length === 0 ? (
+                    <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
+                      No connected hard-coral regions reached the minimum 64×64 px crop size. Use the
+                      manual crop handles or numeric ROI inputs below.
+                    </p>
+                  ) : (
+                    <>
+                      {qualifiedCandidates.length === 0 && (
+                        <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-attention,#A65B13)]">
+                          No candidate reached the 70% hard-coral occupancy threshold; verify the box
+                          carefully or select a manual ROI.
+                        </p>
+                      )}
+                      <div className="mt-2 flex flex-wrap gap-2">
+                        {segmentation.roiCandidates.map((cand) => {
+                          const pxW = cand.pixelBox.x1 - cand.pixelBox.x0;
+                          const pxH = cand.pixelBox.y1 - cand.pixelBox.y0;
+                          const isSelected =
+                            selectedCandidateId === cand.id &&
+                            roiMethod === 'segmentation_assisted';
+                          return (
+                            <button
+                              key={cand.id}
+                              type="button"
+                              onClick={() => handleSelectCandidate(cand)}
+                              aria-pressed={isSelected}
+                              className={`min-h-[40px] rounded-lg border px-3 py-1.5 text-left text-xs transition-colors tabular-nums ${
+                                isSelected
+                                  ? 'border-[var(--rg-primary-ink,#066D70)] bg-[var(--rg-primary-ink,#066D70)] text-white'
+                                  : 'border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-text,#172D3B)] hover:border-[var(--rg-primary,#087F83)]'
+                              }`}
+                            >
+                              <div className="font-semibold">
+                                {cand.id} · {pxW}×{pxH} px
+                              </div>
+                              <div
+                                className={`text-xs ${
+                                  isSelected
+                                    ? 'text-teal-50'
+                                    : 'text-[var(--rg-secondary,#526879)]'
+                                }`}
+                              >
+                                Occupancy {(cand.occupancy * 100).toFixed(1)}% ·{' '}
+                                {cand.meetsOccupancyThreshold ? '≥70% target' : '<70% occupancy'}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </div>
             )}
           </div>
 
-          {segmenting && (
-            <div
-              role="status"
-              className="flex items-center gap-2.5 rounded-lg border border-teal-200 bg-teal-50/70 p-3 text-xs text-[#087F83]"
-            >
-              <Loader2 className="h-4 w-4 shrink-0 animate-spin" aria-hidden="true" />
-              <span>
-                Running SegFormer semantic mask... (CPU inference capped at{' '}
-                {health?.segmentation?.maxDim ?? 1024}px longest side)
-              </span>
-            </div>
-          )}
-
-          {segmentationError && (
-            <ErrorAlert
-              title="Experimental segmentation failed"
-              error={segmentationError}
-              onRetry={() => void handleRunSegmentation()}
-              retryLabel="Retry segmentation"
-            />
-          )}
-
-          {detectionEnabled && (
-            <DetectionOverlayPanel
-              uploadId={upload.uploadId}
-              previewUrl={upload.previewUrl}
-              enabled={detectionEnabled}
-              preprocessId={preprocessResult?.preprocessId ?? null}
-              result={detectionResult}
-              selectedBoxId={selectedDetectionBoxId}
-              sam2Enabled={sam2Enabled}
-              sam2Busy={sam2BusyFromBox}
-              onResultChange={(next) => {
-                setDetectionResult(next);
-                setSelectedDetectionBoxId(null);
-              }}
-              onSelectBoxAsRoi={handleSelectDetectionBox}
-              onPromptSam2WithBox={(boxRoi, box) => {
-                void handlePromptSam2WithDetectionBox(boxRoi, box);
-              }}
-            />
-          )}
-
-          {segmentation && (
-            <div className="space-y-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-4">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="inline-flex rounded-md border border-[#DCE5EB] bg-white p-0.5">
-                    <button
-                      type="button"
-                      onClick={() => setShowOverlay(false)}
-                      aria-pressed={!showOverlay}
-                      className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-medium ${
-                        !showOverlay
-                          ? 'bg-[#102D43] text-white'
-                          : 'text-[#526879] hover:text-[#172D3B]'
-                      }`}
-                    >
-                      <Eye className="h-3.5 w-3.5" aria-hidden="true" />
-                      Original preview
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setShowOverlay(true)}
-                      aria-pressed={showOverlay}
-                      className={`inline-flex items-center gap-1 rounded px-2.5 py-1 text-xs font-medium ${
-                        showOverlay
-                          ? 'bg-[#087F83] text-white'
-                          : 'text-[#526879] hover:text-[#172D3B]'
-                      }`}
-                    >
-                      <Layers className="h-3.5 w-3.5" aria-hidden="true" />
-                      SegFormer mask overlay
-                    </button>
-                  </div>
-                  <span className="font-mono text-[11px] text-[#526879] tabular-nums">
-                    {segmentation.allowlistVersion} · {segmentation.elapsedMs.toFixed(0)} ms
-                  </span>
-                </div>
-
-                <div className="rounded border border-[#DCE5EB] bg-white px-3 py-1.5 text-xs">
-                  <span className="text-[#526879]">
-                    Visible image pixel fraction (not reef-wide coverage):{' '}
-                  </span>
-                  <strong className="font-mono text-[#087F83] tabular-nums">
-                    {(segmentation.visibleHardCoralFraction * 100).toFixed(2)}%
-                  </strong>
-                  <span className="ml-1 font-mono text-[11px] text-[#526879] tabular-nums">
-                    ({segmentation.hardCoralPixelCount.toLocaleString()} px)
-                  </span>
-                </div>
-              </div>
-
-              {segmentation.warnings.length > 0 && (
-                <p className="text-[11px] text-[#526879]">{segmentation.warnings.join(' ')}</p>
-              )}
-
-              {/* Detected reviewed hard-coral classes legend */}
-              {hardCoralClasses.length > 0 ? (
-                <div>
-                  <div className="text-xs font-semibold text-[#172D3B]">
-                    Detected Reviewed Hard-Coral Classes (Coralscapes)
-                  </div>
-                  <div className="mt-1.5 flex flex-wrap gap-1.5">
-                    {hardCoralClasses.map((cls) => (
-                      <span
-                        key={cls.classId}
-                        className="inline-flex items-center gap-1.5 rounded border border-teal-200 bg-white px-2 py-0.5 text-[11px] text-[#172D3B] tabular-nums"
-                      >
-                        <span
-                          className="h-2 w-2 rounded-full bg-[#087F83]"
-                          aria-hidden="true"
-                        />
-                        <span>
-                          #{cls.classId} {cls.label}
-                        </span>
-                        <span className="font-mono text-[#526879]">
-                          {(cls.fraction * 100).toFixed(1)}%
-                        </span>
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              ) : (
-                <p className="text-xs font-medium text-[#A65B13]">
-                  No reviewed hard-coral pixels met detection in the semantic mask; adjust crop
-                  manually if a hard-coral patch is present.
-                </p>
-              )}
-
-              {/* Clickable ROI candidates */}
-              <div>
-                <div className="text-xs font-semibold text-[#172D3B]">
-                  Suggested Hard-Coral ROI Candidates
-                </div>
-                {segmentation.roiCandidates.length === 0 ? (
-                  <p className="mt-1 text-xs text-[#526879]">
-                    No connected hard-coral regions reached the minimum 64×64 px crop size. Use the
-                    manual crop handles or numeric ROI inputs below.
-                  </p>
-                ) : (
-                  <>
-                    {qualifiedCandidates.length === 0 && (
-                      <p className="mt-1 text-xs text-[#A65B13]">
-                        No candidate reached the 70% hard-coral occupancy threshold; verify the box
-                        carefully or select a manual ROI.
-                      </p>
-                    )}
-                    <div className="mt-2 flex flex-wrap gap-2">
-                      {segmentation.roiCandidates.map((cand) => {
-                        const pxW = cand.pixelBox.x1 - cand.pixelBox.x0;
-                        const pxH = cand.pixelBox.y1 - cand.pixelBox.y0;
-                        const isSelected =
-                          selectedCandidateId === cand.id &&
-                          roiMethod === 'segmentation_assisted';
-                        return (
-                          <button
-                            key={cand.id}
-                            type="button"
-                            onClick={() => handleSelectCandidate(cand)}
-                            aria-pressed={isSelected}
-                            className={`rounded-lg border px-3 py-1.5 text-left text-xs transition-colors tabular-nums ${
-                              isSelected
-                                ? 'border-[#087F83] bg-[#087F83] text-white'
-                                : 'border-[#DCE5EB] bg-white text-[#172D3B] hover:border-[#087F83]'
-                            }`}
-                          >
-                            <div className="font-semibold">
-                              {cand.id} · {pxW}×{pxH} px
-                            </div>
-                            <div
-                              className={`text-[11px] ${
-                                isSelected ? 'text-teal-50' : 'text-[#526879]'
-                              }`}
-                            >
-                              Occupancy {(cand.occupancy * 100).toFixed(1)}% ·{' '}
-                              {cand.meetsOccupancyThreshold ? '≥70% target' : '<70% occupancy'}
-                            </div>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </>
-                )}
-              </div>
-            </div>
-          )}
-
-          <RoiCropEditor
-            previewUrl={upload.previewUrl}
-            imageWidth={upload.width}
-            imageHeight={upload.height}
-            roi={roi}
-            onChange={handleManualRoiChange}
-            overlayUrl={
-              showOverlay
-                ? segmentation?.overlayUrl
-                : sam2Result?.overlayUrl ?? null
-            }
-            overlayAlt={
-              showOverlay
-                ? 'Experimental SegFormer hard-coral semantic mask overlay'
-                : 'Experimental SAM2 promptable foreground overlay'
-            }
-            showOverlay={showOverlay || Boolean(sam2Result?.overlayUrl)}
-          />
-
-          {sam2Enabled && (
-            <Sam2PromptPanel
-              uploadId={upload.uploadId}
-              previewUrl={upload.previewUrl}
-              enabled={sam2Enabled}
-              currentRoi={roi}
-              preprocessId={preprocessResult?.preprocessId ?? null}
-              selectedDetectionBoxId={selectedDetectionBoxId}
-              boxPromptSignal={sam2BoxPromptSignal}
-              externalBusy={sam2BusyFromBox}
-              externalError={sam2BoxError}
-              result={sam2Result}
-              onResultChange={setSam2Result}
-              onApplyRoi={(nextRoi) => {
-                setRoi(clampRoiBox(nextRoi));
-                setRoiMethod('segmentation_assisted');
-                setSelectedCandidateId(null);
-              }}
-            />
-          )}
-
-          <div className="rounded-lg border border-amber-200 bg-[#FDF6EC] p-4">
-            <h3 className="text-sm font-semibold text-[#A65B13]">
-              Required Domain Limitation Check (Hard Coral Only)
+          {/* 2B: ROI Editor & SAM2.1 Refinement */}
+          <div className="space-y-4 border-t border-[var(--rg-border,#DCE5EB)] pt-5">
+            <h3 className="text-sm font-semibold text-[var(--rg-text,#172D3B)]">
+              2B. Interactive ROI Editor &amp; Optional SAM2.1 Refinement
             </h3>
-            <p className="mt-1 text-xs leading-relaxed text-[#172D3B]">
-              The M1 ViT classifier only distinguishes <strong>Healthy hard coral (CORAL)</strong>{' '}
-              vs <strong>Bleached hard coral (CORAL_BL)</strong> within a hard-coral patch. Do not
-              submit sand, algae, sea grass, soft coral, fish, or non-coral objects.
-            </p>
-            <label className="mt-3 flex items-start gap-2.5 text-sm font-medium text-[#172D3B]">
-              <input
-                type="checkbox"
-                checked={hardCoralConfirmed}
-                onChange={(e) => setHardCoralConfirmed(e.target.checked)}
-                className="mt-1 h-4 w-4 accent-[#087F83]"
+
+            <RoiCropEditor
+              previewUrl={upload.previewUrl}
+              imageWidth={upload.width}
+              imageHeight={upload.height}
+              roi={roi}
+              onChange={handleManualRoiChange}
+              overlayUrl={
+                showOverlay
+                  ? segmentation?.overlayUrl
+                  : sam2Result?.overlayUrl ?? null
+              }
+              overlayAlt={
+                showOverlay
+                  ? 'Experimental SegFormer hard-coral semantic mask overlay'
+                  : 'Experimental SAM2 promptable foreground overlay'
+              }
+              showOverlay={showOverlay || Boolean(sam2Result?.overlayUrl)}
+            />
+
+            {sam2Enabled && (
+              <Sam2PromptPanel
+                uploadId={upload.uploadId}
+                previewUrl={upload.previewUrl}
+                enabled={sam2Enabled}
+                embedded
+                currentRoi={roi}
+                preprocessId={preprocessResult?.preprocessId ?? null}
+                selectedDetectionBoxId={selectedDetectionBoxId}
+                boxPromptSignal={sam2BoxPromptSignal}
+                externalBusy={sam2BusyFromBox}
+                externalError={sam2BoxError}
+                result={sam2Result}
+                onResultChange={setSam2Result}
+                onApplyRoi={(nextRoi) => {
+                  setRoi(clampRoiBox(nextRoi));
+                  setRoiMethod('segmentation_assisted');
+                  setSelectedCandidateId(null);
+                }}
               />
-              <span>
-                Hard coral patch confirmed — the selected ROI depicts a hard-coral colony patch
-                suitable for binary healthy/bleached screening.
-              </span>
-            </label>
+            )}
           </div>
 
-          {(taxonomyEnabled || vitXaiEnabled) && (
-            <div className="space-y-4 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-4">
-              <h3 className="text-xs font-semibold uppercase tracking-wide text-[#526879]">
-                Optional v0.3 Analysis Extensions (Confirmed ROI Only)
+          {/* 2C: Hard-Coral Confirmation & Optional v0.3 Extensions */}
+          <div className="space-y-4 border-t border-[var(--rg-border,#DCE5EB)] pt-5">
+            <div className="rounded-lg bg-[var(--rg-attention-bg,#FDF6EC)] p-4">
+              <h3 className="text-sm font-semibold text-[var(--rg-attention,#A65B13)]">
+                Required Domain Limitation Check (Hard Coral Only)
               </h3>
-              <div className="space-y-2 text-xs text-[#172D3B]">
-                {vitXaiEnabled && (
-                  <label className="flex items-start gap-2">
-                    <input
-                      type="checkbox"
-                      checked={enableXai}
-                      onChange={(e) => setEnableXai(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#087F83]"
-                    />
-                    <span>
-                      <strong>Generate ViT Visual Explainability (XAI):</strong> computes a 14×14
-                      Gradient-Weighted Attention Rollout heatmap for the M1 prediction (distinct
-                      from semantic segmentation).
-                    </span>
-                  </label>
-                )}
+              <p className="mt-1 max-w-[72ch] text-xs leading-relaxed text-[var(--rg-text,#172D3B)]">
+                The M1 ViT classifier only distinguishes <strong>Healthy hard coral (CORAL)</strong>{' '}
+                vs <strong>Bleached hard coral (CORAL_BL)</strong> within a hard-coral patch. Do not
+                submit sand, algae, sea grass, soft coral, fish, or non-coral objects.
+              </p>
+              <label className="mt-3 flex items-start gap-2.5 text-sm font-medium text-[var(--rg-text,#172D3B)]">
+                <input
+                  type="checkbox"
+                  checked={hardCoralConfirmed}
+                  onChange={(e) => setHardCoralConfirmed(e.target.checked)}
+                  className="mt-1 h-4 w-4 accent-[var(--rg-primary,#087F83)]"
+                />
+                <span className="max-w-[72ch]">
+                  Hard coral patch confirmed — the selected ROI depicts a hard-coral colony patch
+                  suitable for binary healthy/bleached screening.
+                </span>
+              </label>
+            </div>
+
+            {(taxonomyEnabled || vitXaiEnabled) && (
+              <div className="space-y-4 border-t border-[var(--rg-border,#DCE5EB)] pt-4">
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-[var(--rg-secondary,#526879)]">
+                  Optional v0.3 Analysis Extensions (Confirmed ROI Only)
+                </h3>
+                <div className="space-y-2.5 text-xs text-[var(--rg-text,#172D3B)]">
+                  {vitXaiEnabled && (
+                    <label className="flex items-start gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={enableXai}
+                        onChange={(e) => setEnableXai(e.target.checked)}
+                        className="mt-0.5 h-4 w-4 accent-[var(--rg-primary,#087F83)]"
+                      />
+                      <span className="max-w-[72ch]">
+                        <strong>Generate ViT Visual Explainability (XAI):</strong> computes a 14×14
+                        Gradient-Weighted Attention Rollout heatmap for the M1 prediction (distinct
+                        from semantic segmentation).
+                      </span>
+                    </label>
+                  )}
+                  {taxonomyEnabled && (
+                    <label className="flex items-start gap-2.5">
+                      <input
+                        type="checkbox"
+                        checked={enableTaxonomy}
+                        onChange={(e) => setEnableTaxonomy(e.target.checked)}
+                        className="mt-0.5 h-4 w-4 accent-[var(--rg-primary,#087F83)]"
+                      />
+                      <span className="max-w-[72ch]">
+                        <strong>Include 4-Class Coral Morphology (EfficientNetV2-S):</strong>{' '}
+                        classifies growth form (branching, massive/meandering, tabular Acropora,
+                        other) on the confirmed crop without overriding M1 health.
+                      </span>
+                    </label>
+                  )}
+                </div>
+
                 {taxonomyEnabled && (
-                  <label className="flex items-start gap-2">
-                    <input
-                      type="checkbox"
-                      checked={enableTaxonomy}
-                      onChange={(e) => setEnableTaxonomy(e.target.checked)}
-                      className="mt-0.5 h-4 w-4 accent-[#087F83]"
-                    />
-                    <span>
-                      <strong>Include 4-Class Coral Morphology (EfficientNetV2-S):</strong>{' '}
-                      classifies growth form (branching, massive/meandering, tabular Acropora,
-                      other) on the confirmed crop without overriding M1 health.
-                    </span>
-                  </label>
+                  <TaxonomyResultPanel
+                    uploadId={upload.uploadId}
+                    enabled={taxonomyEnabled}
+                    embedded
+                    roi={roi}
+                    hardCoralConfirmed={hardCoralConfirmed}
+                    preprocessId={preprocessResult?.preprocessId ?? null}
+                    result={taxonomyPreview}
+                    onResultChange={setTaxonomyPreview}
+                  />
                 )}
               </div>
+            )}
+          </div>
 
-              {taxonomyEnabled && (
-                <TaxonomyResultPanel
-                  uploadId={upload.uploadId}
-                  enabled={taxonomyEnabled}
-                  roi={roi}
-                  hardCoralConfirmed={hardCoralConfirmed}
-                  preprocessId={preprocessResult?.preprocessId ?? null}
-                  result={taxonomyPreview}
-                  onResultChange={setTaxonomyPreview}
-                />
-              )}
-            </div>
-          )}
-
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rg-border,#DCE5EB)] pt-4">
             <button
               type="button"
               onClick={() => setStep(1)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE5EB] bg-white px-4 py-2 text-sm font-medium text-[#172D3B] hover:bg-[#F4F7FA]"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-4 py-2 text-sm font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)]"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back
@@ -1266,7 +1298,7 @@ export function NewSurveyPage() {
               type="button"
               disabled={!canContinueStep2}
               onClick={() => setStep(3)}
-              className="inline-flex items-center gap-2 rounded-md bg-[#087F83] px-4 py-2 text-sm font-medium text-white hover:bg-[#05686D] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--rg-primary-ink,#066D70)] px-4 py-2 text-sm font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Review &amp; run analysis
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -1277,48 +1309,48 @@ export function NewSurveyPage() {
 
       {/* STEP 3: Review & Execute */}
       {step === 3 && upload && submissionPayload && pixelBox && (
-        <section className="space-y-5 rounded-xl border border-[#DCE5EB] bg-white p-5">
+        <section className="space-y-5 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-5">
           <div>
-            <h2 className="text-base font-semibold text-[#172D3B]">
+            <h2 className="text-base font-semibold text-[var(--rg-text,#172D3B)]">
               Step 3: Review Parameters &amp; Run Survey Analysis
             </h2>
-            <p className="mt-1 text-xs text-[#526879]">
+            <p className="mt-1 max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
               Submitting creates an immutable database record with pinned NOAA climate snapshot and
               an idempotency key to prevent duplicate model runs.
             </p>
           </div>
 
-          <dl className="grid gap-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
+          <dl className="grid gap-3 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-4 text-xs sm:grid-cols-2 lg:grid-cols-3">
             <div>
-              <dt className="text-[#526879]">Upload Dimensions</dt>
-              <dd className="mt-0.5 font-mono text-[#172D3B] tabular-nums">
+              <dt className="text-[var(--rg-secondary,#526879)]">Upload Dimensions</dt>
+              <dd className="mt-0.5 font-mono text-[var(--rg-text,#172D3B)] tabular-nums">
                 {upload.width} × {upload.height} px
               </dd>
             </div>
             <div>
-              <dt className="text-[#526879]">Crop Pixel Box</dt>
-              <dd className="mt-0.5 font-mono text-[#172D3B] tabular-nums">
+              <dt className="text-[var(--rg-secondary,#526879)]">Crop Pixel Box</dt>
+              <dd className="mt-0.5 font-mono text-[var(--rg-text,#172D3B)] tabular-nums">
                 ({pixelBox.x0}, {pixelBox.y0}) → ({pixelBox.x1}, {pixelBox.y1}) ({pixelBox.cropWidth}
                 ×{pixelBox.cropHeight})
               </dd>
             </div>
             <div>
-              <dt className="text-[#526879]">Hard Coral Confirmed</dt>
-              <dd className="mt-0.5 font-semibold text-[#16734B]">
+              <dt className="text-[var(--rg-secondary,#526879)]">Hard Coral Confirmed</dt>
+              <dd className="mt-0.5 font-semibold text-[var(--rg-healthy,#16734B)]">
                 Yes ({roiMethod})
               </dd>
             </div>
             <div>
-              <dt className="text-[#526879]">Photo Provenance</dt>
-              <dd className="mt-0.5 text-[#172D3B]">
+              <dt className="text-[var(--rg-secondary,#526879)]">Photo Provenance</dt>
+              <dd className="mt-0.5 text-[var(--rg-text,#172D3B)]">
                 {imageOrigin.provenance === 'known'
                   ? `Known (${imageOrigin.label || 'labelled'})`
                   : 'Unknown (unpaired)'}
               </dd>
             </div>
             <div>
-              <dt className="text-[#526879]">Environmental Region</dt>
-              <dd className="mt-0.5 text-[#172D3B]">
+              <dt className="text-[var(--rg-secondary,#526879)]">Environmental Region</dt>
+              <dd className="mt-0.5 text-[var(--rg-text,#172D3B)]">
                 {environmentRegionId
                   ? regions.find((r) => r.id === environmentRegionId)?.name ?? environmentRegionId
                   : 'None'}
@@ -1326,8 +1358,8 @@ export function NewSurveyPage() {
               </dd>
             </div>
             <div>
-              <dt className="text-[#526879]">Vision Model Status</dt>
-              <dd className="mt-0.5 font-mono text-[#172D3B]">
+              <dt className="text-[var(--rg-secondary,#526879)]">Vision Model Status</dt>
+              <dd className="mt-0.5 font-mono text-[var(--rg-text,#172D3B)]">
                 {health
                   ? `${health.model.modelId} (${health.model.status})`
                   : healthLoading
@@ -1343,12 +1375,12 @@ export function NewSurveyPage() {
           {submitting && submitStage && (
             <div
               role="status"
-              className="flex items-center gap-3 rounded-lg border border-teal-200 bg-teal-50/70 p-4 text-sm text-[#087F83]"
+              className="flex items-center gap-3 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-4 text-sm text-[var(--rg-primary-ink,#066D70)]"
             >
               <Loader2 className="h-5 w-5 shrink-0 animate-spin" aria-hidden="true" />
               <div>
                 <p className="font-semibold">Executing survey pipeline</p>
-                <p className="text-xs text-[#172D3B]">{submitStage}</p>
+                <p className="max-w-[72ch] text-xs text-[var(--rg-text,#172D3B)]">{submitStage}</p>
               </div>
             </div>
           )}
@@ -1362,12 +1394,12 @@ export function NewSurveyPage() {
             />
           )}
 
-          <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--rg-border,#DCE5EB)] pt-4">
             <button
               type="button"
               disabled={submitting}
               onClick={() => setStep(2)}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#DCE5EB] bg-white px-4 py-2 text-sm font-medium text-[#172D3B] hover:bg-[#F4F7FA] disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-md border border-[var(--rg-border-strong,#B8C7D3)] bg-[var(--rg-panel,#FFFFFF)] px-4 py-2 text-sm font-medium text-[var(--rg-text,#172D3B)] hover:bg-[var(--rg-bg,#F4F7FA)] disabled:opacity-50"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
               Back to ROI
@@ -1376,7 +1408,7 @@ export function NewSurveyPage() {
               type="button"
               disabled={!canSubmit}
               onClick={() => void handleRunAnalysis()}
-              className="inline-flex items-center gap-2 rounded-md bg-[#087F83] px-5 py-2.5 text-sm font-medium text-white hover:bg-[#05686D] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-md bg-[var(--rg-primary-ink,#066D70)] px-5 py-2.5 text-sm font-medium text-white hover:bg-[var(--rg-primary-hover,#05585B)] disabled:cursor-not-allowed disabled:opacity-50"
             >
               {submitting ? (
                 <>

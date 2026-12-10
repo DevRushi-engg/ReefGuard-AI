@@ -196,9 +196,9 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
     return (
       <section
         aria-label="Operational NOAA CRW v3.1 bleaching risk"
-        className="rounded-xl border border-[#DCE5EB] bg-white p-5 shadow-sm"
+        className="rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-5"
       >
-        <p className="text-xs text-[#526879]">
+        <p className="text-xs text-[var(--rg-secondary,#526879)]">
           Loading Operational NOAA CRW v3.1 XGBoost + TreeExplainer SHAP module…
         </p>
       </section>
@@ -209,7 +209,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
     return (
       <section
         aria-label="Operational NOAA CRW v3.1 bleaching risk"
-        className="rounded-xl border border-[#DCE5EB] bg-white p-5 shadow-sm"
+        className="rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-5"
       >
         <ErrorAlert
           title="Operational NOAA CRW Bleaching Risk Unavailable"
@@ -239,32 +239,32 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
 
   const riskBadgeClass =
     assessResult?.riskCategory === 'high'
-      ? 'border-red-200 bg-[#FDF2F2] text-[#AD3737]'
+      ? 'bg-[var(--rg-alert-bg,#FDF2F2)] text-[var(--rg-alert,#AD3737)]'
       : assessResult?.riskCategory === 'moderate'
-        ? 'border-amber-300 bg-[#FDF6EC] text-[#A65B13]'
-        : 'border-teal-200 bg-teal-50 text-[#087F83]';
+        ? 'bg-[var(--rg-attention-bg,#FDF6EC)] text-[var(--rg-attention,#A65B13)]'
+        : 'bg-[var(--rg-surface-muted,#EDF2F6)] text-[var(--rg-primary-ink,#066D70)]';
 
   return (
     <section
       aria-label="Operational NOAA CRW v3.1 XGBoost + TreeExplainer SHAP"
-      className="space-y-5 rounded-xl border border-[#087F83]/35 bg-white p-5 shadow-sm"
+      className="space-y-5 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-5"
     >
       {/* Header */}
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="flex items-start gap-2.5">
-          <Activity className="mt-0.5 h-5 w-5 shrink-0 text-[#087F83]" aria-hidden="true" />
+          <Activity className="mt-0.5 h-5 w-5 shrink-0 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
           <div>
-            <h2 className="text-base font-semibold text-[#172D3B]">
+            <h2 className="text-balance text-base font-semibold text-[var(--rg-text,#172D3B)]">
               Operational NOAA CRW v3.1 Bleaching Risk (XGBoost + TreeExplainer SHAP)
             </h2>
-            <p className="text-xs text-[#526879]">
+            <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
               Model <code className="font-mono">{modelInfo.modelId}</code> · 19 shared-contract
               features from 0.05° (5 km) gridded NOAA CRW v3.1 ERDDAP series (never Virtual
               Station .txt aggregates)
             </p>
           </div>
         </div>
-        <span className="inline-flex items-center gap-1 rounded-full border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-[11px] font-semibold text-[#087F83]">
+        <span className="inline-flex items-center gap-1 rounded-full bg-[var(--rg-surface-muted,#EDF2F6)] px-2.5 py-0.5 text-xs font-semibold text-[var(--rg-primary-ink,#066D70)]">
           <CheckCircle2 className="h-3.5 w-3.5" aria-hidden="true" />
           Live Operational · Grid-Cell ERDDAP
         </span>
@@ -273,17 +273,17 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
       {/* Live Assessment Form + SHAP Result */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Left: Controls */}
-        <div className="space-y-3 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA]/70 p-4">
+        <div className="space-y-3 rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#172D3B]">
-              <MapPin className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
+            <h3 className="flex items-center gap-1.5 text-balance text-xs font-semibold uppercase tracking-wide text-[var(--rg-text,#172D3B)]">
+              <MapPin className="h-3.5 w-3.5 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
               Query Coordinates &amp; Assessment Date
             </h3>
             <button
               type="button"
               disabled={assessing}
               onClick={handleRunAssessment}
-              className="inline-flex items-center gap-1.5 rounded-md bg-[#087F83] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[#06696D] disabled:opacity-60"
+              className="inline-flex min-h-[36px] items-center gap-1.5 rounded-md bg-[var(--rg-primary-ink,#066D70)] px-3.5 py-1.5 text-xs font-semibold text-white hover:bg-[var(--rg-primary-hover,#05585B)] disabled:opacity-60"
             >
               <Play className="h-3.5 w-3.5" aria-hidden="true" />
               {assessing ? 'Fetching ERDDAP & Explaining…' : 'Run Operational Assessment'}
@@ -291,7 +291,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
           </div>
 
           <div className="space-y-1.5">
-            <span className="block text-[11px] font-semibold uppercase tracking-wide text-[#526879]">
+            <span className="block text-xs font-semibold uppercase tracking-wide text-[var(--rg-secondary,#526879)]">
               Indian Monitoring Region Presets
             </span>
             <div className="flex flex-wrap gap-1.5">
@@ -300,10 +300,10 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                   key={preset.id}
                   type="button"
                   onClick={() => handleSelectPreset(preset.id)}
-                  className={`rounded-md border px-2.5 py-1 text-xs font-medium transition ${
+                  className={`min-h-[32px] rounded-md border px-2.5 py-1 text-xs font-medium transition ${
                     activePresetId === preset.id
-                      ? 'border-[#087F83] bg-[#087F83] text-white'
-                      : 'border-[#DCE5EB] bg-white text-[#172D3B] hover:border-[#087F83]/60'
+                      ? 'border-[var(--rg-primary-ink,#066D70)] bg-[var(--rg-primary-ink,#066D70)] text-white'
+                      : 'border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-text,#172D3B)] hover:border-[var(--rg-primary-ink,#066D70)]'
                   }`}
                 >
                   {preset.label}
@@ -313,7 +313,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
           </div>
 
           <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            <label className="block text-xs font-medium text-[#526879]">
+            <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
               <span>Latitude (°N/°S)</span>
               <input
                 type="text"
@@ -324,11 +324,11 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                   setActivePresetId('');
                   setLatInput(e.target.value);
                 }}
-                className="mt-1 w-full rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 font-mono text-xs text-[#172D3B]"
+                className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 font-mono text-xs text-[var(--rg-text,#172D3B)]"
               />
             </label>
 
-            <label className="block text-xs font-medium text-[#526879]">
+            <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
               <span>Longitude (°E/°W)</span>
               <input
                 type="text"
@@ -339,29 +339,29 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                   setActivePresetId('');
                   setLonInput(e.target.value);
                 }}
-                className="mt-1 w-full rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 font-mono text-xs text-[#172D3B]"
+                className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 font-mono text-xs text-[var(--rg-text,#172D3B)]"
               />
             </label>
 
-            <label className="block text-xs font-medium text-[#526879]">
+            <label className="block text-xs font-medium text-[var(--rg-secondary,#526879)]">
               <span>Assessment Date (UTC)</span>
               <input
                 type="date"
                 aria-label="Assessment Date (UTC)"
                 value={dateInput}
                 onChange={(e) => setDateInput(e.target.value)}
-                className="mt-1 w-full rounded-md border border-[#DCE5EB] bg-white px-2.5 py-1.5 font-mono text-xs text-[#172D3B]"
+                className="mt-1 min-h-[36px] w-full rounded-md border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] px-2.5 py-1.5 font-mono text-xs text-[var(--rg-text,#172D3B)]"
               />
             </label>
           </div>
 
-          <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#526879]">
-            <label className="inline-flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--rg-secondary,#526879)]">
+            <label className="inline-flex min-h-[24px] items-center gap-1.5">
               <input
                 type="checkbox"
                 checked={useCache}
                 onChange={(e) => setUseCache(e.target.checked)}
-                className="rounded border-[#DCE5EB]"
+                className="rounded border-[var(--rg-border,#DCE5EB)]"
               />
               <span>Use validated local ERDDAP grid cache</span>
             </label>
@@ -379,14 +379,14 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
         </div>
 
         {/* Right: SHAP & Provenance Output */}
-        <div className="space-y-3 rounded-lg border border-[#DCE5EB] bg-white p-4">
+        <div className="space-y-3 rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-[#172D3B]">
+            <h3 className="text-balance text-xs font-semibold uppercase tracking-wide text-[var(--rg-text,#172D3B)]">
               Assessment Output &amp; TreeExplainer SHAP
             </h3>
             {assessResult && (
               <span
-                className={`rounded-full border px-2.5 py-0.5 text-[11px] font-semibold uppercase ${riskBadgeClass}`}
+                className={`rounded-full px-2.5 py-0.5 text-xs font-semibold uppercase ${riskBadgeClass}`}
               >
                 {assessResult.riskCategory} risk · Label {assessResult.predictedLabel} (≥{' '}
                 {assessResult.decisionThreshold.toFixed(1)})
@@ -395,7 +395,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
           </div>
 
           {!assessResult ? (
-            <p className="text-xs leading-relaxed text-[#526879]">
+            <p className="max-w-[72ch] text-xs leading-relaxed text-[var(--rg-secondary,#526879)]">
               Select a monitoring region preset or enter reef coordinates and an assessment date,
               then click <strong>Run Operational Assessment</strong> to query live/cached NOAA CRW
               v3.1 5 km grid cells, verify ocean pixel coverage and 84-day history, and compute
@@ -404,57 +404,57 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
           ) : (
             <div className="space-y-3">
               {/* Summary Strip */}
-              <div className="grid grid-cols-2 gap-2 rounded-md bg-[#F4F7FA] p-2.5 text-xs sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 rounded-md bg-[var(--rg-panel,#FFFFFF)] p-2.5 text-xs sm:grid-cols-4">
                 <div>
-                  <div className="text-[11px] text-[#526879]">Predicted Prob</div>
-                  <div className="font-mono text-sm font-semibold text-[#172D3B] tabular-nums">
+                  <div className="text-xs text-[var(--rg-secondary,#526879)]">Predicted Prob</div>
+                  <div className="font-mono text-sm font-semibold text-[var(--rg-text,#172D3B)] tabular-nums">
                     {(assessResult.predictedProbability * 100).toFixed(1)}%
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-[#526879]">Raw Margin</div>
-                  <div className="font-mono font-semibold text-[#172D3B] tabular-nums">
+                  <div className="text-xs text-[var(--rg-secondary,#526879)]">Raw Margin</div>
+                  <div className="font-mono font-semibold text-[var(--rg-text,#172D3B)] tabular-nums">
                     {assessResult.rawMargin.toFixed(3)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-[#526879]">Base + Sum(SHAP)</div>
-                  <div className="font-mono font-semibold text-[#172D3B] tabular-nums">
+                  <div className="text-xs text-[var(--rg-secondary,#526879)]">Base + Sum(SHAP)</div>
+                  <div className="font-mono font-semibold text-[var(--rg-text,#172D3B)] tabular-nums">
                     {(assessResult.shapBaseValue + assessResult.shapSum).toFixed(3)}
                   </div>
                 </div>
                 <div>
-                  <div className="text-[11px] text-[#526879]">Additivity Err</div>
-                  <div className="font-mono font-semibold text-[#087F83] tabular-nums">
+                  <div className="text-xs text-[var(--rg-secondary,#526879)]">Additivity Err</div>
+                  <div className="font-mono font-semibold text-[var(--rg-primary-ink,#066D70)] tabular-nums">
                     {assessResult.additivityError.toExponential(2)}
                   </div>
                 </div>
               </div>
 
               {/* Key Thermal Snapshot */}
-              <div className="grid grid-cols-2 gap-2 rounded-md border border-[#DCE5EB] p-2.5 text-[11px] sm:grid-cols-4">
+              <div className="grid grid-cols-2 gap-2 rounded-md bg-[var(--rg-panel,#FFFFFF)] p-2.5 text-xs sm:grid-cols-4">
                 <div>
-                  <span className="text-[#526879]">SST (t)</span>
-                  <div className="font-mono font-semibold text-[#172D3B]">
+                  <span className="text-[var(--rg-secondary,#526879)]">SST (t)</span>
+                  <div className="font-mono font-semibold text-[var(--rg-text,#172D3B)]">
                     {assessResult.computedFeatures.sst_c?.toFixed(2)} °C
                   </div>
                 </div>
                 <div>
-                  <span className="text-[#526879]">SSTA (t)</span>
-                  <div className="font-mono font-semibold text-[#172D3B]">
+                  <span className="text-[var(--rg-secondary,#526879)]">SSTA (t)</span>
+                  <div className="font-mono font-semibold text-[var(--rg-text,#172D3B)]">
                     {assessResult.computedFeatures.ssta_c >= 0 ? '+' : ''}
                     {assessResult.computedFeatures.ssta_c?.toFixed(2)} °C
                   </div>
                 </div>
                 <div>
-                  <span className="text-[#526879]">HotSpot (t)</span>
-                  <div className="font-mono font-semibold text-[#172D3B]">
+                  <span className="text-[var(--rg-secondary,#526879)]">HotSpot (t)</span>
+                  <div className="font-mono font-semibold text-[var(--rg-text,#172D3B)]">
                     {assessResult.computedFeatures.hotspot_c?.toFixed(2)} °C
                   </div>
                 </div>
                 <div>
-                  <span className="text-[#526879]">DHW (t) / 84d Max</span>
-                  <div className="font-mono font-semibold text-[#172D3B]">
+                  <span className="text-[var(--rg-secondary,#526879)]">DHW (t) / 84d Max</span>
+                  <div className="font-mono font-semibold text-[var(--rg-text,#172D3B)]">
                     {assessResult.computedFeatures.dhw_c_weeks?.toFixed(2)} /{' '}
                     {assessResult.computedFeatures.dhw_max_84d?.toFixed(2)} °C-w
                   </div>
@@ -469,24 +469,24 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                   return (
                     <div key={c.feature} className="space-y-0.5 text-xs">
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate font-medium text-[#172D3B]" title={c.description}>
+                        <span className="truncate font-medium text-[var(--rg-text,#172D3B)]" title={c.description}>
                           {c.feature}{' '}
-                          <span className="font-mono text-[11px] text-[#526879]">
+                          <span className="font-mono text-xs text-[var(--rg-secondary,#526879)]">
                             = {c.value === null ? 'NaN' : c.value.toFixed(3)} {c.unit}
                           </span>
                         </span>
                         <span
-                          className={`font-mono text-[11px] font-semibold tabular-nums ${
-                            isPos ? 'text-[#B91C1C]' : 'text-[#087F83]'
+                          className={`font-mono text-xs font-semibold tabular-nums ${
+                            isPos ? 'text-[#B91C1C]' : 'text-[var(--rg-primary-ink,#066D70)]'
                           }`}
                         >
                           {c.shapValue >= 0 ? '+' : ''}
                           {c.shapValue.toFixed(3)}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded bg-[#EDF2F7]">
+                      <div className="h-1.5 w-full overflow-hidden rounded bg-[var(--rg-surface-muted,#EDF2F6)]">
                         <div
-                          className={`h-full rounded ${isPos ? 'bg-[#DC2626]' : 'bg-[#087F83]'}`}
+                          className={`h-full rounded ${isPos ? 'bg-[#DC2626]' : 'bg-[var(--rg-primary,#087F83)]'}`}
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -496,26 +496,26 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
               </div>
 
               {/* Input Provenance */}
-              <div className="rounded-md border border-[#DCE5EB] bg-[#F4F7FA]/60 p-2.5 text-[11px] text-[#526879]">
-                <div className="mb-1 flex items-center gap-1 font-semibold text-[#172D3B]">
-                  <Database className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
+              <div className="rounded-md bg-[var(--rg-panel,#FFFFFF)] p-2.5 text-xs text-[var(--rg-secondary,#526879)]">
+                <div className="mb-1 flex items-center gap-1 font-semibold text-[var(--rg-text,#172D3B)]">
+                  <Database className="h-3.5 w-3.5 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
                   ERDDAP Grid Input Provenance
                 </div>
                 <dl className="grid grid-cols-1 gap-1 sm:grid-cols-2">
                   <div>
-                    <dt className="inline font-medium text-[#172D3B]">Server:</dt>{' '}
+                    <dt className="inline font-medium text-[var(--rg-text,#172D3B)]">Server:</dt>{' '}
                     <dd className="inline">
                       <code className="break-all">{assessResult.inputProvenance.erddapServer}</code>
                     </dd>
                   </div>
                   <div>
-                    <dt className="inline font-medium text-[#172D3B]">Datasets:</dt>{' '}
+                    <dt className="inline font-medium text-[var(--rg-text,#172D3B)]">Datasets:</dt>{' '}
                     <dd className="inline">
                       <code>{assessResult.inputProvenance.erddapDatasetIds.join(', ')}</code>
                     </dd>
                   </div>
                   <div>
-                    <dt className="inline font-medium text-[#172D3B]">Snapped 0.05° Grid:</dt>{' '}
+                    <dt className="inline font-medium text-[var(--rg-text,#172D3B)]">Snapped 0.05° Grid:</dt>{' '}
                     <dd className="inline font-mono">
                       ({assessResult.inputProvenance.matchedGridLat.toFixed(3)},{' '}
                       {assessResult.inputProvenance.matchedGridLon.toFixed(3)}) ·{' '}
@@ -523,7 +523,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                     </dd>
                   </div>
                   <div>
-                    <dt className="inline font-medium text-[#172D3B]">History &amp; Cache:</dt>{' '}
+                    <dt className="inline font-medium text-[var(--rg-text,#172D3B)]">History &amp; Cache:</dt>{' '}
                     <dd className="inline font-mono">
                       {assessResult.inputProvenance.historyDaysUsed}/90d (84d:{' '}
                       {assessResult.inputProvenance.validDays84d}/84) ·{' '}
@@ -531,19 +531,19 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                     </dd>
                   </div>
                   <div>
-                    <dt className="inline font-medium text-[#172D3B]">Assessment Date:</dt>{' '}
+                    <dt className="inline font-medium text-[var(--rg-text,#172D3B)]">Assessment Date:</dt>{' '}
                     <dd className="inline font-mono">
                       {assessResult.inputProvenance.assessmentDate}
                     </dd>
                   </div>
                   <div>
-                    <dt className="inline font-medium text-[#172D3B]">Fetched At (UTC):</dt>{' '}
+                    <dt className="inline font-medium text-[var(--rg-text,#172D3B)]">Fetched At (UTC):</dt>{' '}
                     <dd className="inline font-mono">
                       {assessResult.inputProvenance.fetchedAt}
                     </dd>
                   </div>
                   <div className="sm:col-span-2">
-                    <dt className="inline font-medium text-[#172D3B]">Model Version / SHA-256:</dt>{' '}
+                    <dt className="inline font-medium text-[var(--rg-text,#172D3B)]">Model Version / SHA-256:</dt>{' '}
                     <dd className="inline font-mono" title={assessResult.modelSha256}>
                       {`${assessResult.modelId} (${assessResult.modelSha256.slice(0, 12)}…)`}
                     </dd>
@@ -552,7 +552,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
               </div>
 
               {assessResult.warnings.length > 0 && (
-                <ul className="list-disc space-y-1 pl-4 text-[11px] text-[#526879]">
+                <ul className="list-disc space-y-1 pl-4 text-xs text-[var(--rg-secondary,#526879)]">
                   {assessResult.warnings.map((w, idx) => (
                     <li key={idx}>{w}</li>
                   ))}
@@ -566,8 +566,8 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
       {/* Benchmark Evaluation Table (Global + Indian Subset) */}
       <div className="space-y-2.5">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-[#526879]">
-            <BarChart3 className="h-3.5 w-3.5 text-[#087F83]" aria-hidden="true" />
+          <h3 className="flex items-center gap-1.5 text-balance text-xs font-semibold uppercase tracking-wide text-[var(--rg-secondary,#526879)]">
+            <BarChart3 className="h-3.5 w-3.5 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
             NOAA CRW v3.1 Benchmark Comparison (Global &amp; Indian-Region Subset)
           </h3>
           <div className="flex flex-wrap items-center gap-1.5">
@@ -594,10 +594,10 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                 key={tabId}
                 type="button"
                 onClick={() => setBenchmarkTab(tabId)}
-                className={`rounded px-2.5 py-1 text-xs font-medium ${
+                className={`min-h-[32px] rounded px-2.5 py-1 text-xs font-medium ${
                   benchmarkTab === tabId
-                    ? 'bg-[#102D43] text-white'
-                    : 'border border-[#DCE5EB] bg-white text-[#526879]'
+                    ? 'bg-[var(--rg-sidebar,#102D43)] text-white'
+                    : 'border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] text-[var(--rg-secondary,#526879)] hover:text-[var(--rg-text,#172D3B)]'
                 }`}
               >
                 {label}
@@ -606,10 +606,10 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
           </div>
         </div>
 
-        <div className="overflow-x-auto rounded-lg border border-[#DCE5EB]">
-          <table className="min-w-full divide-y divide-[#DCE5EB]">
-            <thead className="bg-[#F4F7FA]">
-              <tr className="text-[11px] font-semibold uppercase text-[#526879]">
+        <div className="overflow-x-auto border-t border-[var(--rg-border,#DCE5EB)] pt-2">
+          <table className="min-w-full divide-y divide-[var(--rg-border,#DCE5EB)]">
+            <thead className="bg-[var(--rg-bg,#F4F7FA)]">
+              <tr className="text-xs font-semibold uppercase text-[var(--rg-secondary,#526879)]">
                 <th className="px-2.5 py-2 text-left">Model</th>
                 <th className="px-2 py-2 text-right">Acc</th>
                 <th className="px-2 py-2 text-right">Macro F1</th>
@@ -619,7 +619,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
                 <th className="px-2 py-2 text-right">Brier</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DCE5EB] bg-white">
+            <tbody className="divide-y divide-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)]">
               {benchmarkTab === 'holdout' && (
                 <>
                   {holdoutMetrics.majority_dummy && (
@@ -722,9 +722,9 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
         </div>
 
         {modelInfo.indianRegionEvaluation.caveat && (
-          <div className="flex items-start gap-2 rounded-lg border border-amber-200 bg-[#FDF6EC] p-2.5 text-xs text-[#78350F]">
-            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[#A65B13]" aria-hidden="true" />
-            <span>
+          <div className="flex items-start gap-2 rounded-lg bg-[var(--rg-attention-bg,#FDF6EC)] p-3 text-xs text-[#78350F]">
+            <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-[var(--rg-attention,#A65B13)]" aria-hidden="true" />
+            <span className="max-w-[72ch]">
               <strong>Indian-Region Small-Sample Caveat:</strong>{' '}
               {modelInfo.indianRegionEvaluation.caveat}
             </span>
@@ -733,36 +733,36 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
       </div>
 
       {/* Honest LSTM Future Bleaching Investigation Disclosure */}
-      <div className="space-y-2 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA]/70 p-3.5">
+      <div className="space-y-2.5 rounded-lg bg-[var(--rg-bg,#F4F7FA)] p-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <h3 className="flex items-center gap-1.5 text-xs font-semibold text-[#172D3B]">
-            <ShieldAlert className="h-4 w-4 shrink-0 text-[#A65B13]" aria-hidden="true" />
+          <h3 className="flex items-center gap-1.5 text-balance text-xs font-semibold text-[var(--rg-text,#172D3B)]">
+            <ShieldAlert className="h-4 w-4 shrink-0 text-[var(--rg-attention,#A65B13)]" aria-hidden="true" />
             Future Bleaching Forecast Investigation (LSTM Gate)
           </h3>
           {lstmDecision && (
-            <span className="rounded-full border border-amber-300 bg-[#FDF6EC] px-2.5 py-0.5 font-mono text-[11px] font-semibold text-[#A65B13]">
+            <span className="rounded-full bg-[var(--rg-attention-bg,#FDF6EC)] px-2.5 py-0.5 font-mono text-xs font-semibold text-[var(--rg-attention,#A65B13)]">
               {lstmDecision}
             </span>
           )}
         </div>
 
         {densityAudit && (
-          <p className="text-xs text-[#526879]">
+          <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
             Longitudinal survey audit across{' '}
-            <strong className="text-[#172D3B]">
+            <strong className="text-[var(--rg-text,#172D3B)]">
               {densityAudit.global_unique_sites !== undefined
                 ? densityAudit.global_unique_sites.toLocaleString()
                 : '—'}
             </strong>{' '}
             unique BCO-DMO sites:{' '}
-            <strong className="text-[#172D3B]">
+            <strong className="text-[var(--rg-text,#172D3B)]">
               {densityAudit.single_visit_sites_pct !== undefined
                 ? densityAudit.single_visit_sites_pct.toFixed(2)
                 : '—'}
               %
             </strong>{' '}
             have only a single recorded survey and repeat sites have a median inter-visit gap of{' '}
-            <strong className="text-[#172D3B]">
+            <strong className="text-[var(--rg-text,#172D3B)]">
               {densityAudit.repeat_gap_days_median !== undefined
                 ? densityAudit.repeat_gap_days_median.toFixed(0)
                 : '—'}{' '}
@@ -781,20 +781,20 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
               return (
                 <div
                   key={k}
-                  className="rounded border border-[#DCE5EB] bg-white px-2.5 py-2 text-[11px]"
+                  className="rounded-lg bg-[var(--rg-panel,#FFFFFF)] px-3 py-2 text-xs"
                 >
-                  <div className="font-semibold text-[#172D3B]">
+                  <div className="font-semibold text-[var(--rg-text,#172D3B)]">
                     +{exp.horizon_days}d Lead (n={exp.n_test})
                   </div>
-                  <div className="mt-0.5 font-mono text-[#526879]">
+                  <div className="mt-0.5 font-mono text-[var(--rg-secondary,#526879)]">
                     XGBoost ROC-AUC:{' '}
-                    <strong className="text-[#087F83]">
+                    <strong className="text-[var(--rg-primary-ink,#066D70)]">
                       {exp.xgboost_at_t_minus_h?.roc_auc?.toFixed(3) ?? '—'}
                     </strong>
                   </div>
-                  <div className="font-mono text-[#526879]">
+                  <div className="font-mono text-[var(--rg-secondary,#526879)]">
                     LSTM 60d ROC-AUC:{' '}
-                    <strong className="text-[#172D3B]">
+                    <strong className="text-[var(--rg-text,#172D3B)]">
                       {exp.lstm_60d_sequence_at_t_minus_h?.roc_auc?.toFixed(3) ?? '—'}
                     </strong>
                   </div>
@@ -805,7 +805,7 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
         )}
 
         {lstmReasons.length > 0 && (
-          <ul className="list-disc space-y-0.5 pl-4 text-[11px] text-[#526879]">
+          <ul className="max-w-[72ch] list-disc space-y-0.5 pl-4 text-xs text-[var(--rg-secondary,#526879)]">
             {lstmReasons.map((r, i) => (
               <li key={i}>{r}</li>
             ))}
@@ -814,18 +814,18 @@ export function NoaaBleachingRiskPanel({ enabled }: NoaaBleachingRiskPanelProps)
       </div>
 
       {/* Limitations & Disclaimer */}
-      <div className="space-y-1.5 border-t border-[#DCE5EB] pt-3 text-[11px] text-[#526879]">
+      <div className="space-y-1.5 border-t border-[var(--rg-border,#DCE5EB)] pt-3 text-xs text-[var(--rg-secondary,#526879)]">
         {modelInfo.limitations.length > 0 && (
           <div className="flex items-start gap-1.5">
-            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#087F83]" aria-hidden="true" />
-            <ul className="list-disc space-y-0.5 pl-3">
+            <Info className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
+            <ul className="max-w-[72ch] list-disc space-y-0.5 pl-3">
               {modelInfo.limitations.map((lim, idx) => (
                 <li key={idx}>{lim}</li>
               ))}
             </ul>
           </div>
         )}
-        <p>{modelInfo.disclaimer}</p>
+        <p className="max-w-[72ch]">{modelInfo.disclaimer}</p>
       </div>
     </section>
   );

@@ -9,6 +9,7 @@ import type { RoiBox } from '../types/api';
 interface TaxonomyResultPanelProps {
   uploadId?: string;
   enabled: boolean;
+  embedded?: boolean;
   roi?: RoiBox;
   hardCoralConfirmed?: boolean;
   preprocessId?: string | null;
@@ -20,6 +21,7 @@ interface TaxonomyResultPanelProps {
 export function TaxonomyResultPanel({
   uploadId,
   enabled,
+  embedded = false,
   roi,
   hardCoralConfirmed = false,
   preprocessId = null,
@@ -67,12 +69,16 @@ export function TaxonomyResultPanel({
   return (
     <section
       aria-label="Coral morphology and taxonomy classification"
-      className="rounded-xl border border-[#DCE5EB] bg-white p-4 shadow-sm"
+      className={
+        embedded
+          ? 'space-y-3 rounded-lg bg-[var(--rg-surface-muted,#EDF2F6)] p-4 print:break-inside-avoid'
+          : 'space-y-3 rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)] p-4 print:break-inside-avoid'
+      }
     >
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <Layers className="h-4 w-4 text-[#087F83]" aria-hidden="true" />
-          <h3 className="text-sm font-semibold text-[#172D3B]">
+          <Layers className="h-4 w-4 text-[var(--rg-primary,#087F83)]" aria-hidden="true" />
+          <h3 className="text-sm font-semibold text-[var(--rg-text,#172D3B)]">
             Coral Growth-Form / Morphology (Experimental)
           </h3>
         </div>
@@ -82,7 +88,7 @@ export function TaxonomyResultPanel({
             type="button"
             disabled={busy || !hardCoralConfirmed}
             onClick={handleRunTaxonomy}
-            className="rounded-md bg-[#102D43] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-50"
+            className="min-h-[36px] rounded-md bg-[var(--rg-sidebar,#102D43)] px-3 py-1.5 text-xs font-medium text-white hover:bg-[#173E5C] disabled:opacity-50"
           >
             {busy ? 'Classifying…' : 'Classify Confirmed ROI Morphology'}
           </button>
@@ -90,33 +96,37 @@ export function TaxonomyResultPanel({
       </div>
 
       {!readOnly && !hardCoralConfirmed && (
-        <p className="mt-2 text-xs text-[#526879]">
+        <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
           Requires confirmed hard-coral ROI before morphology classification can run.
         </p>
       )}
 
       {errorMsg && (
-        <p role="alert" className="mt-2 text-xs font-medium text-[#AD3737]">
+        <p role="alert" className="text-xs font-medium text-[var(--rg-alert,#AD3737)]">
           {errorMsg}
         </p>
       )}
 
       {result && (
-        <div className="mt-3 space-y-2.5">
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#DCE5EB] bg-[#F4F7FA] p-3">
+        <div className="space-y-2.5">
+          <div
+            className={`flex flex-wrap items-center justify-between gap-2 rounded-lg p-3 ${
+              embedded ? 'bg-[var(--rg-panel,#FFFFFF)]' : 'bg-[var(--rg-surface-muted,#EDF2F6)]'
+            }`}
+          >
             <div>
-              <p className="text-xs uppercase tracking-wide text-[#526879]">
+              <p className="text-xs uppercase tracking-wide text-[var(--rg-secondary,#526879)]">
                 {result.level} prediction
               </p>
-              <p className="text-base font-semibold text-[#172D3B]">
+              <p className="text-base font-semibold text-[var(--rg-text,#172D3B)]">
                 {result.displayLabel}
               </p>
             </div>
             <div className="text-right tabular-nums">
-              <p className="font-mono text-sm font-semibold text-[#172D3B]">
+              <p className="font-mono text-sm font-semibold text-[var(--rg-text,#172D3B)]">
                 {(result.confidence * 100).toFixed(1)}%
               </p>
-              <p className="text-[11px] text-[#526879]">
+              <p className="text-xs text-[var(--rg-secondary,#526879)]">
                 threshold {(result.threshold * 100).toFixed(0)}% ·{' '}
                 {result.elapsedMs.toFixed(0)} ms
               </p>
@@ -124,9 +134,9 @@ export function TaxonomyResultPanel({
           </div>
 
           {result.reviewRequired && (
-            <div className="flex items-start gap-2 rounded-lg border border-amber-300 bg-amber-50 p-2.5 text-xs text-amber-900">
+            <div className="flex items-start gap-2 rounded-lg bg-[var(--rg-attention-bg,#FDF6EC)] p-2.5 text-xs text-[var(--rg-attention,#A65B13)]">
               <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
-              <span>
+              <span className="max-w-[72ch]">
                 Confidence below threshold — marked{' '}
                 <strong>Unresolved / low confidence</strong>. Manual expert review recommended.
               </span>
@@ -136,15 +146,15 @@ export function TaxonomyResultPanel({
           <div className="space-y-1.5">
             {sortedScores.map(([cls, score]) => (
               <div key={cls} className="space-y-0.5">
-                <div className="flex justify-between text-xs text-[#172D3B]">
+                <div className="flex justify-between text-xs text-[var(--rg-text,#172D3B)]">
                   <span className="font-mono">{cls}</span>
                   <span className="tabular-nums font-mono">
                     {(score * 100).toFixed(1)}%
                   </span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#DCE5EB]">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--rg-border,#DCE5EB)]">
                   <div
-                    className="h-full rounded-full bg-[#087F83]"
+                    className="h-full rounded-full bg-[var(--rg-primary,#087F83)]"
                     style={{ width: `${Math.min(100, Math.max(0, score * 100))}%` }}
                   />
                 </div>
@@ -152,7 +162,7 @@ export function TaxonomyResultPanel({
             ))}
           </div>
 
-          <p className="text-[11px] text-[#526879]">
+          <p className="max-w-[72ch] text-xs text-[var(--rg-secondary,#526879)]">
             Independent experimental {result.level} classifier ({result.modelId}); never overrides M1 coral bleaching health status and makes no species-level claims.
           </p>
         </div>

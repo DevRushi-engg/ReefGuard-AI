@@ -38,12 +38,12 @@ export function SurveyDetailPage() {
         <div>
           <Link
             to="/history"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-[#087F83] hover:underline"
+            className="inline-flex min-h-[24px] items-center gap-1.5 text-xs font-medium text-[var(--rg-primary-ink,#066D70)] hover:text-[var(--rg-primary-hover,#05585B)] hover:underline print:hidden"
           >
             <ArrowLeft className="h-3.5 w-3.5" aria-hidden="true" />
             Back to survey records
           </Link>
-          <h1 className="mt-1 text-2xl font-semibold text-[#172D3B]">
+          <h1 className="mt-1 text-2xl font-semibold text-[var(--rg-text,#172D3B)]">
             Immutable Survey Detail
           </h1>
         </div>
@@ -59,8 +59,8 @@ export function SurveyDetailPage() {
 
       {loading && (
         <div className="space-y-4">
-          <div className="h-28 animate-pulse rounded-xl border border-[#DCE5EB] bg-white" />
-          <div className="h-80 animate-pulse rounded-xl border border-[#DCE5EB] bg-white" />
+          <div className="h-28 animate-pulse rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)]" />
+          <div className="h-80 animate-pulse rounded-xl border border-[var(--rg-border,#DCE5EB)] bg-[var(--rg-panel,#FFFFFF)]" />
         </div>
       )}
 
