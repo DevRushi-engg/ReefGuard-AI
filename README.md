@@ -55,6 +55,8 @@ ReefGuard AI is a modular monolith combining underwater coral image analysis, ex
 
 ## 5. Prerequisites & Quick Start
 
+For a GitHub-based installation on a client Windows computer, follow the [Client Windows Setup Guide](CLIENT-WINDOWS-SETUP.md). It includes the separate v0.4.0 model release download and a YOLO readiness check; a source clone by itself does not contain model weights.
+
 Verified on Linux (`x86_64`), Python `3.11.4`, Node `v22.14.0` (`npm 10.9.2`), Docker `25.0.2` (PostgreSQL 16).
 
 ```bash
