@@ -27,6 +27,93 @@ def _safe(text: object) -> str:
     return escape(str(text if text is not None else "—"))
 
 
+def _plain_language_summary(survey: SurveyRecord) -> list[tuple[str, str]]:
+    """Explain saved outputs first; keep technical values in the detail sections below."""
+    h = survey.health
+    if h is None or h.status != "complete" or not h.raw_label:
+        photo = "The image model did not produce a usable result for this survey."
+    else:
+        score = (h.scores or {}).get(h.raw_label)
+        score_text = f" (model score: {score:.1%}; this is not a probability)" if score is not None else ""
+        photo = f"For the crop you confirmed as hard coral, the model leaned toward {h.display_label}{score_text}."
+        if h.review_required:
+            photo += " The score is below the system's low-score cutoff, so treat this result as uncertain and ask an experienced reviewer to check the image."
+        else:
+            photo += " The score is above the system's low-score cutoff. This does not mean an expert checked the image; the result is still experimental, not a diagnosis."
+
+    climate = survey.climate
+    if climate is None:
+        regional = "No NOAA region was selected, so this report has no regional environmental reading."
+    elif climate.status == "unavailable" or climate.latest is None:
+        regional = f"NOAA data for {climate.station_name} was unavailable when this survey was analyzed."
+    else:
+        parts = []
+        if climate.latest_alert_label:
+            parts.append(
+                f"On {climate.observation_date or 'the recorded observation date'}, NOAA reported "
+                f"{climate.latest_alert_label} for {climate.station_name}"
+            )
+        if climate.latest.dhw_c_weeks is not None:
+            parts.append(
+                f"The station's accumulated heat-stress reading was "
+                f"{climate.latest.dhw_c_weeks:g} °C-weeks"
+            )
+        if climate.latest.anomaly_c is not None:
+            comparison = "above" if climate.latest.anomaly_c > 0 else "below" if climate.latest.anomaly_c < 0 else "at"
+            parts.append(
+                f"The temperature reading was {abs(climate.latest.anomaly_c):g} °C {comparison} "
+                "the product's baseline"
+            )
+        regional = " ".join(f"{part}." for part in parts) if parts else (
+            f"NOAA data is available for {climate.station_name}, but the latest alert and "
+            "temperature measures are missing."
+        )
+        regional += " These are satellite indicators for a regional 5 km area, not a temperature reading from the photographed coral."
+
+    if survey.pairing_status == "paired":
+        relationship = "The recorded image location and date were confirmed as a match for this regional observation. This is observational context only; it does not show that heat conditions caused the image result."
+    elif survey.pairing_status == "climate_unavailable":
+        relationship = "The image and regional conditions cannot be compared because NOAA data was unavailable."
+    elif climate is None:
+        relationship = "There is no regional reading to compare with the image."
+    else:
+        reasons = []
+        if survey.image_origin.provenance != "known":
+            reasons.append("the image location is unknown")
+        elif survey.geographical_match == "unverified":
+            reasons.append("the image location could not be checked against the station")
+        elif survey.geographical_match == "mismatched":
+            reasons.append("the image location does not match the station area")
+        if survey.temporal_context in ("unverified_temporal_match", "unpaired"):
+            reasons.append("the image capture date is missing or unverified")
+        elif survey.temporal_context == "historical_context":
+            reasons.append("the selected NOAA observation is historical context, not a same-day match")
+        reason_text = "; ".join(reasons)
+        relationship = "The photo and NOAA reading are not a matched observation"
+        if reason_text:
+            relationship += f": {reason_text}."
+        else:
+            relationship += "."
+        relationship += " The NOAA data is included as regional context only."
+
+    next_step = (
+        "Keep the original photo and confirmed crop with this record. For a closer comparison "
+        "with local conditions, record the photo's capture date and location and review it "
+        "alongside a matching observation."
+    )
+    if h and (h.status != "complete" or h.review_required or h.raw_label == "CORAL_BL"):
+        next_step = "Have a qualified reviewer inspect the original photo and crop. A repeat photo survey can help check whether the appearance persists."
+    if climate and climate.latest and climate.latest.alert_code is not None and climate.latest.alert_code > 0:
+        next_step += " NOAA's regional alert also supports checking conditions again during follow-up monitoring."
+
+    return [
+        ("Photo result", photo),
+        ("Regional conditions", regional),
+        ("How to read them together", relationship),
+        ("Suggested follow-up", next_step),
+    ]
+
+
 def _build_rl_thumbnail(path: Path, max_w_pt: float, max_h_pt: float) -> RLImage | None:
     if not path.is_file():
         return None
@@ -46,6 +133,19 @@ def _build_rl_thumbnail(path: Path, max_w_pt: float, max_h_pt: float) -> RLImage
         return RLImage(buf, width=disp_w, height=disp_h)
     except Exception:
         return None
+
+
+def _draw_report_footer(canvas, doc) -> None:
+    canvas.saveState()
+    canvas.setFont("Helvetica", 7)
+    canvas.setFillColor(colors.HexColor("#526879"))
+    canvas.drawString(
+        doc.leftMargin,
+        8 * mm,
+        "Source: ReefGuard AI (AGPL-3.0; LICENSE/NOTICE); M1: NOAA PIFSC ESD; environmental data: NOAA CRW.",
+    )
+    canvas.drawRightString(A4[0] - doc.rightMargin, 8 * mm, f"Page {doc.page}")
+    canvas.restoreState()
 
 
 def generate_survey_pdf(
@@ -121,9 +221,37 @@ def generate_survey_pdf(
     )
     story.append(Spacer(1, 6))
 
+    story.append(Paragraph("What this report says", h2_style))
+    summary_rows = [
+        [Paragraph(f"<b>{_safe(label)}</b>", muted_style), Paragraph(_safe(text), body_style)]
+        for label, text in _plain_language_summary(survey)
+    ]
+    summary_tbl = Table(summary_rows, colWidths=[39 * mm, 137 * mm])
+    summary_tbl.setStyle(
+        TableStyle(
+            [
+                ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE5EB")),
+                ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F4F7FA")),
+                ("VALIGN", (0, 0), (-1, -1), "TOP"),
+                ("LEFTPADDING", (0, 0), (-1, -1), 6),
+                ("RIGHTPADDING", (0, 0), (-1, -1), 6),
+                ("TOPPADDING", (0, 0), (-1, -1), 5),
+                ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
+            ]
+        )
+    )
+    story.append(summary_tbl)
+    story.append(Spacer(1, 5))
+    story.append(
+        Paragraph(
+            "Model scores are not probabilities. This report is not an ecological diagnosis.",
+            warn_style,
+        )
+    )
+
     # 2. Survey Metadata Table
     origin = survey.image_origin
-    origin_desc = _safe(origin.provenance)
+    origin_desc = "User-provided" if origin.provenance == "known" else "Not provided"
     if origin.label:
         origin_desc += f" ({_safe(origin.label)})"
     if origin.captured_on:
@@ -134,18 +262,14 @@ def generate_survey_pdf(
     meta_rows = [
         [Paragraph("<b>Survey ID</b>", muted_style), Paragraph(_safe(survey.id), body_style)],
         [Paragraph("<b>Created (UTC)</b>", muted_style), Paragraph(_safe(survey.created_at.isoformat()), body_style)],
-        [Paragraph("<b>Survey Status</b>", muted_style), Paragraph(_safe(survey.status), body_style)],
+        [Paragraph("<b>Survey status</b>", muted_style), Paragraph(_safe({"complete": "Analysis complete", "partial": "Partly complete", "running": "In progress", "failed": "Analysis failed"}.get(survey.status, survey.status)), body_style)],
         [
-            Paragraph("<b>Pairing &amp; Geo/Temporal</b>", muted_style),
-            Paragraph(
-                f"pairing={_safe(survey.pairing_status)} (confirmed={_safe(survey.pairing_confirmed)}) · "
-                f"geo={_safe(survey.geographical_match)} · temporal={_safe(survey.temporal_context)}",
-                body_style,
-            ),
+            Paragraph("<b>Image and NOAA relationship</b>", muted_style),
+            Paragraph(_safe("Matched for observational context" if survey.pairing_status == "paired" else "Not matched; shown as separate context"), body_style),
         ],
-        [Paragraph("<b>Image Origin</b>", muted_style), Paragraph(origin_desc, body_style)],
-        [Paragraph("<b>Env Region</b>", muted_style), Paragraph(_safe(survey.environment_region_id or "None selected"), body_style)],
-        [Paragraph("<b>Env As-Of</b>", muted_style), Paragraph(_safe(survey.environment_as_of.isoformat() if survey.environment_as_of else "Latest cached"), body_style)],
+        [Paragraph("<b>Image location source</b>", muted_style), Paragraph(origin_desc, body_style)],
+        [Paragraph("<b>NOAA region</b>", muted_style), Paragraph(_safe(survey.environment_region_id or "None selected"), body_style)],
+        [Paragraph("<b>NOAA date selection</b>", muted_style), Paragraph(_safe(survey.environment_as_of.isoformat() if survey.environment_as_of else "Most recent cached observation"), body_style)],
     ]
     if survey.legacy_rule_warning:
         meta_rows.append(
@@ -166,9 +290,15 @@ def generate_survey_pdf(
         )
     )
     story.append(meta_tbl)
-
     # 3. Visual Artifacts & ROI
-    story.append(Paragraph("1. Confirmed Image & ROI Crop", h2_style))
+    photo_block: list[object] = [
+        Paragraph("Detailed record", h2_style),
+        Paragraph(
+            "The following sections preserve the image, model and NOAA values used for this report.",
+            muted_style,
+        ),
+        Paragraph("Photo and selected crop", h2_style),
+    ]
     roi = survey.health.roi if survey.health else None
     roi_text = (
         f"Normalized ROI: x={roi.x:.4f}, y={roi.y:.4f}, w={roi.w:.4f}, h={roi.h:.4f} "
@@ -176,15 +306,15 @@ def generate_survey_pdf(
         if roi
         else "ROI metadata unavailable"
     )
-    story.append(
+    photo_block.append(
         Paragraph(
-            f"Oriented Dimensions: {survey.image.width} × {survey.image.height} px · "
+            f"Image size: {survey.image.width} × {survey.image.height} pixels · "
             f"Original SHA-256: <font face='Courier'>{_safe(survey.image.original_sha256[:24])}…</font><br/>"
             f"{roi_text}",
             body_style,
         )
     )
-    story.append(Spacer(1, 4))
+    photo_block.append(Spacer(1, 4))
 
     preview_rl = _build_rl_thumbnail(preview_path, 76 * mm, 54 * mm) if preview_path else None
     crop_rl = _build_rl_thumbnail(crop_path, 54 * mm, 54 * mm) if crop_path else None
@@ -213,20 +343,21 @@ def generate_survey_pdf(
                 ]
             )
         )
-        story.append(img_tbl)
+        photo_block.append(img_tbl)
+    story.append(KeepTogether(photo_block))
 
     # 4. Visual Health Classification (M1)
-    story.append(Paragraph("2. Hard-Coral Health Classification (M1 ViT)", h2_style))
+    story.append(Paragraph("Image-model result", h2_style))
     if survey.health is not None:
         h = survey.health
         scores_str = ", ".join(
-            f"{_safe(k)}: {v:.4f}" for k, v in (h.scores or {}).items()
+            f"{_safe(k)}: {v:.1%}" for k, v in (h.scores or {}).items()
         ) or "—"
         latency_str = f"{h.elapsed_ms:.1f} ms" if h.elapsed_ms is not None else "—"
         health_rows = [
-            [Paragraph("<b>Predicted Class</b>", muted_style), Paragraph(f"{_safe(h.display_label)} ({_safe(h.raw_label)})", body_style)],
-            [Paragraph("<b>Softmax Scores</b>", muted_style), Paragraph(scores_str, body_style)],
-            [Paragraph("<b>Review Status</b>", muted_style), Paragraph(f"reviewRequired={_safe(h.review_required)} (threshold={h.threshold:.2f})", body_style)],
+            [Paragraph("<b>Model result</b>", muted_style), Paragraph(f"{_safe(h.display_label)} ({_safe(h.raw_label)})", body_style)],
+            [Paragraph("<b>Model scores (not probabilities)</b>", muted_style), Paragraph(scores_str, body_style)],
+            [Paragraph("<b>Review guidance</b>", muted_style), Paragraph((f"Review suggested: below the {h.threshold:.0%} model threshold." if h.review_required else f"No low-score review flag (threshold {h.threshold:.0%}); this is not expert verification."), body_style)],
             [Paragraph("<b>Model &amp; Revision</b>", muted_style), Paragraph(f"{_safe(h.model_id)} @ {_safe(h.revision)}", body_style)],
             [Paragraph("<b>Runtime / Latency</b>", muted_style), Paragraph(f"{_safe(h.runtime_version)} · device={_safe(h.device)} · {latency_str}", body_style)],
         ]
@@ -245,14 +376,21 @@ def generate_survey_pdf(
             )
         )
         story.append(KeepTogether([htbl]))
+        story.append(
+            Paragraph(
+                "In this model, CORAL is the non-bleached class and CORAL_BL is the bleached class. "
+                "The labels apply only to the selected crop.",
+                muted_style,
+            )
+        )
     else:
         story.append(Paragraph("Visual health result unavailable.", warn_style))
 
     story.append(Spacer(1, 3))
     story.append(
         Paragraph(
-            "Caveat: Softmax is not calibrated ecological certainty. Model supports user-confirmed "
-            "hard-coral patches only (no species, disease, or soft-coral claims).",
+            "The model was designed for a crop that a user confirms is hard coral. It cannot identify "
+            "species, diagnose disease, assess soft coral, or establish reef-wide health.",
             warn_style,
         )
     )
@@ -263,67 +401,42 @@ def generate_survey_pdf(
         frac = seg.get("visibleHardCoralFraction")
         if not isinstance(frac, (int, float)):
             frac = seg.get("visibleSelectedFraction")
-        frac_pct = f"{float(frac) * 100:.2f}%" if isinstance(frac, (int, float)) else "—"
-        story.append(Paragraph("Optional Segmentation Context", h2_style))
+        frac_pct = f"{float(frac) * 100:.1f}%" if isinstance(frac, (int, float)) else "—"
+        story.append(Paragraph("AI-selected image area (optional)", h2_style))
+        method = seg.get("allowlistVersion") or seg.get("method") or "—"
+        method_label = "SAM2 user-prompted mask" if method == "sam2_prompt" else str(method)
         seg_parts = [
-            f"Visible Hard-Coral / Selected Pixel Fraction: <b>{_safe(frac_pct)}</b> "
-            f"(visible image pixels only, not true reef cover)",
-            f"Allowlist/Method: {_safe(seg.get('allowlistVersion') or seg.get('method') or '—')}",
-            f"Model: {_safe(seg.get('modelId'))}@{_safe(str(seg.get('revision', ''))[:12])}",
+            f"The AI-selected area covers <b>{_safe(frac_pct)}</b> of the visible image. "
+            "This image mask is not a measurement of coral cover on the reef.",
+            f"Method: {_safe(method_label)}; "
+            f"model: {_safe(seg.get('modelId'))}@{_safe(str(seg.get('revision', ''))[:12])}",
         ]
-        if seg.get("segmentationId"):
-            seg_parts.append(f"ID: {_safe(seg.get('segmentationId'))}")
-        if seg.get("method") == "sam2_prompt":
-            if isinstance(seg.get("predictedIou"), (int, float)):
-                seg_parts.append(f"Predicted IoU: {float(seg['predictedIou']):.3f}")
-            prompt = seg.get("prompt") if isinstance(seg.get("prompt"), dict) else {}
-            pts = prompt.get("points") if isinstance(prompt.get("points"), list) else []
-            pbox = prompt.get("box") if isinstance(prompt.get("box"), dict) else None
-            box_str = (
-                f"x={float(pbox['x']):.4f}, y={float(pbox['y']):.4f}, "
-                f"w={float(pbox['w']):.4f}, h={float(pbox['h']):.4f}"
-                if pbox and all(isinstance(pbox.get(k), (int, float)) for k in ("x", "y", "w", "h"))
-                else "none"
-            )
-            seg_parts.append(f"Prompt: {len(pts)} pt(s), box={_safe(box_str)}")
         story.append(Paragraph(" · ".join(seg_parts), body_style))
 
         sam2_prompt = seg.get("sam2Prompt")
         if isinstance(sam2_prompt, dict):
             s2_frac = sam2_prompt.get("visibleSelectedFraction")
-            s2_frac_pct = f"{float(s2_frac) * 100:.2f}%" if isinstance(s2_frac, (int, float)) else "—"
-            s2_parts = [
-                f"<b>SAM2.1 Prompt Refinement:</b> Selected Fraction: <b>{_safe(s2_frac_pct)}</b>",
-                f"Model: {_safe(sam2_prompt.get('modelId'))}@{_safe(str(sam2_prompt.get('revision', ''))[:12])}",
-            ]
-            if sam2_prompt.get("segmentationId"):
-                s2_parts.append(f"ID: {_safe(sam2_prompt.get('segmentationId'))}")
-            if isinstance(sam2_prompt.get("predictedIou"), (int, float)):
-                s2_parts.append(f"Predicted IoU: {float(sam2_prompt['predictedIou']):.3f}")
-            s2_prompt_obj = sam2_prompt.get("prompt") if isinstance(sam2_prompt.get("prompt"), dict) else {}
-            s2_pts = s2_prompt_obj.get("points") if isinstance(s2_prompt_obj.get("points"), list) else []
-            s2_box = s2_prompt_obj.get("box") if isinstance(s2_prompt_obj.get("box"), dict) else None
-            s2_box_str = (
-                f"x={float(s2_box['x']):.4f}, y={float(s2_box['y']):.4f}, "
-                f"w={float(s2_box['w']):.4f}, h={float(s2_box['h']):.4f}"
-                if s2_box and all(isinstance(s2_box.get(k), (int, float)) for k in ("x", "y", "w", "h"))
-                else "none"
+            s2_frac_pct = f"{float(s2_frac) * 100:.1f}%" if isinstance(s2_frac, (int, float)) else "—"
+            story.append(
+                Paragraph(
+                    f"A second prompt-based mask selected {_safe(s2_frac_pct)} of the visible image. "
+                    f"It is another image selection, not a coral-cover measurement. "
+                    f"Model: {_safe(sam2_prompt.get('modelId'))}@{_safe(str(sam2_prompt.get('revision', ''))[:12])}.",
+                    body_style,
+                )
             )
-            s2_parts.append(f"Prompt: {len(s2_pts)} pt(s), box={_safe(s2_box_str)}")
-            story.append(Paragraph(" · ".join(s2_parts), body_style))
 
     # Optional v0.3 OpenCV Preprocessing Summary
     if survey.preprocessing:
         prep = survey.preprocessing
         cfg = prep.get("config") or {}
-        story.append(Paragraph("Optional OpenCV Visual Preprocessing (v0.3)", h2_style))
+        story.append(Paragraph("Image appearance adjustment (optional)", h2_style))
         story.append(
             Paragraph(
-                f"Preprocess ID: {_safe(prep.get('preprocessId'))} · "
-                f"WB={_safe(cfg.get('whiteBalance'))} · CLAHE={_safe(cfg.get('claheEnabled'))} · "
-                f"Contrast={_safe(cfg.get('contrastAlpha'))} · Denoise={_safe(cfg.get('denoiseMethod'))} · "
-                f"<b>appliedToClassifier={_safe(prep.get('appliedToClassifier', False))}</b> "
-                "(original EXIF-stripped RGB was classified by M1).",
+                f"Visual settings: white balance {_safe(cfg.get('whiteBalance'))}, "
+                f"local contrast adjustment {'on' if cfg.get('claheEnabled') else 'off'}, "
+                f"contrast {_safe(cfg.get('contrastAlpha'))}, noise reduction {_safe(cfg.get('denoiseMethod'))}. "
+                "This adjusted copy was for visual inspection only; the classifier analyzed the original image.",
                 body_style,
             )
         )
@@ -333,14 +446,13 @@ def generate_survey_pdf(
         tax = survey.taxonomy
         conf_val = tax.get("confidence")
         conf_str = f"{float(conf_val) * 100:.1f}%" if isinstance(conf_val, (int, float)) else "—"
-        story.append(Paragraph("Optional Coral Morphology Taxonomy (v0.3)", h2_style))
+        story.append(Paragraph("Coral growth-form estimate (optional)", h2_style))
         story.append(
             Paragraph(
-                f"Level: {_safe(tax.get('level'))} · Prediction: <b>{_safe(tax.get('displayLabel'))}</b> "
-                f"({_safe(tax.get('predictedClass'))}, confidence={_safe(conf_str)}, "
-                f"reviewRequired={_safe(tax.get('reviewRequired'))}) · "
-                f"Model: {_safe(tax.get('modelId'))}. "
-                "Independent morphology estimate only; does not claim species identity or override M1 health.",
+                f"The model's best shape match was <b>{_safe(tax.get('displayLabel'))}</b> "
+                f"(model score {_safe(conf_str)}; not calibrated certainty). This describes visible growth form, "
+                "not species identity, and does not change the image-model result. "
+                f"Model: {_safe(tax.get('modelId'))}.",
                 body_style,
             )
         )
@@ -348,13 +460,13 @@ def generate_survey_pdf(
     # Optional v0.3 ViT Visual Explainability Summary
     if survey.xai:
         xai = survey.xai
-        story.append(Paragraph("Optional ViT Visual Explainability (v0.3)", h2_style))
+        story.append(Paragraph("Why the image model responded this way (optional)", h2_style))
         grid_sz = xai.get("gridSize") or [14, 14]
         story.append(
             Paragraph(
-                f"Method: {_safe(xai.get('method'))} · Target Class: <b>{_safe(xai.get('targetClass'))}</b> · "
-                f"Patch Grid: {_safe(grid_sz[0])}×{_safe(grid_sz[1])} · "
-                f"Peak Patch: {_safe(xai.get('peakPatch'))}",
+                f"The highlight shows image areas that contributed more strongly to the model's "
+                f"<b>{_safe(xai.get('targetClass'))}</b> output. It is a coarse {_safe(grid_sz[0])}×{_safe(grid_sz[1])} "
+                "patch explanation, not a coral outline, proof, or explanation of ecological cause.",
                 body_style,
             )
         )
@@ -362,88 +474,78 @@ def generate_survey_pdf(
         if xai_rl is not None:
             story.append(Spacer(1, 3))
             story.append(xai_rl)
-        story.append(
-            Paragraph(
-                _safe(
-                    xai.get("disclaimer")
-                    or "ViT patch attribution highlights classifier attention/gradient regions and is NOT a pixel-level semantic segmentation mask."
-                ),
-                muted_style,
-            )
-        )
 
     # Optional v0.3 Detection Summary (if attached)
     if survey.detection:
         det = survey.detection
         boxes = det.get("boxes") or []
         selected_box_id = det.get("selectedBoxId")
-        matched_box = next(
-            (b for b in boxes if isinstance(b, dict) and b.get("id") == selected_box_id),
-            None,
-        )
-        conf_th = det.get("confidenceThreshold")
-        conf_th_str = f"{float(conf_th):.2f}" if isinstance(conf_th, (int, float)) else "—"
-        story.append(Paragraph("Optional Coral Detection Metadata (v0.3)", h2_style))
-        det_parts = [
-            f"Detection ID: {_safe(det.get('detectionId'))}",
-            f"Model: {_safe(det.get('modelId'))}@{_safe(str(det.get('revision', ''))[:12])}",
-            f"Threshold: {_safe(conf_th_str)}",
-            f"Candidate Boxes: {_safe(len(boxes))}",
-            f"Selected Box: {_safe(selected_box_id or 'None')}",
-        ]
-        if matched_box is not None and all(
-            isinstance(matched_box.get(k), (int, float)) for k in ("x", "y", "w", "h")
-        ):
-            m_conf = matched_box.get("confidence")
-            m_conf_str = f"{float(m_conf):.3f}" if isinstance(m_conf, (int, float)) else "—"
-            det_parts.append(
-                f"Selected Box Detail: {_safe(matched_box.get('label'))} "
-                f"(conf={_safe(m_conf_str)}, x={float(matched_box['x']):.4f}, "
-                f"y={float(matched_box['y']):.4f}, w={float(matched_box['w']):.4f}, h={float(matched_box['h']):.4f})"
-            )
-        story.append(Paragraph(" · ".join(det_parts), body_style))
-
-    # 5. Environmental Context (NOAA CRW)
-    story.append(Paragraph("3. Regional Environmental Context (NOAA CRW Virtual Station)", h2_style))
-    c = survey.climate
-    if c is None:
-        story.append(Paragraph("No environmental region selected for this survey.", muted_style))
-    elif c.status == "unavailable" or c.latest is None:
+        story.append(Paragraph("Automatic coral-area suggestions (optional)", h2_style))
         story.append(
             Paragraph(
+                f"The detector marked {len(boxes)} possible hard-coral area(s). These are suggestions "
+                "for choosing a crop; a person still confirms the image area before analysis.",
+                body_style,
+            )
+        )
+        story.append(
+            Paragraph(
+                f"Detector model: {_safe(det.get('modelId'))}@{_safe(str(det.get('revision', ''))[:12])}. "
+                f"Selected suggestion: {_safe(selected_box_id or 'None')}.",
+                muted_style,
+            )
+        )
+
+    # 5. Environmental Context (NOAA CRW)
+    noaa_heading = Paragraph("Regional NOAA conditions", h2_style)
+    c = survey.climate
+    if c is None:
+        story.append(KeepTogether([noaa_heading, Paragraph("No environmental region was selected for this survey.", muted_style)]))
+    elif c.status == "unavailable" or c.latest is None:
+        story.append(
+            KeepTogether([noaa_heading, Paragraph(
                 f"NOAA virtual station data for <b>{_safe(c.station_name)}</b> ({_safe(c.station_id)}) "
                 f"was <b>unavailable</b> at analysis time. No synthetic fallback values were generated.",
                 warn_style,
-            )
+            )])
         )
     else:
         lt = c.latest
         marker_str = f"{c.marker.lat:.3f}, {c.marker.lon:.3f}" if c.marker else "—"
         env_rows = [
-            ["Station / Marker", f"{_safe(c.station_name)} ({_safe(c.station_id)}) · {marker_str}"],
-            ["Cache Status / Obs Date", f"status={_safe(c.status)} · delayed={_safe(c.delayed)} · observationDate={_safe(c.observation_date)}"],
-            ["Fetched At (UTC)", _safe(c.fetched_at)],
+            [Paragraph("<b>NOAA station / map reference</b>", muted_style), Paragraph(f"{_safe(c.station_name)} · {marker_str}", body_style)],
+            [Paragraph("<b>Observation date / data status</b>", muted_style), Paragraph(f"{_safe(c.observation_date)} · {_safe(c.status)}{ ' · delayed' if c.delayed else ''}", body_style)],
+            [Paragraph("<b>Data retrieved (UTC)</b>", muted_style), Paragraph(_safe(c.fetched_at), body_style)],
             [
-                "SST / Anomaly / HotSpot",
-                f"SST={lt.sst_c if lt.sst_c is not None else 'null'} °C "
-                f"(min {lt.sst_min_c if lt.sst_min_c is not None else 'null'}, "
-                f"max {lt.sst_max_c if lt.sst_max_c is not None else 'null'}) · "
-                f"SSTA={lt.anomaly_c if lt.anomaly_c is not None else 'null'} °C · "
-                f"HS={lt.hotspot_c if lt.hotspot_c is not None else 'null'} °C",
+                Paragraph("<b>Satellite temperature reading</b>", muted_style),
+                Paragraph(f"{lt.sst_c if lt.sst_c is not None else 'Not available'} °C "
+                f"(daily min {lt.sst_min_c if lt.sst_min_c is not None else 'not available'}; "
+                f"max {lt.sst_max_c if lt.sst_max_c is not None else 'not available'} °C)", body_style),
             ],
             [
-                "DHW & BAA Alert",
-                f"DHW={lt.dhw_c_weeks if lt.dhw_c_weeks is not None else 'null'} °C-weeks · "
-                f"Alert={_safe(c.latest_alert_label)} (code={_safe(lt.alert_code)})",
+                Paragraph("<b>Temperature vs baseline</b>", muted_style),
+                Paragraph(f"{lt.anomaly_c if lt.anomaly_c is not None else 'Not available'} °C "
+                "(positive means warmer than the product's baseline)", body_style),
             ],
-            ["Source URL & SHA-256", f"{_safe(c.source_url)} · sha256={_safe((c.raw_sha256 or '')[:20])}…"],
+            [
+                Paragraph("<b>Accumulated heat-stress measure</b>", muted_style),
+                Paragraph(f"{lt.dhw_c_weeks if lt.dhw_c_weeks is not None else 'Not available'} °C-weeks "
+                "(heat accumulated over time)", body_style),
+            ],
+            [
+                Paragraph("<b>NOAA HotSpot reading</b>", muted_style),
+                Paragraph(f"{lt.hotspot_c if lt.hotspot_c is not None else 'Not available'} °C", body_style),
+            ],
+            [
+                Paragraph("<b>NOAA alert category</b>", muted_style),
+                Paragraph(f"{_safe(c.latest_alert_label or 'Not available')} (source code {_safe(lt.alert_code)})", body_style),
+            ],
+            [Paragraph("<b>Data source / checksum</b>", muted_style), Paragraph(f"{_safe(c.source_url)} · SHA-256 {_safe((c.raw_sha256 or '')[:20])}…", body_style)],
         ]
         etbl = Table(env_rows, colWidths=[38 * mm, 138 * mm])
         etbl.setStyle(
             TableStyle(
                 [
-                    ("FONTNAME", (0, 0), (0, -1), "Helvetica-Bold"),
-                    ("FONTSIZE", (0, 0), (-1, -1), 8.2),
                     ("GRID", (0, 0), (-1, -1), 0.4, colors.HexColor("#DCE5EB")),
                     ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#F4F7FA")),
                     ("LEFTPADDING", (0, 0), (-1, -1), 5),
@@ -453,32 +555,34 @@ def generate_survey_pdf(
                 ]
             )
         )
-        story.append(etbl)
-        story.append(Spacer(1, 3))
         story.append(
-            Paragraph(
-                "Note: NOAA Virtual Stations reflect 5 km regional satellite polygons, not in-situ colony temperatures.",
+            KeepTogether([
+                noaa_heading,
+                etbl,
+                Spacer(1, 3),
+                Paragraph(
+                "How to read this: The station represents a roughly 5 km regional satellite area. "
+                "It is not a thermometer at the photographed coral; the alert describes regional conditions, "
+                "not the health of this individual patch.",
                 muted_style,
-            )
+                ),
+            ])
         )
 
     # 6. Evidence Rules & Notes
     story.append(
         Paragraph(
-            f"4. Evidence Synthesis & Notes (Rule Version: {_safe(survey.rule_version)})",
+            "Caveats and record notes",
             h2_style,
         )
     )
-    for rec in survey.recommendations:
-        ev = ", ".join(_safe(e) for e in rec.evidence)
-        story.append(
-            Paragraph(
-                f"• <b>[{_safe(rec.rule_id)}]</b> {_safe(rec.text)}<br/>"
-                f"<font size='7.5' color='#526879'>Evidence: {ev}</font>",
-                body_style,
-            )
+    story.append(
+        Paragraph(
+            f"Technical rule version: {_safe(survey.rule_version)}. The report keeps image scores and regional "
+            "NOAA readings separate; it does not calculate a combined reef-health score.",
+            muted_style,
         )
-        story.append(Spacer(1, 2))
+    )
 
     if survey.warnings:
         story.append(Spacer(1, 3))
@@ -490,17 +594,5 @@ def generate_survey_pdf(
         story.append(Spacer(1, 4))
         story.append(Paragraph(f"<b>Operator Notes:</b> {_safe(bounded_notes)}", body_style))
 
-    # 7. Provenance & AGPL-3.0 Footer
-    story.append(Spacer(1, 8))
-    story.append(
-        Paragraph(
-            "<b>Provenance & Licensing:</b> ReefGuard AI application source is licensed under GNU AGPL-3.0 "
-            "(Corresponding Source available alongside repository LICENSE and NOTICE). "
-            "M1 weights: NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1 (AGPL-3.0, NOAA PIFSC ESD). "
-            "Environmental series: NOAA Coral Reef Watch v3.1 Virtual Stations.",
-            muted_style,
-        )
-    )
-
-    doc.build(story)
+    doc.build(story, onFirstPage=_draw_report_footer, onLaterPages=_draw_report_footer)
     return buf.getvalue()
