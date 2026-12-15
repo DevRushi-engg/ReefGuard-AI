@@ -1,0 +1,49 @@
+{
+  "model_id": "reefguard-lstm-sst-v03",
+  "license": "agpl-3.0",
+  "lookback_days": 60,
+  "horizons": [
+    7,
+    14,
+    30
+  ],
+  "station_order": [
+    "lakshadweep",
+    "gulf_of_kutch",
+    "gulf_of_mannar"
+  ],
+  "scaled_features": [
+    "sst_c",
+    "anomaly_c",
+    "sst_min_c",
+    "sst_max_c"
+  ],
+  "cyclical_features": [
+    "doy_sin",
+    "doy_cos"
+  ],
+  "input_dim": 9,
+  "hidden_size": 64,
+  "num_layers": 2,
+  "dropout": 0.15,
+  "predict_delta": false,
+  "seed": 42,
+  "splits": {
+    "train_start": "1985-01-01",
+    "train_end": "2014-02-11",
+    "purge_1_days": 60,
+    "val_start": "2014-04-13",
+    "val_end": "2020-07-08",
+    "purge_2_days": 60,
+    "test_start": "2020-09-07",
+    "test_end": "2026-12-03",
+    "configured_purge_days": 60
+  },
+  "station_raw_sha256": {
+    "lakshadweep": "dbed6d982c1fa42b6e50929743d81c0c279221b740c20df4b4c2bbeaa8375d36",
+    "gulf_of_kutch": "331870db3eef22425560ea7a970e9953988a47b8880d1867836b1a6c0a8a8548",
+    "gulf_of_mannar": "774b2019ba8091c3f804116d7182ba4038f07bbe0c4eba8e9f4919084d27ac1c"
+  },
+  "weights_file": "model.safetensors",
+  "weights_sha256": "394ad282ce21103ef805784b279e18381a8425c47db96a67745b8b28a00750f6"
+}

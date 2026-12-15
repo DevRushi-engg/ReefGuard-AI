@@ -1,0 +1,26 @@
+names:
+- Arborescent
+- Caespitose-a
+- Caespitose-b
+- Columnar
+- Corymbose
+- Digitate
+- Encrusting
+- Foliose
+- Massive-Faviidae
+- Massive-Merulinidae
+- Massive-Mussidae
+- Massive-Poritidae
+- Solitary
+- Tabular
+nc: 14
+path: .
+roboflow:
+  license: CC BY 4.0
+  project: coral-lwptl
+  url: https://universe.roboflow.com/roboflow-100/coral-lwptl/dataset/1
+  version: 1
+  workspace: roboflow-100
+test: test/images
+train: train/images
+val: valid/images

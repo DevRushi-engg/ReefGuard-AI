@@ -1,0 +1,7 @@
+path: /home/rushi/Desktop/ReefGuard-AI-Starter-Pack/datasets/v03/coral_lwptl_grouped_1cls
+train: train/images
+val: val/images
+test: test/images
+nc: 1
+names:
+- hard_coral

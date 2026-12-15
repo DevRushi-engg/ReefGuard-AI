@@ -26,3 +26,4 @@ references/original-project-documents/
 *.ubj
 *.sqlite3
 .agents/
+.docs/

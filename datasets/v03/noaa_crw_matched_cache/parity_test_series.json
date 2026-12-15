@@ -1,0 +1,6622 @@
+[
+  {
+    "site_id": 9941,
+    "obs_date": "2016-05-13",
+    "latitude_deg": 10.073,
+    "longitude_deg": 73.6495,
+    "grid_lat": 10.075,
+    "grid_lon": 73.625,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 31.14,
+      "ssta_c": 1.15,
+      "hotspot_c": 1.13,
+      "dhw_c_weeks": 2.52,
+      "sst_mean_7d": 30.957143,
+      "sst_std_7d": 0.107798,
+      "sst_max_30d": 31.64,
+      "ssta_mean_30d": 1.209333,
+      "ssta_max_30d": 1.78,
+      "hotspot_days_gt0_30d": 30.0,
+      "hotspot_max_30d": 1.63,
+      "dhw_max_84d": 2.52,
+      "dhw_trend_14d": 1.32,
+      "sst_anomaly_trend_14d": -0.5,
+      "latitude_deg": 10.073,
+      "longitude_deg": 73.6495,
+      "doy_sin": 0.742281,
+      "doy_cos": -0.670089,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.810000000000002,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": -1.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.84,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.86,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.1500000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 1.16,
+        "CRW_HOTSPOT": -0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.7,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": -0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.55,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": -0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.29,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.72,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 29.44,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": -0.5700000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.650000000000002,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.67,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.68,
+        "CRW_SSTANOMALY": 1.19,
+        "CRW_HOTSPOT": -0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 0.9400000000000001,
+        "CRW_HOTSPOT": -0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.810000000000002,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": -0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.62,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": -0.39,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.82,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": -0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.68,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": -0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.490000000000002,
+        "CRW_SSTANOMALY": 0.85,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.8,
+        "CRW_SSTANOMALY": 1.1300000000000001,
+        "CRW_HOTSPOT": -0.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.080000000000002,
+        "CRW_SSTANOMALY": 1.3900000000000001,
+        "CRW_HOTSPOT": 0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.28,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 30.25,
+        "CRW_SSTANOMALY": 1.46,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": 0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.580000000000002,
+        "CRW_SSTANOMALY": 1.74,
+        "CRW_HOTSPOT": 0.5700000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.57,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.45,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 1.6600000000000001,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.3,
+        "CRW_SSTANOMALY": 1.34,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 1.42,
+        "CRW_HOTSPOT": 0.39,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 30.32,
+        "CRW_SSTANOMALY": 1.29,
+        "CRW_HOTSPOT": 0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 30.04,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 30.04,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 30.38,
+        "CRW_SSTANOMALY": 1.1500000000000001,
+        "CRW_HOTSPOT": 0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.62,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 30.7,
+        "CRW_SSTANOMALY": 1.43,
+        "CRW_HOTSPOT": 0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.52,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": 0.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.5,
+        "CRW_SSTANOMALY": 1.1300000000000001,
+        "CRW_HOTSPOT": 0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.45,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.44,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.28,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.44,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": 0.6,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.310000000000002,
+        "CRW_SSTANOMALY": 0.75,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.970000000000002,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.96,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.64,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.63,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.62,
+        "CRW_SSTANOMALY": 0.98,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 30.55,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.72,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.71,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.89,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": 0.88,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.73,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.72,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.72,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.71,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": 0.6,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 31.11,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 1.1,
+        "CRW_DHW": 0.16
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 31.17,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 1.16,
+        "CRW_DHW": 0.32
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 31.13,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 1.12,
+        "CRW_DHW": 0.48
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.95,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": 0.9400000000000001,
+        "CRW_DHW": 0.48
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 31.060000000000002,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": 1.05,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.900000000000002,
+        "CRW_SSTANOMALY": 1.1,
+        "CRW_HOTSPOT": 0.89,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.92,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.91,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": 0.93,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 31.13,
+        "CRW_SSTANOMALY": 1.3,
+        "CRW_HOTSPOT": 1.12,
+        "CRW_DHW": 0.79
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.38,
+        "CRW_SSTANOMALY": 1.54,
+        "CRW_HOTSPOT": 1.37,
+        "CRW_DHW": 0.99
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.5,
+        "CRW_SSTANOMALY": 1.6500000000000001,
+        "CRW_HOTSPOT": 1.49,
+        "CRW_DHW": 1.2
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.64,
+        "CRW_SSTANOMALY": 1.78,
+        "CRW_HOTSPOT": 1.6300000000000001,
+        "CRW_DHW": 1.43
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 31.2,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 1.19,
+        "CRW_DHW": 1.6
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 31.45,
+        "CRW_SSTANOMALY": 1.57,
+        "CRW_HOTSPOT": 1.44,
+        "CRW_DHW": 1.81
+      },
+      {
+        "time": "2016-05-03T12:00:00Z",
+        "CRW_SST": 31.41,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 1.4000000000000001,
+        "CRW_DHW": 2.0100000000000002
+      },
+      {
+        "time": "2016-05-04T12:00:00Z",
+        "CRW_SST": 30.98,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.97,
+        "CRW_DHW": 2.0100000000000002
+      },
+      {
+        "time": "2016-05-05T12:00:00Z",
+        "CRW_SST": 31.42,
+        "CRW_SSTANOMALY": 1.51,
+        "CRW_HOTSPOT": 1.41,
+        "CRW_DHW": 2.21
+      },
+      {
+        "time": "2016-05-06T12:00:00Z",
+        "CRW_SST": 30.96,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.9500000000000001,
+        "CRW_DHW": 2.21
+      },
+      {
+        "time": "2016-05-07T12:00:00Z",
+        "CRW_SST": 31.04,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 1.03,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-08T12:00:00Z",
+        "CRW_SST": 30.900000000000002,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.89,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-09T12:00:00Z",
+        "CRW_SST": 30.85,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": 0.84,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-10T12:00:00Z",
+        "CRW_SST": 30.8,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.79,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-11T12:00:00Z",
+        "CRW_SST": 30.98,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.97,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-12T12:00:00Z",
+        "CRW_SST": 30.990000000000002,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.98,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-13T12:00:00Z",
+        "CRW_SST": 31.14,
+        "CRW_SSTANOMALY": 1.1500000000000001,
+        "CRW_HOTSPOT": 1.1300000000000001,
+        "CRW_DHW": 2.52
+      }
+    ]
+  },
+  {
+    "site_id": 9942,
+    "obs_date": "2016-05-11",
+    "latitude_deg": 10.0832,
+    "longitude_deg": 73.6501,
+    "grid_lat": 10.075,
+    "grid_lon": 73.675,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 30.96,
+      "ssta_c": 0.99,
+      "hotspot_c": 0.95,
+      "dhw_c_weeks": 2.49,
+      "sst_mean_7d": 30.974286,
+      "sst_std_7d": 0.202474,
+      "sst_max_30d": 31.64,
+      "ssta_mean_30d": 1.203,
+      "ssta_max_30d": 1.79,
+      "hotspot_days_gt0_30d": 30.0,
+      "hotspot_max_30d": 1.63,
+      "dhw_max_84d": 2.49,
+      "dhw_trend_14d": 1.56,
+      "sst_anomaly_trend_14d": -0.27,
+      "latitude_deg": 10.0832,
+      "longitude_deg": 73.6501,
+      "doy_sin": 0.764891,
+      "doy_cos": -0.644159,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 29.0,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": -1.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 29.11,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": -0.9,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.77,
+        "CRW_SSTANOMALY": 0.53,
+        "CRW_HOTSPOT": -1.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.85,
+        "CRW_SSTANOMALY": 0.6,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.96,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -1.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.47,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": -0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.69,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": -0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.53,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": -0.48,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 29.400000000000002,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": -0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.29,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": -0.72,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 29.490000000000002,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.66,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": -0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.69,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": -0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.7,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": -0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.45,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": -0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.830000000000002,
+        "CRW_SSTANOMALY": 1.29,
+        "CRW_HOTSPOT": -0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.63,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.810000000000002,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": -0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.67,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": -0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.55,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": -0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.87,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": -0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 1.42,
+        "CRW_HOTSPOT": 0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 1.4000000000000001,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.310000000000002,
+        "CRW_SSTANOMALY": 1.55,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 30.27,
+        "CRW_SSTANOMALY": 1.49,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 1.32,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.560000000000002,
+        "CRW_SSTANOMALY": 1.73,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.490000000000002,
+        "CRW_SSTANOMALY": 1.6400000000000001,
+        "CRW_HOTSPOT": 0.48,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 1.48,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.560000000000002,
+        "CRW_SSTANOMALY": 1.6600000000000001,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 1.3,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.9500000000000001,
+        "CRW_HOTSPOT": 0.04,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 30.03,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 0.9500000000000001,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 30.14,
+        "CRW_SSTANOMALY": 0.97,
+        "CRW_HOTSPOT": 0.13,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.6,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 30.7,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.52,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": 0.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.5,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.42,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 0.9400000000000001,
+        "CRW_HOTSPOT": 0.39,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.71,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": 0.7000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 31.02,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 1.01,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.69,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.68,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.650000000000002,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.64,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.72,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.71,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.91,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": 0.9,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.740000000000002,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.73,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.73,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.72,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.63,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": 0.62,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 31.11,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 1.1,
+        "CRW_DHW": 0.3
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 31.16,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 1.1500000000000001,
+        "CRW_DHW": 0.47000000000000003
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 31.12,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 1.11,
+        "CRW_DHW": 0.62
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.93,
+        "CRW_SSTANOMALY": 1.16,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.62
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 31.05,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": 1.04,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.900000000000002,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.89,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.93,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.93,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 31.080000000000002,
+        "CRW_SSTANOMALY": 1.26,
+        "CRW_HOTSPOT": 1.07,
+        "CRW_DHW": 0.93
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.37,
+        "CRW_SSTANOMALY": 1.54,
+        "CRW_HOTSPOT": 1.36,
+        "CRW_DHW": 1.12
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.48,
+        "CRW_SSTANOMALY": 1.6400000000000001,
+        "CRW_HOTSPOT": 1.47,
+        "CRW_DHW": 1.33
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.64,
+        "CRW_SSTANOMALY": 1.79,
+        "CRW_HOTSPOT": 1.6300000000000001,
+        "CRW_DHW": 1.56
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 31.240000000000002,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 1.23,
+        "CRW_DHW": 1.74
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 31.44,
+        "CRW_SSTANOMALY": 1.56,
+        "CRW_HOTSPOT": 1.43,
+        "CRW_DHW": 1.94
+      },
+      {
+        "time": "2016-05-03T12:00:00Z",
+        "CRW_SST": 31.44,
+        "CRW_SSTANOMALY": 1.55,
+        "CRW_HOTSPOT": 1.43,
+        "CRW_DHW": 2.15
+      },
+      {
+        "time": "2016-05-04T12:00:00Z",
+        "CRW_SST": 30.970000000000002,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": 0.96,
+        "CRW_DHW": 2.15
+      },
+      {
+        "time": "2016-05-05T12:00:00Z",
+        "CRW_SST": 31.43,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 1.42,
+        "CRW_DHW": 2.35
+      },
+      {
+        "time": "2016-05-06T12:00:00Z",
+        "CRW_SST": 30.95,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.9400000000000001,
+        "CRW_DHW": 2.35
+      },
+      {
+        "time": "2016-05-07T12:00:00Z",
+        "CRW_SST": 31.02,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 1.01,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-08T12:00:00Z",
+        "CRW_SST": 30.87,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.86,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-09T12:00:00Z",
+        "CRW_SST": 30.82,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": 0.81,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-10T12:00:00Z",
+        "CRW_SST": 30.77,
+        "CRW_SSTANOMALY": 0.81,
+        "CRW_HOTSPOT": 0.76,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-11T12:00:00Z",
+        "CRW_SST": 30.96,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.9500000000000001,
+        "CRW_DHW": 2.49
+      }
+    ]
+  },
+  {
+    "site_id": 9942,
+    "obs_date": "2016-05-13",
+    "latitude_deg": 10.0832,
+    "longitude_deg": 73.6501,
+    "grid_lat": 10.075,
+    "grid_lon": 73.675,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 31.13,
+      "ssta_c": 1.14,
+      "hotspot_c": 1.12,
+      "dhw_c_weeks": 2.65,
+      "sst_mean_7d": 30.934286,
+      "sst_std_7d": 0.1145,
+      "sst_max_30d": 31.64,
+      "ssta_mean_30d": 1.209333,
+      "ssta_max_30d": 1.79,
+      "hotspot_days_gt0_30d": 30.0,
+      "hotspot_max_30d": 1.63,
+      "dhw_max_84d": 2.65,
+      "dhw_trend_14d": 1.32,
+      "sst_anomaly_trend_14d": -0.5,
+      "latitude_deg": 10.0832,
+      "longitude_deg": 73.6501,
+      "doy_sin": 0.742281,
+      "doy_cos": -0.670089,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.77,
+        "CRW_SSTANOMALY": 0.53,
+        "CRW_HOTSPOT": -1.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.85,
+        "CRW_SSTANOMALY": 0.6,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.96,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -1.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.47,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": -0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.69,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": -0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.53,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": -0.48,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 29.400000000000002,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": -0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.29,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": -0.72,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 29.490000000000002,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.66,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": -0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.69,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": -0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.7,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": -0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.45,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": -0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.830000000000002,
+        "CRW_SSTANOMALY": 1.29,
+        "CRW_HOTSPOT": -0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.63,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.810000000000002,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": -0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.67,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": -0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.55,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": -0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.87,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": -0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 1.42,
+        "CRW_HOTSPOT": 0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 1.4000000000000001,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.310000000000002,
+        "CRW_SSTANOMALY": 1.55,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 30.27,
+        "CRW_SSTANOMALY": 1.49,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 1.32,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.560000000000002,
+        "CRW_SSTANOMALY": 1.73,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.490000000000002,
+        "CRW_SSTANOMALY": 1.6400000000000001,
+        "CRW_HOTSPOT": 0.48,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 1.48,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.560000000000002,
+        "CRW_SSTANOMALY": 1.6600000000000001,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 1.3,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.9500000000000001,
+        "CRW_HOTSPOT": 0.04,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 30.03,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 0.9500000000000001,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 30.14,
+        "CRW_SSTANOMALY": 0.97,
+        "CRW_HOTSPOT": 0.13,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.6,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 30.7,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.52,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": 0.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.5,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.42,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 0.9400000000000001,
+        "CRW_HOTSPOT": 0.39,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.71,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": 0.7000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 31.02,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 1.01,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.69,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.68,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.650000000000002,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.64,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.72,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.71,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.91,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": 0.9,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.740000000000002,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.73,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.73,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.72,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.63,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": 0.62,
+        "CRW_DHW": 0.14
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 31.11,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 1.1,
+        "CRW_DHW": 0.3
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 31.16,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 1.1500000000000001,
+        "CRW_DHW": 0.47000000000000003
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 31.12,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 1.11,
+        "CRW_DHW": 0.62
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.93,
+        "CRW_SSTANOMALY": 1.16,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.62
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 31.05,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": 1.04,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.900000000000002,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.89,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.93,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.93,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 31.080000000000002,
+        "CRW_SSTANOMALY": 1.26,
+        "CRW_HOTSPOT": 1.07,
+        "CRW_DHW": 0.93
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.37,
+        "CRW_SSTANOMALY": 1.54,
+        "CRW_HOTSPOT": 1.36,
+        "CRW_DHW": 1.12
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.48,
+        "CRW_SSTANOMALY": 1.6400000000000001,
+        "CRW_HOTSPOT": 1.47,
+        "CRW_DHW": 1.33
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.64,
+        "CRW_SSTANOMALY": 1.79,
+        "CRW_HOTSPOT": 1.6300000000000001,
+        "CRW_DHW": 1.56
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 31.240000000000002,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 1.23,
+        "CRW_DHW": 1.74
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 31.44,
+        "CRW_SSTANOMALY": 1.56,
+        "CRW_HOTSPOT": 1.43,
+        "CRW_DHW": 1.94
+      },
+      {
+        "time": "2016-05-03T12:00:00Z",
+        "CRW_SST": 31.44,
+        "CRW_SSTANOMALY": 1.55,
+        "CRW_HOTSPOT": 1.43,
+        "CRW_DHW": 2.15
+      },
+      {
+        "time": "2016-05-04T12:00:00Z",
+        "CRW_SST": 30.970000000000002,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": 0.96,
+        "CRW_DHW": 2.15
+      },
+      {
+        "time": "2016-05-05T12:00:00Z",
+        "CRW_SST": 31.43,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 1.42,
+        "CRW_DHW": 2.35
+      },
+      {
+        "time": "2016-05-06T12:00:00Z",
+        "CRW_SST": 30.95,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.9400000000000001,
+        "CRW_DHW": 2.35
+      },
+      {
+        "time": "2016-05-07T12:00:00Z",
+        "CRW_SST": 31.02,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 1.01,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-08T12:00:00Z",
+        "CRW_SST": 30.87,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.86,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-09T12:00:00Z",
+        "CRW_SST": 30.82,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": 0.81,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-10T12:00:00Z",
+        "CRW_SST": 30.77,
+        "CRW_SSTANOMALY": 0.81,
+        "CRW_HOTSPOT": 0.76,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-11T12:00:00Z",
+        "CRW_SST": 30.96,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.9500000000000001,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-12T12:00:00Z",
+        "CRW_SST": 30.970000000000002,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.96,
+        "CRW_DHW": 2.49
+      },
+      {
+        "time": "2016-05-13T12:00:00Z",
+        "CRW_SST": 31.13,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 1.12,
+        "CRW_DHW": 2.65
+      }
+    ]
+  },
+  {
+    "site_id": 9943,
+    "obs_date": "2016-05-11",
+    "latitude_deg": 10.0911,
+    "longitude_deg": 73.6401,
+    "grid_lat": 10.075,
+    "grid_lon": 73.625,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 30.98,
+      "ssta_c": 1.01,
+      "hotspot_c": 0.97,
+      "dhw_c_weeks": 2.36,
+      "sst_mean_7d": 30.992857,
+      "sst_std_7d": 0.18979,
+      "sst_max_30d": 31.64,
+      "ssta_mean_30d": 1.199667,
+      "ssta_max_30d": 1.78,
+      "hotspot_days_gt0_30d": 30.0,
+      "hotspot_max_30d": 1.63,
+      "dhw_max_84d": 2.36,
+      "dhw_trend_14d": 1.57,
+      "sst_anomaly_trend_14d": -0.29,
+      "latitude_deg": 10.0911,
+      "longitude_deg": 73.6401,
+      "doy_sin": 0.764891,
+      "doy_cos": -0.644159,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 29.05,
+        "CRW_SSTANOMALY": 0.8200000000000001,
+        "CRW_HOTSPOT": -0.96,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 29.14,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": -0.87,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.810000000000002,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": -1.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.84,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.86,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.1500000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 1.16,
+        "CRW_HOTSPOT": -0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.7,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": -0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.55,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": -0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.29,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.72,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 29.44,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": -0.5700000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.650000000000002,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.67,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.68,
+        "CRW_SSTANOMALY": 1.19,
+        "CRW_HOTSPOT": -0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 0.9400000000000001,
+        "CRW_HOTSPOT": -0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.810000000000002,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": -0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.62,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": -0.39,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.82,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": -0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.68,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": -0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.490000000000002,
+        "CRW_SSTANOMALY": 0.85,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.8,
+        "CRW_SSTANOMALY": 1.1300000000000001,
+        "CRW_HOTSPOT": -0.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.080000000000002,
+        "CRW_SSTANOMALY": 1.3900000000000001,
+        "CRW_HOTSPOT": 0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.28,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 30.25,
+        "CRW_SSTANOMALY": 1.46,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": 0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.580000000000002,
+        "CRW_SSTANOMALY": 1.74,
+        "CRW_HOTSPOT": 0.5700000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.57,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.45,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 1.6600000000000001,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.3,
+        "CRW_SSTANOMALY": 1.34,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 1.42,
+        "CRW_HOTSPOT": 0.39,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 30.32,
+        "CRW_SSTANOMALY": 1.29,
+        "CRW_HOTSPOT": 0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 30.04,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 30.04,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 30.38,
+        "CRW_SSTANOMALY": 1.1500000000000001,
+        "CRW_HOTSPOT": 0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.62,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 30.7,
+        "CRW_SSTANOMALY": 1.43,
+        "CRW_HOTSPOT": 0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.52,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": 0.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.5,
+        "CRW_SSTANOMALY": 1.1300000000000001,
+        "CRW_HOTSPOT": 0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.45,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.44,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.43,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.28,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.44,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": 0.6,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.310000000000002,
+        "CRW_SSTANOMALY": 0.75,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.970000000000002,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.96,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.64,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.63,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.62,
+        "CRW_SSTANOMALY": 0.98,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 30.55,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.72,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.71,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.89,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": 0.88,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.73,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.72,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.72,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.71,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": 0.6,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 31.11,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 1.1,
+        "CRW_DHW": 0.16
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 31.17,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 1.16,
+        "CRW_DHW": 0.32
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 31.13,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 1.12,
+        "CRW_DHW": 0.48
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.95,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": 0.9400000000000001,
+        "CRW_DHW": 0.48
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 31.060000000000002,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": 1.05,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.900000000000002,
+        "CRW_SSTANOMALY": 1.1,
+        "CRW_HOTSPOT": 0.89,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.92,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.91,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": 0.93,
+        "CRW_DHW": 0.63
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 31.13,
+        "CRW_SSTANOMALY": 1.3,
+        "CRW_HOTSPOT": 1.12,
+        "CRW_DHW": 0.79
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.38,
+        "CRW_SSTANOMALY": 1.54,
+        "CRW_HOTSPOT": 1.37,
+        "CRW_DHW": 0.99
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.5,
+        "CRW_SSTANOMALY": 1.6500000000000001,
+        "CRW_HOTSPOT": 1.49,
+        "CRW_DHW": 1.2
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.64,
+        "CRW_SSTANOMALY": 1.78,
+        "CRW_HOTSPOT": 1.6300000000000001,
+        "CRW_DHW": 1.43
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 31.2,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 1.19,
+        "CRW_DHW": 1.6
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 31.45,
+        "CRW_SSTANOMALY": 1.57,
+        "CRW_HOTSPOT": 1.44,
+        "CRW_DHW": 1.81
+      },
+      {
+        "time": "2016-05-03T12:00:00Z",
+        "CRW_SST": 31.41,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 1.4000000000000001,
+        "CRW_DHW": 2.0100000000000002
+      },
+      {
+        "time": "2016-05-04T12:00:00Z",
+        "CRW_SST": 30.98,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.97,
+        "CRW_DHW": 2.0100000000000002
+      },
+      {
+        "time": "2016-05-05T12:00:00Z",
+        "CRW_SST": 31.42,
+        "CRW_SSTANOMALY": 1.51,
+        "CRW_HOTSPOT": 1.41,
+        "CRW_DHW": 2.21
+      },
+      {
+        "time": "2016-05-06T12:00:00Z",
+        "CRW_SST": 30.96,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.9500000000000001,
+        "CRW_DHW": 2.21
+      },
+      {
+        "time": "2016-05-07T12:00:00Z",
+        "CRW_SST": 31.04,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 1.03,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-08T12:00:00Z",
+        "CRW_SST": 30.900000000000002,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.89,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-09T12:00:00Z",
+        "CRW_SST": 30.85,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": 0.84,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-10T12:00:00Z",
+        "CRW_SST": 30.8,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.79,
+        "CRW_DHW": 2.36
+      },
+      {
+        "time": "2016-05-11T12:00:00Z",
+        "CRW_SST": 30.98,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.97,
+        "CRW_DHW": 2.36
+      }
+    ]
+  },
+  {
+    "site_id": 9944,
+    "obs_date": "2016-05-11",
+    "latitude_deg": 10.1448,
+    "longitude_deg": 73.6656,
+    "grid_lat": 10.125,
+    "grid_lon": 73.675,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 30.96,
+      "ssta_c": 0.98,
+      "hotspot_c": 0.94,
+      "dhw_c_weeks": 2.18,
+      "sst_mean_7d": 30.967143,
+      "sst_std_7d": 0.193222,
+      "sst_max_30d": 31.64,
+      "ssta_mean_30d": 1.204,
+      "ssta_max_30d": 1.79,
+      "hotspot_days_gt0_30d": 30.0,
+      "hotspot_max_30d": 1.62,
+      "dhw_max_84d": 2.18,
+      "dhw_trend_14d": 1.41,
+      "sst_anomaly_trend_14d": -0.3,
+      "latitude_deg": 10.1448,
+      "longitude_deg": 73.6656,
+      "doy_sin": 0.764891,
+      "doy_cos": -0.644159,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 29.0,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": -1.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 29.12,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": -0.9,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.75,
+        "CRW_SSTANOMALY": 0.51,
+        "CRW_HOTSPOT": -1.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.830000000000002,
+        "CRW_SSTANOMALY": 0.58,
+        "CRW_HOTSPOT": -1.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 29.02,
+        "CRW_SSTANOMALY": 0.75,
+        "CRW_HOTSPOT": -1.0,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.5,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.7,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": -0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.53,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": -0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 29.41,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": -0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.330000000000002,
+        "CRW_SSTANOMALY": 0.9400000000000001,
+        "CRW_HOTSPOT": -0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 29.490000000000002,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.53,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.650000000000002,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": -0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.69,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": -0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.68,
+        "CRW_SSTANOMALY": 1.19,
+        "CRW_HOTSPOT": -0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.490000000000002,
+        "CRW_SSTANOMALY": 0.97,
+        "CRW_HOTSPOT": -0.53,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.79,
+        "CRW_SSTANOMALY": 1.25,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.6,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": -0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.85,
+        "CRW_SSTANOMALY": 1.26,
+        "CRW_HOTSPOT": -0.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.6,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": -0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.48,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": -0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.830000000000002,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": -0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 30.080000000000002,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.27,
+        "CRW_SSTANOMALY": 1.51,
+        "CRW_HOTSPOT": 0.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 30.23,
+        "CRW_SSTANOMALY": 1.45,
+        "CRW_HOTSPOT": 0.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 1.3,
+        "CRW_HOTSPOT": 0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.51,
+        "CRW_SSTANOMALY": 1.68,
+        "CRW_HOTSPOT": 0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.38,
+        "CRW_SSTANOMALY": 1.53,
+        "CRW_HOTSPOT": 0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 1.48,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.59,
+        "CRW_SSTANOMALY": 1.69,
+        "CRW_HOTSPOT": 0.5700000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 1.4000000000000001,
+        "CRW_HOTSPOT": 0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.310000000000002,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 1.43,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 30.3,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 0.28,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 30.07,
+        "CRW_SSTANOMALY": 1.0,
+        "CRW_HOTSPOT": 0.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 30.01,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 30.060000000000002,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.04,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 30.14,
+        "CRW_SSTANOMALY": 0.98,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 30.650000000000002,
+        "CRW_SSTANOMALY": 1.3900000000000001,
+        "CRW_HOTSPOT": 0.63,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.48,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": 0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.37,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.47,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.42,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 0.9500000000000001,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.5,
+        "CRW_SSTANOMALY": 1.0,
+        "CRW_HOTSPOT": 0.48,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.63,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.37,
+        "CRW_SSTANOMALY": 0.8200000000000001,
+        "CRW_HOTSPOT": 0.35000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.96,
+        "CRW_SSTANOMALY": 1.3900000000000001,
+        "CRW_HOTSPOT": 0.9400000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.69,
+        "CRW_SSTANOMALY": 1.1,
+        "CRW_HOTSPOT": 0.67,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.63,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.72,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.7000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.25,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.75,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.73,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.75,
+        "CRW_SSTANOMALY": 1.04,
+        "CRW_HOTSPOT": 0.73,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.66,
+        "CRW_SSTANOMALY": 0.9400000000000001,
+        "CRW_HOTSPOT": 0.64,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 31.1,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 1.08,
+        "CRW_DHW": 0.15
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 31.14,
+        "CRW_SSTANOMALY": 1.4000000000000001,
+        "CRW_HOTSPOT": 1.12,
+        "CRW_DHW": 0.31
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 31.09,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 1.07,
+        "CRW_DHW": 0.47000000000000003
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.93,
+        "CRW_SSTANOMALY": 1.16,
+        "CRW_HOTSPOT": 0.91,
+        "CRW_DHW": 0.47000000000000003
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 31.03,
+        "CRW_SSTANOMALY": 1.25,
+        "CRW_HOTSPOT": 1.01,
+        "CRW_DHW": 0.61
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.88,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.86,
+        "CRW_DHW": 0.61
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.61
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.1300000000000001,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.61
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 31.1,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 1.08,
+        "CRW_DHW": 0.77
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.35,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 1.33,
+        "CRW_DHW": 0.96
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.46,
+        "CRW_SSTANOMALY": 1.62,
+        "CRW_HOTSPOT": 1.44,
+        "CRW_DHW": 1.16
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.64,
+        "CRW_SSTANOMALY": 1.79,
+        "CRW_HOTSPOT": 1.62,
+        "CRW_DHW": 1.3900000000000001
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 31.28,
+        "CRW_SSTANOMALY": 1.41,
+        "CRW_HOTSPOT": 1.26,
+        "CRW_DHW": 1.57
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 31.44,
+        "CRW_SSTANOMALY": 1.56,
+        "CRW_HOTSPOT": 1.42,
+        "CRW_DHW": 1.78
+      },
+      {
+        "time": "2016-05-03T12:00:00Z",
+        "CRW_SST": 31.43,
+        "CRW_SSTANOMALY": 1.54,
+        "CRW_HOTSPOT": 1.41,
+        "CRW_DHW": 1.98
+      },
+      {
+        "time": "2016-05-04T12:00:00Z",
+        "CRW_SST": 30.98,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.96,
+        "CRW_DHW": 1.98
+      },
+      {
+        "time": "2016-05-05T12:00:00Z",
+        "CRW_SST": 31.41,
+        "CRW_SSTANOMALY": 1.5,
+        "CRW_HOTSPOT": 1.3900000000000001,
+        "CRW_DHW": 2.18
+      },
+      {
+        "time": "2016-05-06T12:00:00Z",
+        "CRW_SST": 30.94,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 2.18
+      },
+      {
+        "time": "2016-05-07T12:00:00Z",
+        "CRW_SST": 30.98,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.96,
+        "CRW_DHW": 2.18
+      },
+      {
+        "time": "2016-05-08T12:00:00Z",
+        "CRW_SST": 30.88,
+        "CRW_SSTANOMALY": 0.9400000000000001,
+        "CRW_HOTSPOT": 0.86,
+        "CRW_DHW": 2.18
+      },
+      {
+        "time": "2016-05-09T12:00:00Z",
+        "CRW_SST": 30.82,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": 0.8,
+        "CRW_DHW": 2.18
+      },
+      {
+        "time": "2016-05-10T12:00:00Z",
+        "CRW_SST": 30.78,
+        "CRW_SSTANOMALY": 0.8200000000000001,
+        "CRW_HOTSPOT": 0.76,
+        "CRW_DHW": 2.18
+      },
+      {
+        "time": "2016-05-11T12:00:00Z",
+        "CRW_SST": 30.96,
+        "CRW_SSTANOMALY": 0.98,
+        "CRW_HOTSPOT": 0.9400000000000001,
+        "CRW_DHW": 2.18
+      }
+    ]
+  },
+  {
+    "site_id": 9945,
+    "obs_date": "2016-04-29",
+    "latitude_deg": 10.5564,
+    "longitude_deg": 72.6442,
+    "grid_lat": 10.575,
+    "grid_lon": 72.625,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 31.38,
+      "ssta_c": 1.56,
+      "hotspot_c": 1.38,
+      "dhw_c_weeks": 0.38,
+      "sst_mean_7d": 30.91,
+      "sst_std_7d": 0.269072,
+      "sst_max_30d": 31.38,
+      "ssta_mean_30d": 0.849667,
+      "ssta_max_30d": 1.56,
+      "hotspot_days_gt0_30d": 29.0,
+      "hotspot_max_30d": 1.38,
+      "dhw_max_84d": 0.38,
+      "dhw_trend_14d": 0.38,
+      "sst_anomaly_trend_14d": 0.67,
+      "latitude_deg": 10.5564,
+      "longitude_deg": 72.6442,
+      "doy_sin": 0.880683,
+      "doy_cos": -0.473706,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-01-31T12:00:00Z",
+        "CRW_SST": 28.7,
+        "CRW_SSTANOMALY": 0.55,
+        "CRW_HOTSPOT": -1.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-01T12:00:00Z",
+        "CRW_SST": 28.92,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": -1.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-02T12:00:00Z",
+        "CRW_SST": 28.86,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -1.1400000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-03T12:00:00Z",
+        "CRW_SST": 28.8,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": -1.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-04T12:00:00Z",
+        "CRW_SST": 28.78,
+        "CRW_SSTANOMALY": 0.6,
+        "CRW_HOTSPOT": -1.22,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-05T12:00:00Z",
+        "CRW_SST": 28.75,
+        "CRW_SSTANOMALY": 0.56,
+        "CRW_HOTSPOT": -1.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-06T12:00:00Z",
+        "CRW_SST": 29.03,
+        "CRW_SSTANOMALY": 0.8300000000000001,
+        "CRW_HOTSPOT": -0.97,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-07T12:00:00Z",
+        "CRW_SST": 29.01,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": -0.99,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-08T12:00:00Z",
+        "CRW_SST": 29.1,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": -0.9,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-09T12:00:00Z",
+        "CRW_SST": 28.55,
+        "CRW_SSTANOMALY": 0.33,
+        "CRW_HOTSPOT": -1.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-10T12:00:00Z",
+        "CRW_SST": 29.07,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": -0.93,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-11T12:00:00Z",
+        "CRW_SST": 28.93,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -1.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 28.84,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 28.84,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.6,
+        "CRW_SSTANOMALY": 0.34,
+        "CRW_HOTSPOT": -1.4000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.6,
+        "CRW_SSTANOMALY": 0.33,
+        "CRW_HOTSPOT": -1.4000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.490000000000002,
+        "CRW_SSTANOMALY": 0.2,
+        "CRW_HOTSPOT": -1.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.04,
+        "CRW_SSTANOMALY": 0.72,
+        "CRW_HOTSPOT": -0.96,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.09,
+        "CRW_SSTANOMALY": 0.75,
+        "CRW_HOTSPOT": -0.91,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.11,
+        "CRW_SSTANOMALY": 0.74,
+        "CRW_HOTSPOT": -0.89,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 29.310000000000002,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": -0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.04,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": -0.96,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 28.88,
+        "CRW_SSTANOMALY": 0.44,
+        "CRW_HOTSPOT": -1.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.23,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": -0.77,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.48,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.63,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": -0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.77,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.84,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": -0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.55,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": -0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.76,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": -0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.6,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": -0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.740000000000002,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 30.0,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": 0.0,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.02,
+        "CRW_SSTANOMALY": 1.3,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 29.98,
+        "CRW_SSTANOMALY": 1.24,
+        "CRW_HOTSPOT": -0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.13,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 29.94,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": -0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.46,
+        "CRW_SSTANOMALY": 1.59,
+        "CRW_HOTSPOT": 0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.060000000000002,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": 0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 29.97,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": -0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.55,
+        "CRW_SSTANOMALY": 1.61,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.32,
+        "CRW_SSTANOMALY": 1.35,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.23,
+        "CRW_SSTANOMALY": 1.24,
+        "CRW_HOTSPOT": 0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.240000000000002,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.27,
+        "CRW_SSTANOMALY": 1.24,
+        "CRW_HOTSPOT": 0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 29.94,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": -0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 29.87,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": -0.13,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 29.77,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 29.73,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 29.86,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 29.92,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": -0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 29.89,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": -0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 29.91,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": -0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.26,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 29.93,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.52,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": 0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.45,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.26,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": 0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.21,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": 0.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.25,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": 0.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.22,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": 0.22,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 0.8200000000000001,
+        "CRW_HOTSPOT": 0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.3,
+        "CRW_SSTANOMALY": 0.74,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 0.5,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 29.85,
+        "CRW_SSTANOMALY": 0.22,
+        "CRW_HOTSPOT": -0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.44,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.44,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.560000000000002,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.45,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": 0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.25,
+        "CRW_SSTANOMALY": 0.55,
+        "CRW_HOTSPOT": 0.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.5700000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 30.76,
+        "CRW_SSTANOMALY": 1.0,
+        "CRW_HOTSPOT": 0.76,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.79,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.79,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.62,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.62,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.69,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": 0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 30.88,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.88,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.25,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 1.25,
+        "CRW_DHW": 0.18
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.38,
+        "CRW_SSTANOMALY": 1.56,
+        "CRW_HOTSPOT": 1.3800000000000001,
+        "CRW_DHW": 0.38
+      }
+    ]
+  },
+  {
+    "site_id": 9946,
+    "obs_date": "2016-04-30",
+    "latitude_deg": 10.5766,
+    "longitude_deg": 72.6271,
+    "grid_lat": 10.575,
+    "grid_lon": 72.625,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 31.5,
+      "ssta_c": 1.67,
+      "hotspot_c": 1.5,
+      "dhw_c_weeks": 0.59,
+      "sst_mean_7d": 31.015714,
+      "sst_std_7d": 0.328236,
+      "sst_max_30d": 31.5,
+      "ssta_mean_30d": 0.868333,
+      "ssta_max_30d": 1.67,
+      "hotspot_days_gt0_30d": 29.0,
+      "hotspot_max_30d": 1.5,
+      "dhw_max_84d": 0.59,
+      "dhw_trend_14d": 0.59,
+      "sst_anomaly_trend_14d": 0.81,
+      "latitude_deg": 10.5766,
+      "longitude_deg": 72.6271,
+      "doy_sin": 0.872404,
+      "doy_cos": -0.488785,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-01T12:00:00Z",
+        "CRW_SST": 28.92,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": -1.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-02T12:00:00Z",
+        "CRW_SST": 28.86,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -1.1400000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-03T12:00:00Z",
+        "CRW_SST": 28.8,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": -1.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-04T12:00:00Z",
+        "CRW_SST": 28.78,
+        "CRW_SSTANOMALY": 0.6,
+        "CRW_HOTSPOT": -1.22,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-05T12:00:00Z",
+        "CRW_SST": 28.75,
+        "CRW_SSTANOMALY": 0.56,
+        "CRW_HOTSPOT": -1.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-06T12:00:00Z",
+        "CRW_SST": 29.03,
+        "CRW_SSTANOMALY": 0.8300000000000001,
+        "CRW_HOTSPOT": -0.97,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-07T12:00:00Z",
+        "CRW_SST": 29.01,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": -0.99,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-08T12:00:00Z",
+        "CRW_SST": 29.1,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": -0.9,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-09T12:00:00Z",
+        "CRW_SST": 28.55,
+        "CRW_SSTANOMALY": 0.33,
+        "CRW_HOTSPOT": -1.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-10T12:00:00Z",
+        "CRW_SST": 29.07,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": -0.93,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-11T12:00:00Z",
+        "CRW_SST": 28.93,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -1.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 28.84,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 28.84,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.6,
+        "CRW_SSTANOMALY": 0.34,
+        "CRW_HOTSPOT": -1.4000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.6,
+        "CRW_SSTANOMALY": 0.33,
+        "CRW_HOTSPOT": -1.4000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.490000000000002,
+        "CRW_SSTANOMALY": 0.2,
+        "CRW_HOTSPOT": -1.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.04,
+        "CRW_SSTANOMALY": 0.72,
+        "CRW_HOTSPOT": -0.96,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.09,
+        "CRW_SSTANOMALY": 0.75,
+        "CRW_HOTSPOT": -0.91,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.11,
+        "CRW_SSTANOMALY": 0.74,
+        "CRW_HOTSPOT": -0.89,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 29.310000000000002,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": -0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.04,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": -0.96,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 28.88,
+        "CRW_SSTANOMALY": 0.44,
+        "CRW_HOTSPOT": -1.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.23,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": -0.77,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.48,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.63,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": -0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.77,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.84,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": -0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.55,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": -0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.76,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": -0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.6,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": -0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.740000000000002,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 30.0,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": 0.0,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.02,
+        "CRW_SSTANOMALY": 1.3,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 29.98,
+        "CRW_SSTANOMALY": 1.24,
+        "CRW_HOTSPOT": -0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.13,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 29.94,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": -0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.46,
+        "CRW_SSTANOMALY": 1.59,
+        "CRW_HOTSPOT": 0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.060000000000002,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": 0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 29.97,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": -0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.55,
+        "CRW_SSTANOMALY": 1.61,
+        "CRW_HOTSPOT": 0.55,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.32,
+        "CRW_SSTANOMALY": 1.35,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.23,
+        "CRW_SSTANOMALY": 1.24,
+        "CRW_HOTSPOT": 0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.240000000000002,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.27,
+        "CRW_SSTANOMALY": 1.24,
+        "CRW_HOTSPOT": 0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 29.94,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": -0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 29.87,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": -0.13,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 29.77,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 29.73,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 29.86,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": -0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 29.92,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": -0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 29.89,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": -0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 29.91,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": -0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.26,
+        "CRW_SSTANOMALY": 1.01,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 29.93,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.52,
+        "CRW_SSTANOMALY": 1.22,
+        "CRW_HOTSPOT": 0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.45,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.26,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": 0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.21,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": 0.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.25,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": 0.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.22,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": 0.22,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 0.8200000000000001,
+        "CRW_HOTSPOT": 0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.3,
+        "CRW_SSTANOMALY": 0.74,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 0.5,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 29.85,
+        "CRW_SSTANOMALY": 0.22,
+        "CRW_HOTSPOT": -0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.44,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.44,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.560000000000002,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.45,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": 0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.25,
+        "CRW_SSTANOMALY": 0.55,
+        "CRW_HOTSPOT": 0.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": 0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 30.57,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.5700000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 30.76,
+        "CRW_SSTANOMALY": 1.0,
+        "CRW_HOTSPOT": 0.76,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.79,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.79,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.62,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.62,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.69,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": 0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 30.88,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.88,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.25,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 1.25,
+        "CRW_DHW": 0.18
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.38,
+        "CRW_SSTANOMALY": 1.56,
+        "CRW_HOTSPOT": 1.3800000000000001,
+        "CRW_DHW": 0.38
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.5,
+        "CRW_SSTANOMALY": 1.67,
+        "CRW_HOTSPOT": 1.5,
+        "CRW_DHW": 0.59
+      }
+    ]
+  },
+  {
+    "site_id": 9947,
+    "obs_date": "2016-05-02",
+    "latitude_deg": 10.8495,
+    "longitude_deg": 72.1955,
+    "grid_lat": 10.825,
+    "grid_lon": 72.175,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 30.99,
+      "ssta_c": 1.19,
+      "hotspot_c": 1.04,
+      "dhw_c_weeks": 0.75,
+      "sst_mean_7d": 30.984286,
+      "sst_std_7d": 0.394058,
+      "sst_max_30d": 31.57,
+      "ssta_mean_30d": 0.809667,
+      "ssta_max_30d": 1.8,
+      "hotspot_days_gt0_30d": 29.0,
+      "hotspot_max_30d": 1.62,
+      "dhw_max_84d": 0.75,
+      "dhw_trend_14d": 0.75,
+      "sst_anomaly_trend_14d": 0.66,
+      "latitude_deg": 10.8495,
+      "longitude_deg": 72.1955,
+      "doy_sin": 0.855075,
+      "doy_cos": -0.518505,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-03T12:00:00Z",
+        "CRW_SST": 28.71,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": -1.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-04T12:00:00Z",
+        "CRW_SST": 28.740000000000002,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -1.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-05T12:00:00Z",
+        "CRW_SST": 28.88,
+        "CRW_SSTANOMALY": 0.72,
+        "CRW_HOTSPOT": -1.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-06T12:00:00Z",
+        "CRW_SST": 28.96,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": -0.99,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-07T12:00:00Z",
+        "CRW_SST": 29.05,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": -0.9,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-08T12:00:00Z",
+        "CRW_SST": 28.79,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-09T12:00:00Z",
+        "CRW_SST": 28.53,
+        "CRW_SSTANOMALY": 0.35000000000000003,
+        "CRW_HOTSPOT": -1.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-10T12:00:00Z",
+        "CRW_SST": 28.86,
+        "CRW_SSTANOMALY": 0.67,
+        "CRW_HOTSPOT": -1.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-11T12:00:00Z",
+        "CRW_SST": 28.82,
+        "CRW_SSTANOMALY": 0.63,
+        "CRW_HOTSPOT": -1.1300000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 28.810000000000002,
+        "CRW_SSTANOMALY": 0.61,
+        "CRW_HOTSPOT": -1.1400000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 28.740000000000002,
+        "CRW_SSTANOMALY": 0.53,
+        "CRW_HOTSPOT": -1.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.5,
+        "CRW_SSTANOMALY": 0.29,
+        "CRW_HOTSPOT": -1.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.54,
+        "CRW_SSTANOMALY": 0.32,
+        "CRW_HOTSPOT": -1.41,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.38,
+        "CRW_SSTANOMALY": 0.14,
+        "CRW_HOTSPOT": -1.57,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 28.79,
+        "CRW_SSTANOMALY": 0.52,
+        "CRW_HOTSPOT": -1.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 28.830000000000002,
+        "CRW_SSTANOMALY": 0.54,
+        "CRW_HOTSPOT": -1.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.21,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.74,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 28.89,
+        "CRW_SSTANOMALY": 0.55,
+        "CRW_HOTSPOT": -1.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 28.96,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": -0.99,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 28.900000000000002,
+        "CRW_SSTANOMALY": 0.51,
+        "CRW_HOTSPOT": -1.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.26,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": -0.6900000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.36,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": -0.59,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.36,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.59,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.55,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": -0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.8,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": -0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.32,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": -0.63,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.54,
+        "CRW_SSTANOMALY": 0.97,
+        "CRW_HOTSPOT": -0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": -0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.650000000000002,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": -0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.98,
+        "CRW_SSTANOMALY": 1.34,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 1.42,
+        "CRW_HOTSPOT": 0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 30.17,
+        "CRW_SSTANOMALY": 1.48,
+        "CRW_HOTSPOT": 0.22,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 29.900000000000002,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": -0.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 29.650000000000002,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": -0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 29.97,
+        "CRW_SSTANOMALY": 1.18,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 29.95,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.0,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.14,
+        "CRW_SSTANOMALY": 1.27,
+        "CRW_HOTSPOT": 0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.55,
+        "CRW_SSTANOMALY": 1.6600000000000001,
+        "CRW_HOTSPOT": 0.6,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 29.97,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.07,
+        "CRW_SSTANOMALY": 1.1300000000000001,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.01,
+        "CRW_SSTANOMALY": 1.05,
+        "CRW_HOTSPOT": 0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.01,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 29.86,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": -0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 29.64,
+        "CRW_SSTANOMALY": 0.61,
+        "CRW_HOTSPOT": -0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 29.52,
+        "CRW_SSTANOMALY": 0.47000000000000003,
+        "CRW_HOTSPOT": -0.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 29.72,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 29.71,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": -0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 29.87,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": -0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 29.97,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 30.07,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 0.9500000000000001,
+        "CRW_HOTSPOT": 0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 29.96,
+        "CRW_SSTANOMALY": 0.74,
+        "CRW_HOTSPOT": 0.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.47,
+        "CRW_SSTANOMALY": 1.23,
+        "CRW_HOTSPOT": 0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.46,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": 0.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.38,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.240000000000002,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": 0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.21,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.240000000000002,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.16,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": 0.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.21,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 0.75,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 0.63,
+        "CRW_HOTSPOT": 0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.07,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 29.95,
+        "CRW_SSTANOMALY": 0.43,
+        "CRW_HOTSPOT": 0.0,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.02,
+        "CRW_SSTANOMALY": 0.47000000000000003,
+        "CRW_HOTSPOT": 0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.51,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.27,
+        "CRW_SSTANOMALY": 0.66,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.400000000000002,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": 0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.17,
+        "CRW_SSTANOMALY": 0.53,
+        "CRW_HOTSPOT": 0.22,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.39,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 30.29,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 30.490000000000002,
+        "CRW_SSTANOMALY": 0.81,
+        "CRW_HOTSPOT": 0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.330000000000002,
+        "CRW_SSTANOMALY": 0.64,
+        "CRW_HOTSPOT": 0.38,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 0.71,
+        "CRW_HOTSPOT": 0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.35,
+        "CRW_SSTANOMALY": 0.64,
+        "CRW_HOTSPOT": 0.4,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 0.64,
+        "CRW_HOTSPOT": 0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.32,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": 0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 30.830000000000002,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.88,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.1,
+        "CRW_SSTANOMALY": 1.34,
+        "CRW_HOTSPOT": 1.1500000000000001,
+        "CRW_DHW": 0.16
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.57,
+        "CRW_SSTANOMALY": 1.8,
+        "CRW_HOTSPOT": 1.62,
+        "CRW_DHW": 0.4
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.400000000000002,
+        "CRW_SSTANOMALY": 1.62,
+        "CRW_HOTSPOT": 1.45,
+        "CRW_DHW": 0.6
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 30.68,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.73,
+        "CRW_DHW": 0.6
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 30.990000000000002,
+        "CRW_SSTANOMALY": 1.19,
+        "CRW_HOTSPOT": 1.04,
+        "CRW_DHW": 0.75
+      }
+    ]
+  },
+  {
+    "site_id": 9948,
+    "obs_date": "2016-05-03",
+    "latitude_deg": 10.9172,
+    "longitude_deg": 72.2992,
+    "grid_lat": 10.925,
+    "grid_lon": 72.275,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 30.87,
+      "ssta_c": 1.07,
+      "hotspot_c": 0.92,
+      "dhw_c_weeks": 0.75,
+      "sst_mean_7d": 31.064286,
+      "sst_std_7d": 0.263973,
+      "sst_max_30d": 31.49,
+      "ssta_mean_30d": 0.847,
+      "ssta_max_30d": 1.74,
+      "hotspot_days_gt0_30d": 30.0,
+      "hotspot_max_30d": 1.54,
+      "dhw_max_84d": 0.75,
+      "dhw_trend_14d": 0.75,
+      "sst_anomaly_trend_14d": 0.54,
+      "latitude_deg": 10.9172,
+      "longitude_deg": 72.2992,
+      "doy_sin": 0.846029,
+      "doy_cos": -0.533137,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-04T12:00:00Z",
+        "CRW_SST": 28.75,
+        "CRW_SSTANOMALY": 0.6,
+        "CRW_HOTSPOT": -1.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-05T12:00:00Z",
+        "CRW_SST": 28.86,
+        "CRW_SSTANOMALY": 0.71,
+        "CRW_HOTSPOT": -1.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-06T12:00:00Z",
+        "CRW_SST": 28.86,
+        "CRW_SSTANOMALY": 0.7000000000000001,
+        "CRW_HOTSPOT": -1.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-07T12:00:00Z",
+        "CRW_SST": 28.96,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": -0.99,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-08T12:00:00Z",
+        "CRW_SST": 28.830000000000002,
+        "CRW_SSTANOMALY": 0.66,
+        "CRW_HOTSPOT": -1.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-09T12:00:00Z",
+        "CRW_SST": 28.52,
+        "CRW_SSTANOMALY": 0.34,
+        "CRW_HOTSPOT": -1.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-10T12:00:00Z",
+        "CRW_SST": 28.88,
+        "CRW_SSTANOMALY": 0.7000000000000001,
+        "CRW_HOTSPOT": -1.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-11T12:00:00Z",
+        "CRW_SST": 28.830000000000002,
+        "CRW_SSTANOMALY": 0.64,
+        "CRW_HOTSPOT": -1.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 28.89,
+        "CRW_SSTANOMALY": 0.7000000000000001,
+        "CRW_HOTSPOT": -1.06,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 28.87,
+        "CRW_SSTANOMALY": 0.67,
+        "CRW_HOTSPOT": -1.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.53,
+        "CRW_SSTANOMALY": 0.33,
+        "CRW_HOTSPOT": -1.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.66,
+        "CRW_SSTANOMALY": 0.45,
+        "CRW_HOTSPOT": -1.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.44,
+        "CRW_SSTANOMALY": 0.21,
+        "CRW_HOTSPOT": -1.51,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 28.84,
+        "CRW_SSTANOMALY": 0.58,
+        "CRW_HOTSPOT": -1.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 28.900000000000002,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": -1.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.21,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": -0.74,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 28.55,
+        "CRW_SSTANOMALY": 0.22,
+        "CRW_HOTSPOT": -1.4000000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 28.92,
+        "CRW_SSTANOMALY": 0.56,
+        "CRW_HOTSPOT": -1.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 28.85,
+        "CRW_SSTANOMALY": 0.47000000000000003,
+        "CRW_HOTSPOT": -1.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.29,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": -0.66,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.32,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.63,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.32,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": -0.63,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.5,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": -0.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.76,
+        "CRW_SSTANOMALY": 1.25,
+        "CRW_HOTSPOT": -0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.32,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": -0.63,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.59,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": -0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.47,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.48,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.68,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": -0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.84,
+        "CRW_SSTANOMALY": 1.21,
+        "CRW_HOTSPOT": -0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 30.0,
+        "CRW_SSTANOMALY": 1.34,
+        "CRW_HOTSPOT": 0.05,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 30.14,
+        "CRW_SSTANOMALY": 1.46,
+        "CRW_HOTSPOT": 0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 29.88,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": -0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.18,
+        "CRW_SSTANOMALY": 1.45,
+        "CRW_HOTSPOT": 0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 29.72,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 30.060000000000002,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": 0.11,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 1.34,
+        "CRW_HOTSPOT": 0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 29.92,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": -0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.240000000000002,
+        "CRW_SSTANOMALY": 1.3800000000000001,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.53,
+        "CRW_SSTANOMALY": 1.6500000000000001,
+        "CRW_HOTSPOT": 0.58,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 1.16,
+        "CRW_HOTSPOT": 0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.03,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 29.990000000000002,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.04,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 29.78,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": -0.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 29.61,
+        "CRW_SSTANOMALY": 0.6,
+        "CRW_HOTSPOT": -0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 29.54,
+        "CRW_SSTANOMALY": 0.51,
+        "CRW_HOTSPOT": -0.41000000000000003,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 29.73,
+        "CRW_SSTANOMALY": 0.67,
+        "CRW_HOTSPOT": -0.22,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 29.72,
+        "CRW_SSTANOMALY": 0.64,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 29.87,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": -0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 29.97,
+        "CRW_SSTANOMALY": 0.85,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 0.9500000000000001,
+        "CRW_HOTSPOT": 0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.14,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 29.98,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.47,
+        "CRW_SSTANOMALY": 1.25,
+        "CRW_HOTSPOT": 0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.48,
+        "CRW_SSTANOMALY": 1.24,
+        "CRW_HOTSPOT": 0.53,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.41,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.25,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 30.1,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.240000000000002,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.13,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": 0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.18,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": 0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.2,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": 0.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.12,
+        "CRW_SSTANOMALY": 0.67,
+        "CRW_HOTSPOT": 0.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 0.63,
+        "CRW_HOTSPOT": 0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.02,
+        "CRW_SSTANOMALY": 0.52,
+        "CRW_HOTSPOT": 0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 0.63,
+        "CRW_HOTSPOT": 0.2,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 30.18,
+        "CRW_SSTANOMALY": 0.64,
+        "CRW_HOTSPOT": 0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.44,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": 0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.310000000000002,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": 0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.51,
+        "CRW_SSTANOMALY": 0.92,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.39,
+        "CRW_SSTANOMALY": 0.79,
+        "CRW_HOTSPOT": 0.44,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": 0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 30.16,
+        "CRW_SSTANOMALY": 0.53,
+        "CRW_HOTSPOT": 0.21,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 30.32,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": 0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.59,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.38,
+        "CRW_SSTANOMALY": 0.71,
+        "CRW_HOTSPOT": 0.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 30.44,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": 0.49,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.38,
+        "CRW_SSTANOMALY": 0.6900000000000001,
+        "CRW_HOTSPOT": 0.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.29,
+        "CRW_SSTANOMALY": 0.59,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.26,
+        "CRW_SSTANOMALY": 0.54,
+        "CRW_HOTSPOT": 0.31,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 30.76,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": 0.81,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.060000000000002,
+        "CRW_SSTANOMALY": 1.32,
+        "CRW_HOTSPOT": 1.11,
+        "CRW_DHW": 0.16
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.490000000000002,
+        "CRW_SSTANOMALY": 1.74,
+        "CRW_HOTSPOT": 1.54,
+        "CRW_DHW": 0.38
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.39,
+        "CRW_SSTANOMALY": 1.6300000000000001,
+        "CRW_HOTSPOT": 1.44,
+        "CRW_DHW": 0.58
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 30.8,
+        "CRW_SSTANOMALY": 1.02,
+        "CRW_HOTSPOT": 0.85,
+        "CRW_DHW": 0.58
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 31.080000000000002,
+        "CRW_SSTANOMALY": 1.29,
+        "CRW_HOTSPOT": 1.1300000000000001,
+        "CRW_DHW": 0.75
+      },
+      {
+        "time": "2016-05-03T12:00:00Z",
+        "CRW_SST": 30.87,
+        "CRW_SSTANOMALY": 1.07,
+        "CRW_HOTSPOT": 0.92,
+        "CRW_DHW": 0.75
+      }
+    ]
+  },
+  {
+    "site_id": 9949,
+    "obs_date": "2016-05-06",
+    "latitude_deg": 11.1286,
+    "longitude_deg": 72.7346,
+    "grid_lat": 11.125,
+    "grid_lon": 72.725,
+    "in_indian_region": true,
+    "expected_features": {
+      "sst_c": 31.02,
+      "ssta_c": 1.14,
+      "hotspot_c": 1.0,
+      "dhw_c_weeks": 1.34,
+      "sst_mean_7d": 31.165714,
+      "sst_std_7d": 0.146858,
+      "sst_max_30d": 31.37,
+      "ssta_mean_30d": 0.996333,
+      "ssta_max_30d": 1.58,
+      "hotspot_days_gt0_30d": 29.0,
+      "hotspot_max_30d": 1.35,
+      "dhw_max_84d": 1.34,
+      "dhw_trend_14d": 1.34,
+      "sst_anomaly_trend_14d": 0.02,
+      "latitude_deg": 11.1286,
+      "longitude_deg": 72.7346,
+      "doy_sin": 0.817401,
+      "doy_cos": -0.576069,
+      "valid_days_84d": 84.0
+    },
+    "daily_series": [
+      {
+        "time": "2016-02-07T12:00:00Z",
+        "CRW_SST": 28.98,
+        "CRW_SSTANOMALY": 0.8,
+        "CRW_HOTSPOT": -1.04,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-08T12:00:00Z",
+        "CRW_SST": 28.89,
+        "CRW_SSTANOMALY": 0.71,
+        "CRW_HOTSPOT": -1.1300000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-09T12:00:00Z",
+        "CRW_SST": 28.490000000000002,
+        "CRW_SSTANOMALY": 0.3,
+        "CRW_HOTSPOT": -1.53,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-10T12:00:00Z",
+        "CRW_SST": 28.830000000000002,
+        "CRW_SSTANOMALY": 0.63,
+        "CRW_HOTSPOT": -1.19,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-11T12:00:00Z",
+        "CRW_SST": 28.78,
+        "CRW_SSTANOMALY": 0.58,
+        "CRW_HOTSPOT": -1.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-12T12:00:00Z",
+        "CRW_SST": 28.79,
+        "CRW_SSTANOMALY": 0.58,
+        "CRW_HOTSPOT": -1.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-13T12:00:00Z",
+        "CRW_SST": 28.740000000000002,
+        "CRW_SSTANOMALY": 0.52,
+        "CRW_HOTSPOT": -1.28,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-14T12:00:00Z",
+        "CRW_SST": 28.46,
+        "CRW_SSTANOMALY": 0.24,
+        "CRW_HOTSPOT": -1.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-15T12:00:00Z",
+        "CRW_SST": 28.57,
+        "CRW_SSTANOMALY": 0.34,
+        "CRW_HOTSPOT": -1.45,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-16T12:00:00Z",
+        "CRW_SST": 28.5,
+        "CRW_SSTANOMALY": 0.25,
+        "CRW_HOTSPOT": -1.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-17T12:00:00Z",
+        "CRW_SST": 29.080000000000002,
+        "CRW_SSTANOMALY": 0.81,
+        "CRW_HOTSPOT": -0.9400000000000001,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-18T12:00:00Z",
+        "CRW_SST": 29.18,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": -0.84,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-19T12:00:00Z",
+        "CRW_SST": 29.1,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": -0.92,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-20T12:00:00Z",
+        "CRW_SST": 28.990000000000002,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -1.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-21T12:00:00Z",
+        "CRW_SST": 29.18,
+        "CRW_SSTANOMALY": 0.8200000000000001,
+        "CRW_HOTSPOT": -0.84,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-22T12:00:00Z",
+        "CRW_SST": 29.1,
+        "CRW_SSTANOMALY": 0.71,
+        "CRW_HOTSPOT": -0.92,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-23T12:00:00Z",
+        "CRW_SST": 29.5,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": -0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-24T12:00:00Z",
+        "CRW_SST": 29.6,
+        "CRW_SSTANOMALY": 1.17,
+        "CRW_HOTSPOT": -0.42,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-25T12:00:00Z",
+        "CRW_SST": 29.48,
+        "CRW_SSTANOMALY": 1.03,
+        "CRW_HOTSPOT": -0.54,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-26T12:00:00Z",
+        "CRW_SST": 29.46,
+        "CRW_SSTANOMALY": 0.98,
+        "CRW_HOTSPOT": -0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-27T12:00:00Z",
+        "CRW_SST": 29.650000000000002,
+        "CRW_SSTANOMALY": 1.1500000000000001,
+        "CRW_HOTSPOT": -0.37,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-28T12:00:00Z",
+        "CRW_SST": 29.41,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": -0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-02-29T12:00:00Z",
+        "CRW_SST": 29.73,
+        "CRW_SSTANOMALY": 1.19,
+        "CRW_HOTSPOT": -0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-01T12:00:00Z",
+        "CRW_SST": 29.43,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": -0.59,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-02T12:00:00Z",
+        "CRW_SST": 29.69,
+        "CRW_SSTANOMALY": 1.1,
+        "CRW_HOTSPOT": -0.33,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-03T12:00:00Z",
+        "CRW_SST": 29.92,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": -0.1,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-04T12:00:00Z",
+        "CRW_SST": 29.94,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": -0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-05T12:00:00Z",
+        "CRW_SST": 29.94,
+        "CRW_SSTANOMALY": 1.28,
+        "CRW_HOTSPOT": -0.08,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-06T12:00:00Z",
+        "CRW_SST": 30.04,
+        "CRW_SSTANOMALY": 1.36,
+        "CRW_HOTSPOT": 0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-07T12:00:00Z",
+        "CRW_SST": 30.14,
+        "CRW_SSTANOMALY": 1.44,
+        "CRW_HOTSPOT": 0.12,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-08T12:00:00Z",
+        "CRW_SST": 29.78,
+        "CRW_SSTANOMALY": 1.06,
+        "CRW_HOTSPOT": -0.24,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-09T12:00:00Z",
+        "CRW_SST": 29.95,
+        "CRW_SSTANOMALY": 1.2,
+        "CRW_HOTSPOT": -0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-10T12:00:00Z",
+        "CRW_SST": 30.29,
+        "CRW_SSTANOMALY": 1.52,
+        "CRW_HOTSPOT": 0.27,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-11T12:00:00Z",
+        "CRW_SST": 30.27,
+        "CRW_SSTANOMALY": 1.48,
+        "CRW_HOTSPOT": 0.25,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-12T12:00:00Z",
+        "CRW_SST": 30.18,
+        "CRW_SSTANOMALY": 1.37,
+        "CRW_HOTSPOT": 0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-13T12:00:00Z",
+        "CRW_SST": 30.38,
+        "CRW_SSTANOMALY": 1.54,
+        "CRW_HOTSPOT": 0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-14T12:00:00Z",
+        "CRW_SST": 30.19,
+        "CRW_SSTANOMALY": 1.33,
+        "CRW_HOTSPOT": 0.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-15T12:00:00Z",
+        "CRW_SST": 30.03,
+        "CRW_SSTANOMALY": 1.1500000000000001,
+        "CRW_HOTSPOT": 0.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-16T12:00:00Z",
+        "CRW_SST": 30.0,
+        "CRW_SSTANOMALY": 1.1,
+        "CRW_HOTSPOT": -0.02,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-17T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 1.1300000000000001,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-18T12:00:00Z",
+        "CRW_SST": 29.93,
+        "CRW_SSTANOMALY": 0.98,
+        "CRW_HOTSPOT": -0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-19T12:00:00Z",
+        "CRW_SST": 29.84,
+        "CRW_SSTANOMALY": 0.87,
+        "CRW_HOTSPOT": -0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-20T12:00:00Z",
+        "CRW_SST": 29.560000000000002,
+        "CRW_SSTANOMALY": 0.5700000000000001,
+        "CRW_HOTSPOT": -0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-21T12:00:00Z",
+        "CRW_SST": 29.66,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -0.36,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-22T12:00:00Z",
+        "CRW_SST": 29.59,
+        "CRW_SSTANOMALY": 0.55,
+        "CRW_HOTSPOT": -0.43,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-23T12:00:00Z",
+        "CRW_SST": 29.740000000000002,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": -0.28,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-24T12:00:00Z",
+        "CRW_SST": 29.85,
+        "CRW_SSTANOMALY": 0.77,
+        "CRW_HOTSPOT": -0.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-25T12:00:00Z",
+        "CRW_SST": 29.88,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": -0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-26T12:00:00Z",
+        "CRW_SST": 29.85,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": -0.17,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-27T12:00:00Z",
+        "CRW_SST": 30.01,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": -0.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-28T12:00:00Z",
+        "CRW_SST": 30.05,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": 0.03,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-29T12:00:00Z",
+        "CRW_SST": 30.28,
+        "CRW_SSTANOMALY": 1.09,
+        "CRW_HOTSPOT": 0.26,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-30T12:00:00Z",
+        "CRW_SST": 30.18,
+        "CRW_SSTANOMALY": 0.97,
+        "CRW_HOTSPOT": 0.16,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-03-31T12:00:00Z",
+        "CRW_SST": 30.2,
+        "CRW_SSTANOMALY": 0.96,
+        "CRW_HOTSPOT": 0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-01T12:00:00Z",
+        "CRW_SST": 30.09,
+        "CRW_SSTANOMALY": 0.8300000000000001,
+        "CRW_HOTSPOT": 0.07,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-02T12:00:00Z",
+        "CRW_SST": 29.93,
+        "CRW_SSTANOMALY": 0.65,
+        "CRW_HOTSPOT": -0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-03T12:00:00Z",
+        "CRW_SST": 30.11,
+        "CRW_SSTANOMALY": 0.81,
+        "CRW_HOTSPOT": 0.09,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-04T12:00:00Z",
+        "CRW_SST": 30.01,
+        "CRW_SSTANOMALY": 0.68,
+        "CRW_HOTSPOT": -0.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-05T12:00:00Z",
+        "CRW_SST": 30.01,
+        "CRW_SSTANOMALY": 0.66,
+        "CRW_HOTSPOT": -0.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-06T12:00:00Z",
+        "CRW_SST": 30.150000000000002,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": 0.13,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-07T12:00:00Z",
+        "CRW_SST": 30.17,
+        "CRW_SSTANOMALY": 0.78,
+        "CRW_HOTSPOT": 0.15,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-08T12:00:00Z",
+        "CRW_SST": 30.03,
+        "CRW_SSTANOMALY": 0.62,
+        "CRW_HOTSPOT": 0.01,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-09T12:00:00Z",
+        "CRW_SST": 30.16,
+        "CRW_SSTANOMALY": 0.72,
+        "CRW_HOTSPOT": 0.14,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-10T12:00:00Z",
+        "CRW_SST": 30.36,
+        "CRW_SSTANOMALY": 0.9,
+        "CRW_HOTSPOT": 0.34,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-11T12:00:00Z",
+        "CRW_SST": 30.32,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.3,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-12T12:00:00Z",
+        "CRW_SST": 30.34,
+        "CRW_SSTANOMALY": 0.84,
+        "CRW_HOTSPOT": 0.32,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-13T12:00:00Z",
+        "CRW_SST": 29.79,
+        "CRW_SSTANOMALY": 0.26,
+        "CRW_HOTSPOT": -0.23,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-14T12:00:00Z",
+        "CRW_SST": 30.310000000000002,
+        "CRW_SSTANOMALY": 0.76,
+        "CRW_HOTSPOT": 0.29,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-15T12:00:00Z",
+        "CRW_SST": 30.2,
+        "CRW_SSTANOMALY": 0.63,
+        "CRW_HOTSPOT": 0.18,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-16T12:00:00Z",
+        "CRW_SST": 30.46,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": 0.44,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-17T12:00:00Z",
+        "CRW_SST": 30.48,
+        "CRW_SSTANOMALY": 0.88,
+        "CRW_HOTSPOT": 0.46,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-18T12:00:00Z",
+        "CRW_SST": 30.54,
+        "CRW_SSTANOMALY": 0.93,
+        "CRW_HOTSPOT": 0.52,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-19T12:00:00Z",
+        "CRW_SST": 30.63,
+        "CRW_SSTANOMALY": 1.0,
+        "CRW_HOTSPOT": 0.61,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-20T12:00:00Z",
+        "CRW_SST": 30.73,
+        "CRW_SSTANOMALY": 1.08,
+        "CRW_HOTSPOT": 0.71,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-21T12:00:00Z",
+        "CRW_SST": 30.82,
+        "CRW_SSTANOMALY": 1.16,
+        "CRW_HOTSPOT": 0.8,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-22T12:00:00Z",
+        "CRW_SST": 30.79,
+        "CRW_SSTANOMALY": 1.12,
+        "CRW_HOTSPOT": 0.77,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-23T12:00:00Z",
+        "CRW_SST": 30.580000000000002,
+        "CRW_SSTANOMALY": 0.89,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-24T12:00:00Z",
+        "CRW_SST": 30.61,
+        "CRW_SSTANOMALY": 0.91,
+        "CRW_HOTSPOT": 0.59,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-25T12:00:00Z",
+        "CRW_SST": 30.580000000000002,
+        "CRW_SSTANOMALY": 0.86,
+        "CRW_HOTSPOT": 0.56,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-26T12:00:00Z",
+        "CRW_SST": 30.46,
+        "CRW_SSTANOMALY": 0.73,
+        "CRW_HOTSPOT": 0.44,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-27T12:00:00Z",
+        "CRW_SST": 30.740000000000002,
+        "CRW_SSTANOMALY": 0.99,
+        "CRW_HOTSPOT": 0.72,
+        "CRW_DHW": 0.0
+      },
+      {
+        "time": "2016-04-28T12:00:00Z",
+        "CRW_SST": 31.07,
+        "CRW_SSTANOMALY": 1.31,
+        "CRW_HOTSPOT": 1.05,
+        "CRW_DHW": 0.15
+      },
+      {
+        "time": "2016-04-29T12:00:00Z",
+        "CRW_SST": 31.28,
+        "CRW_SSTANOMALY": 1.5,
+        "CRW_HOTSPOT": 1.26,
+        "CRW_DHW": 0.33
+      },
+      {
+        "time": "2016-04-30T12:00:00Z",
+        "CRW_SST": 31.37,
+        "CRW_SSTANOMALY": 1.58,
+        "CRW_HOTSPOT": 1.35,
+        "CRW_DHW": 0.52
+      },
+      {
+        "time": "2016-05-01T12:00:00Z",
+        "CRW_SST": 31.150000000000002,
+        "CRW_SSTANOMALY": 1.34,
+        "CRW_HOTSPOT": 1.1300000000000001,
+        "CRW_DHW": 0.68
+      },
+      {
+        "time": "2016-05-02T12:00:00Z",
+        "CRW_SST": 31.220000000000002,
+        "CRW_SSTANOMALY": 1.4000000000000001,
+        "CRW_HOTSPOT": 1.2,
+        "CRW_DHW": 0.86
+      },
+      {
+        "time": "2016-05-03T12:00:00Z",
+        "CRW_SST": 30.95,
+        "CRW_SSTANOMALY": 1.11,
+        "CRW_HOTSPOT": 0.93,
+        "CRW_DHW": 0.86
+      },
+      {
+        "time": "2016-05-04T12:00:00Z",
+        "CRW_SST": 31.1,
+        "CRW_SSTANOMALY": 1.25,
+        "CRW_HOTSPOT": 1.08,
+        "CRW_DHW": 1.01
+      },
+      {
+        "time": "2016-05-05T12:00:00Z",
+        "CRW_SST": 31.35,
+        "CRW_SSTANOMALY": 1.48,
+        "CRW_HOTSPOT": 1.33,
+        "CRW_DHW": 1.2
+      },
+      {
+        "time": "2016-05-06T12:00:00Z",
+        "CRW_SST": 31.02,
+        "CRW_SSTANOMALY": 1.1400000000000001,
+        "CRW_HOTSPOT": 1.0,
+        "CRW_DHW": 1.34
+      }
+    ]
+  }
+]

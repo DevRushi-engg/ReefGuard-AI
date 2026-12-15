@@ -1,0 +1,355 @@
+{
+  "audit_version": "0.4.0",
+  "audit_date": "2026-12-07",
+  "branch": "feature/remaining-module-completion",
+  "base_checkpoint": "stage1-stable-checkpoint@0e88466",
+  "host_environment": {
+    "os": "Linux 6.2.0-39-generic x86_64",
+    "cpu": "12th Gen Intel(R) Core(TM) i5-12500H (12 cores / 16 threads)",
+    "gpu": null,
+    "device": "cpu",
+    "ram_total_gib": 15,
+    "python": "3.11.4",
+    "node": "v22.14.0",
+    "docker": "25.0.2",
+    "postgresql": "16.16 (postgres:16-alpine)"
+  },
+  "classification_framework_categories": [
+    "Production / Baseline Retained (Pretrained Verified)",
+    "Integrated — Custom Trained & Validated",
+    "Integrated — Pretrained / Deterministic Pipeline",
+    "Experimental / Research-Only (Gated — Not Live Integrated)",
+    "Substituted (Verified Alternative Adopted)",
+    "Blocked / Deferred (Data, Compute, License, or API Constraint)",
+    "Rejected / Unsubstantiated (Excluded for Scientific/Safety Integrity)"
+  ],
+  "models": {
+    "M1_noaa_vit_classifier": {
+      "model_id": "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1",
+      "revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71",
+      "weights_path": "models/hf-cache/hub/models--NMFS-OSI--noaa-esd-coral-bleaching-vit-classifier-v1/snapshots/678da240bd46d5a00d5d0f26cd5e4e129685ca71/model.safetensors",
+      "weights_format": "safetensors",
+      "weights_size_bytes": 343223968,
+      "weights_sha256": "a0f055483ce001e14a031812e841e256cad5dac40dd1a21b7872d4b7cdc8d433",
+      "sha256_verified_on_disk": true,
+      "license": "agpl-3.0",
+      "category": "Production / Baseline Retained (Pretrained Verified)",
+      "live_integrated": true,
+      "review_threshold": 0.70,
+      "hard_coral_confirmation_required": true,
+      "evaluation": {
+        "dataset": "NMFS-OSI/NOAA-PIFSC-ESD-CORAL-Bleaching-Dataset (20 deterministic test patches)",
+        "sample_accuracy": 0.9,
+        "macro_f1": 0.899,
+        "coral_recall": 1.0,
+        "coral_bl_recall": 0.8,
+        "review_required_count": 4,
+        "eager_vs_sdpa_max_abs_prob_diff": 4.172325134277344e-07
+      },
+      "latency_ms": {
+        "min": 136.92,
+        "median": 159.86,
+        "p95": 731.07,
+        "max": 860.7
+      },
+      "peak_rss_mb": 747.0
+    },
+    "M3_segformer_coralscapes": {
+      "model_id": "EPFL-ECEO/segformer-b2-finetuned-coralscapes-1024-1024",
+      "revision": "c4bf10da31d01e6d628da7febec9dc52f8c708e4",
+      "weights_path": "models/hf-cache/hub/models--EPFL-ECEO--segformer-b2-finetuned-coralscapes-1024-1024/snapshots/c4bf10da31d01e6d628da7febec9dc52f8c708e4/model.safetensors",
+      "weights_format": "safetensors",
+      "weights_size_bytes": 109560912,
+      "weights_sha256": "853d082141c43113cafe81b90aeb9c730a6f3f7c017293efb628f5e3a7ddebe4",
+      "sha256_verified_on_disk": true,
+      "license": "apache-2.0",
+      "category": "Substituted (Verified Alternative Adopted)",
+      "live_integrated": true,
+      "evaluation": {
+        "allowlist": "coralscapes-hard-coral-v1 (13 hard-coral classes)",
+        "demo_image": "artifacts/samples/coralscapes_demo_site23.png",
+        "site23_hard_coral_fraction": 0.1125
+      },
+      "latency_ms": {
+        "site23_1024px_cap_ms": 2027.18,
+        "v021_baseline_1024px_range_ms": [3288.4, 4325.25]
+      },
+      "peak_rss_mb": 2016.05
+    },
+    "V03-SAM2_hiera_tiny": {
+      "model_id": "facebook/sam2.1-hiera-tiny",
+      "revision": "de431c4043854a71d8101e17995dfe596bf101a5",
+      "weights_path": "models/hf-cache/hub/models--facebook--sam2.1-hiera-tiny/snapshots/de431c4043854a71d8101e17995dfe596bf101a5/model.safetensors",
+      "weights_format": "safetensors",
+      "weights_size_bytes": 155908064,
+      "weights_sha256": "48c14467e5cf9e51870511feb72c89688e82dd74523142c0538b663e193ac2a7",
+      "sha256_verified_on_disk": true,
+      "license": "apache-2.0",
+      "category": "Integrated — Pretrained / Deterministic Pipeline",
+      "live_integrated": true,
+      "gate_passed": true,
+      "supports_box_prompts": true,
+      "supports_point_prompts": true,
+      "latency_ms": {
+        "cold_start_load_ms": 39.0,
+        "site23_point_warm_ms": 1198.3,
+        "site23_bbox_warm_ms": 1184.62,
+        "site23_point_plus_bbox_warm_ms": 1193.11,
+        "d1_patch_mean_ms": 1535.63
+      },
+      "peak_rss_mb": 1847.59
+    },
+    "V03-PREP_opencv_preprocessing": {
+      "model_id": "opencv-lab-clahe-wb-v1",
+      "revision": "5.1.0.95",
+      "license": "apache-2.0",
+      "category": "Integrated — Pretrained / Deterministic Pipeline",
+      "live_integrated": true,
+      "applied_to_classifier": false
+    },
+    "V03-XAI_vit_attention_rollout": {
+      "model_id": "NMFS-OSI/noaa-esd-coral-bleaching-vit-classifier-v1 (Gradient-Weighted Attention Rollout)",
+      "revision": "678da240bd46d5a00d5d0f26cd5e4e129685ca71",
+      "license": "agpl-3.0",
+      "category": "Integrated — Pretrained / Deterministic Pipeline",
+      "live_integrated": true,
+      "gate_passed": true,
+      "evaluation": {
+        "eager_vs_sdpa_max_abs_prob_diff": 4.172325134277344e-07,
+        "label_agreements": "20/20",
+        "mean_cosine_sim_coral_vs_bleached": 0.815498,
+        "max_cosine_sim_coral_vs_bleached": 0.952212,
+        "min_l1_diff_coral_vs_bleached": 0.031915,
+        "all_distinct": true
+      },
+      "latency_ms": {
+        "mean": 446.32,
+        "median": 490.91,
+        "p95": 551.51
+      },
+      "peak_rss_mb": 1700.28
+    },
+    "V03-TAX_efficientnetv2s_morphology": {
+      "model_id": "reefguard-efficientnetv2s-coral-morphology",
+      "weights_path": "models/v03/taxonomy/efficientnetv2s_coral_morphology.safetensors",
+      "weights_format": "safetensors",
+      "weights_size_bytes": 81424448,
+      "weights_sha256": "d5105b0569f3ecfb26cebc2326397003bd8d17c4cfc72635b388363c8468916d",
+      "sha256_verified_on_disk": true,
+      "license": "Apache-2.0 / BSD-3",
+      "category": "Integrated — Custom Trained & Validated",
+      "live_integrated": true,
+      "gate_passed": true,
+      "evaluation": {
+        "dataset": "EPFL-ECEO/coralscapes@ce6fa7f56460e1a8f683e4d73b2858145cf70020 (27/3/5 dive-site-disjoint)",
+        "level": "morphology (4 classes: branching, massive_meandering, other_coral, table_acropora)",
+        "test_accuracy": 0.7599,
+        "test_macro_f1": 0.6586,
+        "majority_dummy_acc": 0.3238,
+        "majority_dummy_macro_f1": 0.1223,
+        "linear_probe_acc": 0.6725,
+        "linear_probe_macro_f1": 0.5698,
+        "confidence_threshold": 0.55,
+        "covered_fraction_at_threshold": 0.9449,
+        "selective_accuracy_at_threshold": 0.7778
+      },
+      "latency_ms": {
+        "single_crop_mean": 37.26,
+        "single_crop_median": 37.41,
+        "single_crop_p95": 37.73
+      },
+      "train_duration_sec": 1560.94,
+      "peak_rss_mb": 2698.8
+    },
+    "V03-LSTM_sst_forecast": {
+      "model_id": "reefguard-lstm-sst-v03",
+      "weights_path": "models/v03/lstm/model.safetensors",
+      "weights_format": "safetensors",
+      "weights_size_bytes": 219572,
+      "weights_sha256": "394ad282ce21103ef805784b279e18381a8425c47db96a67745b8b28a00750f6",
+      "sha256_verified_on_disk": true,
+      "license": "agpl-3.0",
+      "category": "Integrated — Custom Trained & Validated",
+      "live_integrated": true,
+      "gate_passed": true,
+      "scope_disclaimer": "Experimental regional SST trajectory forecasting only (7/14/30-day); not validated coral bleaching prediction (future bleaching LSTM rejected per empirical feasibility verdict DO_NOT_INTEGRATE_LSTM_BLEACHING_FORECAST).",
+      "splits": {
+        "train": "1985-01-01..2014-02-11",
+        "val": "2014-04-13..2020-07-08",
+        "test": "2020-09-07..2026-12-03",
+        "purge_days": 60
+      },
+      "aggregate_metrics": {
+        "mean_lstm_mae_c": 0.3737,
+        "mean_persistence_mae_c": 0.6058,
+        "mean_climatology_mae_c": 0.6778,
+        "station_horizons_beating_both_baselines": 8,
+        "total_station_horizons": 9
+      },
+      "train_duration_sec": 382.52,
+      "peak_rss_mb": 1236.53
+    },
+    "V03-XGB-NOAA_operational_bleaching": {
+      "model_id": "reefguard-xgb-noaa-crw-v31",
+      "weights_path": "models/v03/xgboost_noaa_crw/model.ubj",
+      "weights_format": "ubj",
+      "weights_size_bytes": 709218,
+      "weights_sha256": "86b41010c65bf0b02b7c38b349273b6104fe448d45de09a562e0d5ada3c238ac",
+      "sha256_verified_on_disk": true,
+      "license": "CC-BY-4.0 (BCO-DMO 773466) / Public Domain (NOAA CRW v3.1) / Apache-2.0 (XGBoost) / MIT (SHAP)",
+      "category": "Integrated — Custom Trained & Validated",
+      "live_integrated": true,
+      "gate_passed": true,
+      "dataset": {
+        "labels": "BCO-DMO 773466 v2 (CC-BY-4.0)",
+        "environmental": "NOAA CRW v3.1 Daily 5 km Global via PacIOOS/OceanWatch ERDDAP (dhw_5km)",
+        "matched_events": 5987,
+        "unique_sites": 4692,
+        "positive_events_gte_10pct": 2593,
+        "land_pixel_exclusions": 197,
+        "matched_grid_distance_km_mean": 2.0436
+      },
+      "metrics": {
+        "group_kfold_5_roc_auc_mean": 0.8949,
+        "group_kfold_5_roc_auc_std": 0.0038,
+        "group_kfold_5_pr_auc_mean": 0.866,
+        "group_kfold_5_macro_f1_mean": 0.8067,
+        "group_kfold_5_brier_mean": 0.1317,
+        "site_holdout_80_20_accuracy": 0.8102,
+        "site_holdout_80_20_macro_f1": 0.807,
+        "site_holdout_80_20_positive_f1": 0.7823,
+        "site_holdout_80_20_roc_auc": 0.8929,
+        "site_holdout_80_20_pr_auc": 0.8549,
+        "site_holdout_80_20_brier": 0.133,
+        "site_holdout_80_20_ece": 0.0502,
+        "chrono_2016_site_disjoint_accuracy": 0.7509,
+        "chrono_2016_site_disjoint_macro_f1": 0.7146,
+        "chrono_2016_site_disjoint_roc_auc": 0.81,
+        "chrono_2016_site_disjoint_pr_auc": 0.7591,
+        "chrono_2016_site_disjoint_brier": 0.1643,
+        "indian_unseen_holdout_n": 30,
+        "indian_unseen_holdout_roc_auc": 0.8981,
+        "indian_unseen_holdout_pr_auc": 0.948,
+        "indian_5fold_cv_n": 188,
+        "indian_5fold_cv_roc_auc_mean": 0.9622,
+        "shap_reload_prob_max_diff": 0.0,
+        "shap_max_additivity_error": 4.746485501527786e-06,
+        "shap_mean_additivity_error": 8.333789302539708e-07
+      },
+      "lstm_future_bleaching_investigation": {
+        "decision": "DO_NOT_INTEGRATE_LSTM_BLEACHING_FORECAST",
+        "single_visit_sites_pct": 81.72,
+        "median_inter_visit_gap_days": 350.0,
+        "lead_7d_xgb_roc_auc": 0.911,
+        "lead_7d_lstm_roc_auc": 0.8791,
+        "lead_14d_xgb_roc_auc": 0.9145,
+        "lead_14d_lstm_roc_auc": 0.8805,
+        "lead_30d_xgb_roc_auc": 0.9092,
+        "lead_30d_lstm_roc_auc": 0.8739
+      },
+      "train_duration_sec": 5.62,
+      "peak_rss_mb": 1302.8
+    },
+    "V03-XGB_cortad_research_benchmark": {
+      "model_id": "reefguard-xgb-bcodmo-773466",
+      "weights_path": "models/v03/xgboost/model.ubj",
+      "weights_format": "ubj",
+      "weights_size_bytes": 1243089,
+      "weights_sha256": "418e0e8879045a91572f2de16c8c381437ea961f35c0447acb3457512a10b032",
+      "sha256_verified_on_disk": true,
+      "license": "CC-BY-4.0 / Apache-2.0 / MIT",
+      "category": "Experimental / Research-Only (Gated — Not Live Integrated)",
+      "live_integrated": false,
+      "gate_decision": "RESEARCH_EVALUATION_MODULE_ONLY",
+      "dataset_events": 17368,
+      "unique_sites": 11068,
+      "metrics": {
+        "group_kfold_5_roc_auc_mean": 0.9042,
+        "group_kfold_5_roc_auc_std": 0.0088,
+        "group_kfold_5_macro_f1_mean": 0.8125,
+        "site_holdout_80_20_roc_auc": 0.8968,
+        "site_holdout_80_20_macro_f1": 0.8066,
+        "chrono_2016_all_roc_auc": 0.8074,
+        "chrono_2016_site_disjoint_roc_auc": 0.8294,
+        "chrono_2016_site_disjoint_macro_f1": 0.773,
+        "shap_reload_prob_max_diff": 0.0,
+        "shap_max_additivity_error": 8.660834282636642e-06
+      },
+      "train_duration_sec": 21.84,
+      "peak_rss_mb": 338.4
+    },
+    "V03-YOLO_coral_grouped": {
+      "model_id": "yolo11n-coral-lwptl-grouped",
+      "weights_path": "models/v03/detection/yolo11n_coral_grouped.onnx",
+      "weights_format": "onnx",
+      "weights_size_bytes": 10624058,
+      "weights_sha256": "c243226e2684ea9410b91ab486304a24f3108fe9d9fb6bc4ccbe565d4c35f947",
+      "sha256_verified_on_disk": true,
+      "license": "CC-BY-4.0 / AGPL-3.0",
+      "category": "Experimental / Research-Only (Gated — Not Live Integrated)",
+      "live_integrated": false,
+      "gate_passed": false,
+      "blocker": "CPU-only host; external GPU training notebook experiments/v03/yolo11_coral_colab.ipynb prepared with Coralscapes + sequence-disjoint LibreYOLO pipeline but not yet executed on external GPU. Baseline YOLO11n scored mAP50=0.3914, Recall=0.3879 < 0.45 gate.",
+      "metrics": {
+        "dataset": "LibreYOLO/coral-lwptl (11 sequence-disjoint clusters, 1-class hard_coral)",
+        "precision": 0.5097,
+        "recall": 0.3879,
+        "mAP50": 0.3914,
+        "mAP50_95": 0.2482
+      },
+      "onnx_letterbox_parity": {
+        "samples_tested": 6,
+        "box_count_mismatches": 0,
+        "parity_passed": true,
+        "mean_matched_box_iou": 0.999988,
+        "min_matched_box_iou": 0.999965,
+        "raw_conf_max_abs_diff": 3.4e-06,
+        "cpu_onnx_latency_mean_ms": 21.0
+      },
+      "latency_ms": {
+        "onnx_cpu_eval_mean": 45.98,
+        "onnx_cpu_parity_mean": 21.0
+      },
+      "train_duration_sec": 1677.41,
+      "peak_rss_mb": 3428.8
+    },
+    "V03-COP_copernicus_marine": {
+      "model_id": "GLOBAL_ANALYSISFORECAST_PHY_001_024",
+      "datasets": {
+        "currents": "cmems_mod_glo_phy-cur_anfc_0.083deg_P1D-m",
+        "temperature": "cmems_mod_glo_phy-thetao_anfc_0.083deg_P1D-m",
+        "salinity": "cmems_mod_glo_phy-so_anfc_0.083deg_P1D-m"
+      },
+      "toolbox_version": "copernicusmarine==2.5.2 (with xarray + h5netcdf/netCDF4)",
+      "license": "Copernicus Marine Service License",
+      "category": "Integrated — Pretrained / Deterministic Pipeline",
+      "live_integrated": true,
+      "verified_pg16_snapshots": 3,
+      "verified_pg16_rows": 90,
+      "verified_regions": ["lakshadweep", "gulf_of_kutch", "gulf_of_mannar"],
+      "latest_observation_date": "2026-12-06"
+    },
+    "NOAA_4_month_outlook": {
+      "model_id": "NOAA CRW 4-Month Coral Bleaching Outlook (CFSv2 v5, 90%)",
+      "revision": "CFSv2 v5 (0.5 deg)",
+      "weights_sha256": "9d62e8a557d19ebc1c1ee7c684fccb2d13c83080b49278ce40c1a00212a300a0",
+      "license": "U.S. Gov / NOAA Open Data",
+      "category": "Production / Baseline Retained (Pretrained Verified)",
+      "live_integrated": true
+    },
+    "AUTH_RBAC_security": {
+      "model_id": "Argon2id + PyJWT HS256 + Session Revocation + Multi-User Ownership Isolation",
+      "migration": "0004_auth_and_ownership",
+      "live_integrated": true,
+      "verified_protections": [
+        "Argon2id password hashing (argon2-cffi)",
+        "HS256 JWT with jti server-side session revocation in auth_sessions",
+        "Open researcher self-registration (role escalation blocked)",
+        "CLI bootstrap-admin & admin-only role management",
+        "Sliding-window rate limiter on /auth/login and /auth/register (429)",
+        "Owner isolation across uploads, surveys, artifacts, and PDF exports",
+        "AuthorizedImage fetch + blob URL rendering for protected artifacts"
+      ]
+    }
+  }
+}

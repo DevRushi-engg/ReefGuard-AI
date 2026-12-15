@@ -1,0 +1,112 @@
+{
+  "schema_version": "noaa-crw-v3.1-features-v1",
+  "erddap_dataset_id": "dhw_5km",
+  "erddap_product_version": "3.1",
+  "lookback_days": 90,
+  "window_84d": 84,
+  "min_valid_days_84d": 60,
+  "min_valid_days_30d": 20,
+  "min_valid_days_7d": 5,
+  "grid_step_deg": 0.05,
+  "grid_origin_deg": 0.025,
+  "feature_names": [
+    "sst_c",
+    "ssta_c",
+    "hotspot_c",
+    "dhw_c_weeks",
+    "sst_mean_7d",
+    "sst_std_7d",
+    "sst_max_30d",
+    "ssta_mean_30d",
+    "ssta_max_30d",
+    "hotspot_days_gt0_30d",
+    "hotspot_max_30d",
+    "dhw_max_84d",
+    "dhw_trend_14d",
+    "sst_anomaly_trend_14d",
+    "latitude_deg",
+    "longitude_deg",
+    "doy_sin",
+    "doy_cos",
+    "valid_days_84d"
+  ],
+  "n_features": 19,
+  "feature_descriptions": {
+    "sst_c": {
+      "unit": "deg_C",
+      "description": "NOAA CRW v3.1 5 km daily CoralTemp SST at assessment date"
+    },
+    "ssta_c": {
+      "unit": "deg_C",
+      "description": "NOAA CRW v3.1 5 km daily SST anomaly relative to daily climatology"
+    },
+    "hotspot_c": {
+      "unit": "deg_C",
+      "description": "NOAA CRW v3.1 5 km Coral Bleaching HotSpot (SST minus MMM climatology)"
+    },
+    "dhw_c_weeks": {
+      "unit": "deg_C-weeks",
+      "description": "NOAA CRW v3.1 5 km Degree Heating Weeks accumulated over trailing 12 weeks"
+    },
+    "sst_mean_7d": {
+      "unit": "deg_C",
+      "description": "7-day backward mean SST ([t-6d .. t])"
+    },
+    "sst_std_7d": {
+      "unit": "deg_C",
+      "description": "7-day backward SST standard deviation ([t-6d .. t])"
+    },
+    "sst_max_30d": {
+      "unit": "deg_C",
+      "description": "30-day backward maximum SST ([t-29d .. t])"
+    },
+    "ssta_mean_30d": {
+      "unit": "deg_C",
+      "description": "30-day backward mean SST anomaly ([t-29d .. t])"
+    },
+    "ssta_max_30d": {
+      "unit": "deg_C",
+      "description": "30-day backward maximum SST anomaly ([t-29d .. t])"
+    },
+    "hotspot_days_gt0_30d": {
+      "unit": "days",
+      "description": "Count of days with CRW HotSpot > 0 deg C in [t-29d .. t]"
+    },
+    "hotspot_max_30d": {
+      "unit": "deg_C",
+      "description": "30-day backward maximum CRW HotSpot ([t-29d .. t])"
+    },
+    "dhw_max_84d": {
+      "unit": "deg_C-weeks",
+      "description": "84-day (12-week) backward maximum DHW ([t-83d .. t])"
+    },
+    "dhw_trend_14d": {
+      "unit": "deg_C-weeks",
+      "description": "14-day DHW change: dhw(t) minus dhw(t-14d)"
+    },
+    "sst_anomaly_trend_14d": {
+      "unit": "deg_C",
+      "description": "14-day SST anomaly change: ssta(t) minus ssta(t-14d)"
+    },
+    "latitude_deg": {
+      "unit": "deg_N",
+      "description": "Site / query latitude in decimal degrees"
+    },
+    "longitude_deg": {
+      "unit": "deg_E",
+      "description": "Site / query longitude in decimal degrees"
+    },
+    "doy_sin": {
+      "unit": "dimensionless",
+      "description": "Cyclical day-of-year sine: sin(2*pi*doy/365.25)"
+    },
+    "doy_cos": {
+      "unit": "dimensionless",
+      "description": "Cyclical day-of-year cosine: cos(2*pi*doy/365.25)"
+    },
+    "valid_days_84d": {
+      "unit": "days",
+      "description": "Count of valid non-NaN ocean grid observations in [t-83d .. t]"
+    }
+  }
+}

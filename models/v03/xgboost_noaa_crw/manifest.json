@@ -1,0 +1,84 @@
+{
+  "model_id": "reefguard-xgb-noaa-crw-v31",
+  "model_format": "ubj",
+  "model_filename": "model.ubj",
+  "model_sha256": "86b41010c65bf0b02b7c38b349273b6104fe448d45de09a562e0d5ada3c238ac",
+  "trained_at_utc": "2026-12-06T20:48:43.352283+00:00",
+  "dataset": {
+    "labels": "BCO-DMO 773466 v2 (global_bleaching_environmental.csv, CC-BY-4.0)",
+    "environmental": "NOAA Coral Reef Watch v3.1 Daily 5 km Global via OceanWatch & PacIOOS ERDDAP",
+    "erddap_server": "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dhw_5km",
+    "erddap_mirrors": [
+      "https://pae-paha.pacioos.hawaii.edu/erddap/griddap/dhw_5km",
+      "https://oceanwatch.pifsc.noaa.gov/erddap/griddap/{CRW_sst_v3_1,CRW_sst_anom_v1_0,CRW_hs_v1_0,CRW_dhw_v1_0}"
+    ],
+    "erddap_dataset_id": "dhw_5km",
+    "erddap_product_version": "3.1",
+    "erddap_variables": [
+      "CRW_SST",
+      "CRW_SSTANOMALY",
+      "CRW_HOTSPOT",
+      "CRW_DHW"
+    ],
+    "matched_events": 5987,
+    "matched_unique_sites": 4692,
+    "matched_csv_sha256": "94ea5a2b999ec958584b3b9d04bb278fd0d5a4f422dba7f27ee50da29370d939"
+  },
+  "task": {
+    "name": "moderate_to_severe_bleaching_gte_10pct",
+    "positive_class_definition": "Percent_Bleaching >= 10.0%",
+    "task_type": "current_condition_grid_cell_classification"
+  },
+  "feature_schema_file": "feature_schema.json",
+  "preprocessing_config_file": "preprocessing_config.json",
+  "n_features": 19,
+  "feature_names": [
+    "sst_c",
+    "ssta_c",
+    "hotspot_c",
+    "dhw_c_weeks",
+    "sst_mean_7d",
+    "sst_std_7d",
+    "sst_max_30d",
+    "ssta_mean_30d",
+    "ssta_max_30d",
+    "hotspot_days_gt0_30d",
+    "hotspot_max_30d",
+    "dhw_max_84d",
+    "dhw_trend_14d",
+    "sst_anomaly_trend_14d",
+    "latitude_deg",
+    "longitude_deg",
+    "doy_sin",
+    "doy_cos",
+    "valid_days_84d"
+  ],
+  "shap_base_value": 0.012486,
+  "shap_max_additivity_error": 4.746485501527786e-06,
+  "hyperparameters": {
+    "n_estimators": 800,
+    "best_iteration": 799,
+    "max_depth": 2,
+    "learning_rate": 0.04,
+    "subsample": 0.8,
+    "colsample_bytree": 0.7,
+    "min_child_weight": 25,
+    "reg_lambda": 15.0,
+    "reg_alpha": 2.0,
+    "scale_pos_weight": 1.284,
+    "tree_method": "hist",
+    "n_jobs": 4,
+    "random_state": 42
+  },
+  "library_versions": {
+    "xgboost": "3.2.0",
+    "shap": "0.51.0",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6"
+  },
+  "limitations": [
+    "Trained on BCO-DMO 773466 bleaching observations paired with 5 km NOAA CRW v3.1 satellite SST/HotSpot/DHW grid cells; satellite 5 km skin temperature is not an in-situ colony logger.",
+    "Does not incorporate site benthic depth, wave exposure, turbidity, or local water quality.",
+    "scale_pos_weight probabilities prioritize bleaching recall and are not calibrated clinical/ecological certainty."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "model_id": "reefguard-xgb-bcodmo-773466",
+  "model_format": "ubj",
+  "model_filename": "model.ubj",
+  "model_sha256": "418e0e8879045a91572f2de16c8c381437ea961f35c0447acb3457512a10b032",
+  "trained_at_utc": "2026-12-06T13:03:12.397505+00:00",
+  "dataset": "BCO-DMO 773466 v2 (global_bleaching_environmental.csv)",
+  "dataset_license": "CC-BY-4.0",
+  "task": {
+    "name": "moderate_to_severe_bleaching_gte_10pct",
+    "positive_class_definition": "Percent_Bleaching >= 10.0% (deduplicated (Site_ID, Date) mean)",
+    "negative_class_definition": "Percent_Bleaching < 10.0%",
+    "task_type": "retrospective_current_condition_classification"
+  },
+  "feature_names": [
+    "Latitude_Degrees",
+    "Longitude_Degrees",
+    "Distance_to_Shore",
+    "Turbidity",
+    "Cyclone_Frequency",
+    "Depth_m",
+    "Date_Month",
+    "ClimSST",
+    "Temperature_Kelvin",
+    "Windspeed",
+    "SSTA",
+    "SSTA_Frequency",
+    "SSTA_DHW",
+    "TSA",
+    "TSA_Frequency",
+    "TSA_DHW",
+    "Exposure_Exposed",
+    "Exposure_Sheltered",
+    "Exposure_Sometimes"
+  ],
+  "feature_descriptions": {
+    "Latitude_Degrees": {
+      "unit": "deg_N",
+      "description": "Site latitude"
+    },
+    "Longitude_Degrees": {
+      "unit": "deg_E",
+      "description": "Site longitude"
+    },
+    "Distance_to_Shore": {
+      "unit": "m",
+      "description": "Distance from shore"
+    },
+    "Turbidity": {
+      "unit": "Kd490",
+      "description": "MODIS optical turbidity index"
+    },
+    "Cyclone_Frequency": {
+      "unit": "events",
+      "description": "Historical tropical cyclone exposure count"
+    },
+    "Depth_m": {
+      "unit": "m",
+      "description": "Survey transect depth"
+    },
+    "Date_Month": {
+      "unit": "1-12",
+      "description": "Calendar month of survey"
+    },
+    "ClimSST": {
+      "unit": "K",
+      "description": "CoRTAD harmonic climatological SST"
+    },
+    "Temperature_Kelvin": {
+      "unit": "K",
+      "description": "CoRTAD weekly SST at observation"
+    },
+    "Windspeed": {
+      "unit": "m/s",
+      "description": "Surface wind speed"
+    },
+    "SSTA": {
+      "unit": "deg_C",
+      "description": "CoRTAD Sea Surface Temperature Anomaly"
+    },
+    "SSTA_Frequency": {
+      "unit": "weeks",
+      "description": "CoRTAD SSTA thermal stress frequency"
+    },
+    "SSTA_DHW": {
+      "unit": "deg_C-weeks",
+      "description": "CoRTAD SSTA Degree Heating Weeks"
+    },
+    "TSA": {
+      "unit": "deg_C",
+      "description": "CoRTAD Thermal Stress Anomaly"
+    },
+    "TSA_Frequency": {
+      "unit": "weeks",
+      "description": "CoRTAD TSA thermal stress frequency"
+    },
+    "TSA_DHW": {
+      "unit": "deg_C-weeks",
+      "description": "CoRTAD TSA Degree Heating Weeks"
+    },
+    "Exposure_Exposed": {
+      "unit": "0|1",
+      "description": "Wave exposure: Exposed"
+    },
+    "Exposure_Sheltered": {
+      "unit": "0|1",
+      "description": "Wave exposure: Sheltered"
+    },
+    "Exposure_Sometimes": {
+      "unit": "0|1",
+      "description": "Wave exposure: Sometimes"
+    }
+  },
+  "n_features": 19,
+  "missing_value_handling": "Native XGBoost hist missing-branch routing (NaN preserved, no test-set imputation)",
+  "imbalance_handling": {
+    "method": "scale_pos_weight = n_neg_train / n_pos_train",
+    "scale_pos_weight": 2.5021
+  },
+  "hyperparameters": {
+    "n_estimators": 800,
+    "best_iteration": 799,
+    "max_depth": 4,
+    "learning_rate": 0.05,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "min_child_weight": 5,
+    "reg_lambda": 1.5,
+    "tree_method": "hist",
+    "n_jobs": 4,
+    "random_state": 42
+  },
+  "shap_base_value": 0.086446,
+  "library_versions": {
+    "xgboost": "3.2.0",
+    "shap": "0.51.0",
+    "pandas": "3.1.2",
+    "numpy": "2.4.6"
+  },
+  "live_integration_allowed": false,
+  "live_integration_gate": "RESEARCH_EVALUATION_MODULE_ONLY"
+}

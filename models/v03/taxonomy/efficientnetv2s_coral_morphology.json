@@ -1,0 +1,34 @@
+{
+  "modelId": "reefguard-efficientnetv2s-coral-morphology",
+  "revision": "d5105b0569f3",
+  "license": "Apache-2.0",
+  "level": "morphology",
+  "classes": [
+    "branching",
+    "massive_meandering",
+    "other_coral",
+    "table_acropora"
+  ],
+  "displayLabels": {
+    "branching": "Branching Hard Coral (e.g., Acropora / Pocillopora / Stylophora)",
+    "massive_meandering": "Massive / Meandering Hard Coral (e.g., Porites / Favia / Platygyra)",
+    "other_coral": "Encrusting / Other Hard Coral",
+    "table_acropora": "Tabular Acropora (Table Coral)"
+  },
+  "threshold": 0.55,
+  "inputSize": 224,
+  "mean": [
+    0.485,
+    0.456,
+    0.406
+  ],
+  "std": [
+    0.229,
+    0.224,
+    0.225
+  ],
+  "weightsSha256": "d5105b0569f3ecfb26cebc2326397003bd8d17c4cfc72635b388363c8468916d",
+  "dataset": "EPFL-ECEO/coralscapes@ce6fa7f56460e1a8f683e4d73b2858145cf70020",
+  "diveSiteDisjoint": true,
+  "gatePassed": true
+}

@@ -1,0 +1,172 @@
+{
+  "dataset_name": "coralscapes_yolo_1cls",
+  "provenance_caveat": "Boxes are extracted via connected-component analysis of Coralscapes semantic hard-coral masks (13 Scleractinian classes from coralscapes-hard-coral-v1). They represent candidate hard-coral patches, NOT guaranteed individual biological colonies (adjacent colonies can merge and occluded branches can fragment).",
+  "sources": {
+    "coralscapes": {
+      "repo": "EPFL-ECEO/coralscapes",
+      "revision": "ce6fa7f56460e1a8f683e4d73b2858145cf70020",
+      "license": "Apache-2.0",
+      "cached_only_mode": true,
+      "official_split_protocol": "27 train / 3 validation / 5 test dive-site-disjoint Red Sea sites",
+      "hard_coral_allowlist_version": "coralscapes-hard-coral-v1",
+      "hard_coral_ids": [
+        4,
+        6,
+        16,
+        17,
+        19,
+        22,
+        25,
+        27,
+        28,
+        31,
+        33,
+        34,
+        36
+      ]
+    },
+    "libreyolo_lwptl": {
+      "included": true,
+      "license": "CC-BY-4.0",
+      "counts": {
+        "train_images": 437,
+        "train_boxes": 3299,
+        "val_images": 60,
+        "val_boxes": 887,
+        "test_images": 97,
+        "test_boxes": 2297
+      }
+    },
+    "segformer_pseudo_labels": {
+      "enabled": false
+    }
+  },
+  "extraction_config": {
+    "min_area_px": 400,
+    "min_dim_px": 16,
+    "max_aspect_ratio": 12.0,
+    "min_extent": 0.08,
+    "morph_open_k": 3,
+    "morph_close_k": 3,
+    "cc_backend": "cv2"
+  },
+  "split_statistics": {
+    "train": {
+      "raw_components": 657,
+      "kept_boxes": 644,
+      "filtered_small_area": 13,
+      "filtered_small_dim": 0,
+      "filtered_extreme_aspect": 0,
+      "filtered_low_extent": 0,
+      "merged_colony_suspects": 30,
+      "fragmented_cluster_suspects": 206,
+      "edge_clipped_boxes": 144,
+      "images": 50,
+      "difficult_scenes": 30,
+      "negative_empty_images": 3
+    },
+    "val": {
+      "raw_components": 490,
+      "kept_boxes": 478,
+      "filtered_small_area": 12,
+      "filtered_small_dim": 0,
+      "filtered_extreme_aspect": 0,
+      "filtered_low_extent": 0,
+      "merged_colony_suspects": 26,
+      "fragmented_cluster_suspects": 237,
+      "edge_clipped_boxes": 101,
+      "images": 50,
+      "difficult_scenes": 42,
+      "negative_empty_images": 7
+    },
+    "test": {
+      "raw_components": 322,
+      "kept_boxes": 308,
+      "filtered_small_area": 12,
+      "filtered_small_dim": 2,
+      "filtered_extreme_aspect": 0,
+      "filtered_low_extent": 0,
+      "merged_colony_suspects": 4,
+      "fragmented_cluster_suspects": 89,
+      "edge_clipped_boxes": 68,
+      "images": 50,
+      "difficult_scenes": 39,
+      "negative_empty_images": 2
+    }
+  },
+  "difficulty_counts": {
+    "train": {
+      "transect_gear_present": 24,
+      "heavy_blue_green_cast": 9,
+      "low_contrast_haze": 5
+    },
+    "val": {
+      "low_contrast_haze": 10,
+      "heavy_blue_green_cast": 21,
+      "transect_gear_present": 37
+    },
+    "test": {
+      "transect_gear_present": 37,
+      "low_contrast_haze": 1,
+      "heavy_blue_green_cast": 7
+    }
+  },
+  "leakage_audit": {
+    "site_counts": {
+      "train": 2,
+      "val": 3,
+      "test": 3
+    },
+    "sites": {
+      "train": [
+        "lwptl_train",
+        "site10"
+      ],
+      "val": [
+        "lwptl_val",
+        "site29",
+        "site30"
+      ],
+      "test": [
+        "lwptl_test",
+        "site1",
+        "site22"
+      ]
+    },
+    "overlaps": {
+      "train_vs_val": {
+        "shared_sites": 0,
+        "shared_sequences": 0,
+        "shared_image_hashes": 0
+      },
+      "train_vs_test": {
+        "shared_sites": 0,
+        "shared_sequences": 0,
+        "shared_image_hashes": 0
+      },
+      "val_vs_test": {
+        "shared_sites": 0,
+        "shared_sequences": 0,
+        "shared_image_hashes": 0
+      }
+    },
+    "leakage_free": true
+  },
+  "final_counts": {
+    "train": {
+      "total_images": 487,
+      "total_boxes": 3943,
+      "pseudo_label_images": 0
+    },
+    "val": {
+      "total_images": 110,
+      "total_boxes": 1365,
+      "pseudo_label_images": 0
+    },
+    "test": {
+      "total_images": 147,
+      "total_boxes": 2605,
+      "pseudo_label_images": 0
+    }
+  }
+}

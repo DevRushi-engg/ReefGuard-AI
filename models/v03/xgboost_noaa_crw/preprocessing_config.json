@@ -1,0 +1,13 @@
+{
+  "model_id": "reefguard-xgb-noaa-crw-v31",
+  "lookback_days": 90,
+  "min_valid_days_84d": 60,
+  "min_valid_days_30d": 20,
+  "min_valid_days_7d": 5,
+  "grid_step_deg": 0.05,
+  "grid_origin_deg": 0.025,
+  "decision_threshold": 0.5,
+  "scale_pos_weight": 1.284,
+  "missing_data_policy": "reject_land_pixel_future_date_or_insufficient_history",
+  "feature_contract_module": "backend/app/services/noaa_crw_features.py"
+}

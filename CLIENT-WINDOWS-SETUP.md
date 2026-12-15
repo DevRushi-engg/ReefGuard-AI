@@ -1,15 +1,4 @@
-# ReefGuard AI — Client Setup on Windows
-
-This guide installs ReefGuard AI from GitHub on a Windows 10/11 x64 computer. It uses the published v0.4.0 model release for the local YOLO detector and downloads the pinned Hugging Face models on first launch.
-
-> **Scope:** This is an experimental research tool, not an ecological diagnosis service or an official NOAA product. It runs locally and binds to `127.0.0.1`; do not expose it to a network.
-
-## What the GitHub checkout contains
-
-The repository intentionally does not track local model weights, `.env`, uploads, database files, or generated `artifacts/`. A GitHub clone alone is therefore incomplete. Download the matching model bundle in Step 3. This restores model files under `models/v03/`, including the YOLO11s ONNX detector. The Hugging Face ViT, SegFormer, and SAM2 models are downloaded from their pinned revisions the first time the app starts.
-
-The GitHub release currently named **ReefGuard AI v0.4.0 — Complete Release & Model Weights** publishes `reefguard-v0.4.0-models.zip` (about 104 MiB). Use the release asset, not GitHub's automatic “Source code” archive: [v0.4.0 release](https://github.com/DevRushi-engg/ReefGuard-AI/releases/tag/v0.4.0).
-
+# ReefGuard AI 
 ## 1. Install prerequisites
 
 Install these applications, then reopen PowerShell:

@@ -1,0 +1,13 @@
+{
+  "modelId": "yolo11n-coral-lwptl-grouped",
+  "revision": "c243226e2684",
+  "license": "AGPL-3.0",
+  "classes": [
+    "hard_coral"
+  ],
+  "imgsz": 640,
+  "sha256": "c243226e2684ea9410b91ab486304a24f3108fe9d9fb6bc4ccbe565d4c35f947",
+  "dataset": "LibreYOLO/coral-lwptl@e31fb6baf7481f11ce7abfea7826903f22ce285f",
+  "gatePassed": false,
+  "category": "Experimental / Research-Only (Gated — Not Live Integrated)"
+}
